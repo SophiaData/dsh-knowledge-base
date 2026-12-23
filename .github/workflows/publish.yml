@@ -1,0 +1,33 @@
+name: Publish npm package
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: knowledge-base-npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.14.0'
+      - run: npm install --global npm@11.15.0
+      - name: Verify release and prepare the public package
+        run: |
+          node scripts/prepare-release.mjs
+          node --check client.js
+          node --check index.js
+          node --check knowledge.js
+          npm pack --dry-run
+      - name: Publish to npm
+        run: npm publish --access public --registry https://registry.npmjs.org/
