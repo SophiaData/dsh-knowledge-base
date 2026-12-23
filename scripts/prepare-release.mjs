@@ -10,7 +10,7 @@ if (process.env.GITHUB_REF_TYPE === 'tag' && process.env.GITHUB_REF_NAME !== `v$
 manifest.name = releaseName
 delete manifest.private
 manifest.publishConfig = { access: 'public', registry: 'https://registry.npmjs.org/' }
-manifest.repository = { type: 'git', url: 'git+https://github.com/gtk96/dsh-knowledge-base.git' }
+manifest.repository = { type: 'git', url: 'git+https://github.com/SophiaData/dsh-knowledge-base.git' }
 writeFileSync('package.json', `${JSON.stringify(manifest, null, 2)}\n`)
 for (const file of ['client.js', 'cordis.patch.yml']) {
   const content = readFileSync(file, 'utf8')
