@@ -115,7 +115,8 @@ export function createKnowledge(root, version) {
     return { path: hit.path, line: hit.line, endLine: hit.end_line, title: hit.title, snippet: hit.snippet, type: typeOf(hit), ...(hit.status ? {status:hit.status} : {}) }
   }
 
-  async function list(state, query, offset) {
+  async function list(state, query, offset, type = 'all') {
+    if (!['all', 'rule', 'table', 'incident', 'guide'].includes(type)) return { error: '无效的知识分类。' }
     if (!['formal','pending','archived'].includes(state) || typeof query !== 'string' || query.length > 300 || /[\p{Cc}\p{Cf}]/u.test(query) || privateLine.test(query) || !Number.isInteger(offset) || offset < 0) return {error:'无效的列表查询。'}
     if (activeSearches >= 4) return {error:'查询较多，请稍后重试。'}
     activeSearches++
@@ -160,7 +161,14 @@ export function createKnowledge(root, version) {
       }
       if (state==='formal'&&terms.length) all.sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path,'en')||a.line-b.line)
       if (state!=='formal') all.sort((a,b)=>b.path.localeCompare(a.path,'en'))
-      return {results:all.slice(offset,offset+pageSize).map(expose),total:all.length,nextOffset:offset+pageSize<all.length?offset+pageSize:null,state}
+      const counts = { rule: 0, table: 0, incident: 0, guide: 0 }
+      const matching = all.filter(hit => {
+        const category = typeOf(hit)
+        counts[category]++
+        return type === 'all' || type === category
+      })
+      return { results: matching.slice(offset, offset + pageSize).map(expose), total: matching.length,
+        nextOffset: offset + pageSize < matching.length ? offset + pageSize : null, state, counts }
     } catch { return {error:'无法读取知识条目，请检查本地知识库。'} }
     finally { activeSearches-- }
   }
@@ -202,7 +210,7 @@ export function createKnowledge(root, version) {
 
   return async (action, input) => {
     if (action === 'status') return { version, source: base }
-    if (action === 'list') return list(input?.state, input?.query, input?.offset)
+    if (action === 'list') return list(input?.state, input?.query, input?.offset, input?.type)
     if (action === 'search') return search(input?.query)
     if (action === 'read') return read(input?.path, input?.line)
     return { error: '不支持的知识库操作。' }
