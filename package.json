@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-knowledge-base",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Search and read the warehouse knowledge base in DSH.",
   "type": "module",
   "private": true,
