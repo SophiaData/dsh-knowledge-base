@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
     }
     const messages = {
       nav: ['知识库', 'Knowledge base'], title: ['数仓知识库', 'Data warehouse knowledge base'],
-      localSource: ['本机数仓知识库', 'Local warehouse knowledge base'], selectionMissing: ['原条目已不可用，请重新选择。', 'The previous entry is unavailable. Select another.'], version: ['版本', 'Version'], versionLoading: ['读取中…', 'Loading…'], versionUnknown: ['暂不可用', 'Unavailable'], source: ['来源', 'Source'], manage: ['前往插件管理', 'Manage plugins'], manageHint: ['通过 DSH 插件管理更新', 'Update through DSH plugin management'], export: ['导出阅读内容', 'Export reading'], share: ['复制分享出处', 'Copy share citation'],
+      localSource: ['本机数仓知识库', 'Local warehouse knowledge base'], selectionMissing: ['原条目已不可用，请重新选择。', 'The previous entry is unavailable. Select another.'], version: ['版本', 'Version'], versionLoading: ['读取中…', 'Loading…'], versionUnknown: ['暂不可用', 'Unavailable'], source: ['来源', 'Source'], manage: ['前往插件管理', 'Manage plugins'], manageHint: ['通过 DSH 插件管理更新', 'Update through DSH plugin management'],
       search: ['搜索', 'Search'], placeholder: ['搜索标题、表名或正文', 'Search titles, tables or text'], clear: ['清空搜索', 'Clear search'], filters: ['按分类筛选', 'Filter by category'], all: ['全部', 'All'], rule: ['规范', 'Standard'], table: ['表口径', 'Table'], incident: ['排障', 'Troubleshooting'], guide: ['导航', 'Guide'],
       formal: ['正式知识', 'Formal'], pending: ['待审核', 'Pending'], archived: ['已归档', 'Archived'], status: ['知识状态', 'Knowledge status'],
       results: ['知识条目', 'Knowledge entries'], browse: ['目录浏览', 'Browse directory'], loading: ['正在加载…', 'Loading…'], searchError: ['加载失败，请重试。', 'Could not load entries. Try again.'], empty: ['暂无匹配条目。', 'No matching entries.'], filteredEmpty: ['此分类下没有匹配条目。', 'No entries in this category.'], loadMore: ['加载更多', 'Load more'], noMore: ['已显示全部条目', 'All entries shown'], close: ['关闭详情', 'Close details'], back: ['返回列表', 'Back to list'], detail: ['原文详情', 'Document detail'], choose: ['选择左侧条目阅读原文', 'Select an entry to read its source'], readLoading: ['正在读取原文…', 'Loading document…'], readError: ['读取原文失败。', 'Could not load document.'], retry: ['重试', 'Retry'], refreshList: ['刷新列表', 'Refresh list'], stale: ['出处已失效，刷新列表后重新读取。', 'This citation is stale. Refresh the list to read again.'], original: ['原文源码', 'Source'], reading: ['阅读视图', 'Reading view'], code: ['代码', 'Code'], plain: ['纯文本', 'Plain text'], line: ['第 %s 行', 'Line %s'], lineRange: ['第 %s 行', 'Lines %s'], expand: ['展开上下文', 'Expand context'], collapse: ['收起上下文', 'Collapse context'], copy: ['复制原文与出处', 'Copy text and citation'], copyCitation: ['复制出处', 'Copy citation'], copyCode: ['复制代码', 'Copy code'], copied: ['已复制', 'Copied'], copyError: ['复制失败，请手动复制。', 'Copy failed. Copy manually.'], verifyHint: ['线上字段与分区仍需另行核验。', 'Verify live columns and partitions separately.'], sections: ['本节目录', 'In this section'], shortcuts: ['搜索 / 或 Ctrl/Cmd+K · 切换阅读 M · 上下选择 ↑ ↓ · 关闭 Esc', 'Search / or Ctrl/Cmd+K · Toggle view M · Navigate ↑ ↓ · Close Esc'],
@@ -30,6 +30,7 @@ window.__ModuleLoader__.load({
 .dsh-kb {
   --kb-paper: var(--dsw-alias-bg-base); --kb-layer: var(--dsw-alias-bg-layer-1); --kb-soft: var(--dsw-alias-bg-layer-2);
   --kb-line: var(--dsw-alias-border-l1); --kb-accent: var(--dsw-alias-brand-primary); --kb-text: var(--dsw-alias-label-primary); --kb-muted: var(--dsw-alias-label-secondary);
+  --kb-error: var(--dsw-alias-state-error-primary);
   --kb-desk: color-mix(in srgb, var(--kb-paper) 65%, var(--kb-soft));
   --kb-hover: color-mix(in srgb, var(--kb-text) 7%, transparent); --kb-active: color-mix(in srgb, var(--kb-text) 11%, transparent);
   --kb-hit: color-mix(in srgb, var(--kb-accent) 17%, var(--kb-layer)); --kb-shadow: 0 4px 16px color-mix(in srgb, var(--kb-text) 7%, transparent);
@@ -43,7 +44,7 @@ window.__ModuleLoader__.load({
 .dsh-kb svg { display: block; flex: none; }
 .dsh-kb mark { background: var(--kb-hit); color: inherit; }
 .dsh-kb-muted { color: var(--kb-muted); }
-.dsh-kb-error { overflow-wrap: anywhere; }
+.dsh-kb-error { color: var(--kb-error); overflow-wrap: anywhere; }
 .dsh-kb :is(.dsh-kb-file, .dsh-kb-version, .dsh-kb-num, .dsh-kb-citation, kbd, .dsh-kb-line-num, .dsh-kb-source-head, code, pre) { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
 /* Top bar: the search shrinks in normal flow. */
@@ -138,6 +139,7 @@ window.__ModuleLoader__.load({
 .dsh-kb-sql-string { color: color-mix(in srgb, var(--kb-text) 75%, var(--kb-accent)); }
 .dsh-kb-sql-number { color: color-mix(in srgb, var(--kb-text) 48%, var(--kb-accent)); }
 .dsh-kb-toast { position: absolute; z-index: 3; inset-inline-end: 18px; bottom: 18px; padding: 7px 12px; border: 1px solid var(--kb-line); border-radius: 8px; background: var(--kb-paper); box-shadow: var(--kb-shadow); }
+.dsh-kb-toast.is-error { color: var(--kb-error); border-color: color-mix(in srgb, var(--kb-error) 45%, var(--kb-line)); }
 
 @container (max-width: 820px) {
   .dsh-kb-workspace { grid-template-columns: minmax(0, 1fr); padding: 4px 10px 10px; }
