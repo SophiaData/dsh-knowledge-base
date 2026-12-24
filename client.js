@@ -68,7 +68,7 @@ window.__ModuleLoader__.load({
 .dsh-kb-dot.is-ready { background: var(--kb-accent); }
 
 /* The list sits directly on the desk; only the detail is a paper surface. */
-.dsh-kb-workspace { display: grid; grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); gap: 14px; flex: 1; min-width: 0; min-height: 0; padding: 4px 18px 16px 10px; }
+.dsh-kb-workspace { display: grid; grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; padding: 0 18px 16px 10px; }
 .dsh-kb-list-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .dsh-kb-list-head { display: flex; align-items: center; justify-content: flex-end; gap: 5px; padding: 3px 6px; min-width: 0; }
 .dsh-kb-pills { display: flex; flex: 1; flex-wrap: wrap; gap: 2px; align-items: center; min-width: 0; }
@@ -91,13 +91,14 @@ window.__ModuleLoader__.load({
 .dsh-kb-progress, .dsh-kb-empty, .dsh-kb-footer { padding: 12px; color: var(--kb-muted); }
 .dsh-kb-footer { text-align: center; }
 
-.dsh-kb-detail { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 14px; background: var(--kb-paper); box-shadow: var(--kb-shadow); }
+.dsh-kb-reader-canvas { min-width: 0; min-height: 0; overflow: auto; padding: 24px 28px 40px; background: var(--kb-desk); }
+.dsh-kb-detail { width: min(100%, 800px); min-width: 0; min-height: calc(100% - 64px); margin: 0 auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 4px; background: var(--kb-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--kb-text) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--kb-text) 14%, transparent); }
 .dsh-kb-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 14px; background: var(--kb-paper); border-bottom: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); }
 .dsh-kb .dsh-kb-citation { min-width: 0; flex: 1; display: flex; align-items: center; gap: 5px; padding: 4px; border: 0; border-radius: 8px; background: transparent; text-align: start; color: var(--kb-muted); font-size: 11px; }
 .dsh-kb-citation:not(:disabled):hover { background: var(--kb-hover); }
 .dsh-kb .dsh-kb-mobile-back { display: none; }
-.dsh-kb-page { box-sizing: content-box; max-width: 760px; margin: 0 auto; padding: 24px clamp(14px, 3cqi, 34px) 36px; }
-.dsh-kb-page-title { margin: 0 0 7px; font-size: 24px; font-weight: 690; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.dsh-kb-page { box-sizing: content-box; max-width: 680px; margin: 0 auto; padding: 48px clamp(24px, 5cqi, 56px) 64px; }
+.dsh-kb-page-title { margin: 0 0 10px; font-size: 30px; font-weight: 690; line-height: 1.28; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .dsh-kb-page-meta { margin: 0 0 5px; }
 .dsh-kb-note { margin: 0 0 18px; color: var(--kb-muted); font-size: 12px; }
 .dsh-kb-anchors { display: flex; align-items: baseline; gap: 8px; overflow: auto; scrollbar-width: thin; margin-bottom: 14px; padding: 6px 0; border-block: 1px solid var(--kb-line); font-size: 12px; }
@@ -111,8 +112,8 @@ window.__ModuleLoader__.load({
 .dsh-kb-lines code { white-space: pre; }
 .dsh-kb-line-num { display: inline-block; min-width: 52px; padding: 0 12px; color: var(--kb-muted); user-select: none; text-align: end; }
 
-.dsh-kb-markdown { font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
-.dsh-kb-markdown :is(p, ul, ol, blockquote) { max-width: 70ch; }
+.dsh-kb-markdown { font-size: 17px; line-height: 1.8; overflow-wrap: anywhere; }
+.dsh-kb-markdown :is(p, ul, ol, blockquote) { max-width: 66ch; }
 .dsh-kb-markdown p { margin: 0 0 14px; }
 .dsh-kb-markdown :is(h1, h2, h3, h4, h5, h6) { font-weight: 680; line-height: 1.4; margin: 22px 0 10px; scroll-margin-top: 66px; }
 .dsh-kb-markdown h1 { font-size: 24px; letter-spacing: -0.02em; }
@@ -122,7 +123,7 @@ window.__ModuleLoader__.load({
 .dsh-kb-markdown > :first-child { margin-top: 0; }
 .dsh-kb-markdown :is(ul, ol) { margin: 10px 0 16px; padding-inline-start: 24px; }
 .dsh-kb-markdown li { margin: 4px 0; }
-.dsh-kb-markdown blockquote { margin: 14px 0; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--kb-layer); color: var(--kb-muted); white-space: pre-line; }
+.dsh-kb-markdown blockquote { margin: 22px 0; padding: 4px 0 4px 18px; border: 0; border-inline-start: 3px solid color-mix(in srgb, var(--kb-accent) 45%, transparent); border-radius: 0; background: transparent; color: var(--kb-muted); white-space: pre-line; }
 .dsh-kb-markdown blockquote p:last-child { margin: 0; }
 .dsh-kb-markdown code { font-size: 12px; padding: 1px 4px; border: 0; border-radius: 7px; background: var(--kb-layer); }
 .dsh-kb-markdown .dsh-kb-table-scroll { width: 100%; overflow-x: auto; margin: 14px 0; }
@@ -142,7 +143,9 @@ window.__ModuleLoader__.load({
 .dsh-kb-toast.is-error { color: var(--kb-error); border-color: color-mix(in srgb, var(--kb-error) 45%, var(--kb-line)); }
 
 @container (max-width: 820px) {
-  .dsh-kb-workspace { grid-template-columns: minmax(0, 1fr); padding: 4px 10px 10px; }
+  .dsh-kb-workspace { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .dsh-kb-reader-canvas { padding: 0; }
+  .dsh-kb-detail { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; }
   .dsh-kb-detail, .dsh-kb-workspace.is-mobile-detail .dsh-kb-list-pane { display: none; }
   .dsh-kb-workspace.is-mobile-detail .dsh-kb-detail { display: block; }
   .dsh-kb .dsh-kb-mobile-back { display: inline-flex; }
@@ -460,7 +463,7 @@ window.__ModuleLoader__.load({
               error && h('div', { className: 'dsh-kb-empty', role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t('searchError')), h('button', { className: 'dsh-kb-button', type: 'button', onClick: refreshList }, t('refreshList'))),
               !loading && !error && !items.length && h('div', { className: 'dsh-kb-empty', role: 'status' }, t(filter === 'all' ? 'empty' : 'filteredEmpty')),
               !loading && !error && items.length > 0 && h('div', { className: 'dsh-kb-footer' }, nextOffset != null ? h('button', { type: 'button', className: 'dsh-kb-button', onClick: loadMore }, t('loadMore')) : t('noMore')))),
-           h('article', { ref: detailRef, tabIndex: 0, className: 'dsh-kb-detail', 'aria-label': t('detail') }, selected ? h(React.Fragment, null,
+            h('div', { className: 'dsh-kb-reader-canvas' }, h('article', { ref: detailRef, tabIndex: 0, className: 'dsh-kb-detail', 'aria-label': t('detail') }, selected ? h(React.Fragment, null,
              h('header', { className: 'dsh-kb-toolbar' }, h('button', { type: 'button', className: 'dsh-kb-icon dsh-kb-mobile-back', 'aria-label': t('back'), onClick: backToList }, h(Icon, { name: 'back' }), h('span', null, t('back'))),
               h('button', { type: 'button', disabled: !document, className: 'dsh-kb-citation', title: `${t('copyCitation')}: ${citation}`, 'aria-label': `${t('copyCitation')}: ${citation}`, onClick: () => copyText(citation) }, h(Icon, { name: 'link' }), h('span', null, citation)),
               segmented(t('detail'), [['read', t('reading')], ['source', t('original')]], mode, setMode),
@@ -471,7 +474,7 @@ window.__ModuleLoader__.load({
                document && (mode === 'read' ? h(React.Fragment, null, markdown.sections.length >= 3 && h('nav', { className: 'dsh-kb-anchors', 'aria-label': t('sections') }, h('span', { className: 'dsh-kb-muted' }, t('sections')), markdown.sections.map(section => h('button', { type: 'button', key: section.id, onClick: () => goAnchor(section.id) }, section.label))), h('div', { className: 'dsh-kb-markdown' }, markdown.nodes)) : h(React.Fragment, null,
                 h('div', { className: 'dsh-kb-source-head' }, h('span', null, t(endLine === selected.line ? 'line' : 'lineRange').replace('%s', endLine === selected.line ? selected.line : `${selected.line}–${endLine}`)), collapsedSource.length < renderedSource.length && h('button', { type: 'button', className: 'dsh-kb-button', 'aria-expanded': expanded, onClick: () => setExpanded(open => !open) }, t(expanded ? 'collapse' : 'expand'))),
                 h('ol', { className: 'dsh-kb-lines', start: displayLines[0]?.line }, displayLines.map(row => h('li', { key: row.line, className: row.line >= selected.line && row.line <= endLine ? 'dsh-kb-hit' : undefined }, h('span', { className: 'dsh-kb-line-num', 'aria-hidden': true }, row.line), h('code', null, highlightMatches(row.text, query))))))))) : h('div', { className: 'dsh-kb-empty' }, t('choose')))),
-         toast && h('div', { className: `dsh-kb-toast${toast === 'copyError' ? ' is-error' : ''}`, role: 'status' }, t(toast)));
+          toast && h('div', { className: `dsh-kb-toast${toast === 'copyError' ? ' is-error' : ''}`, role: 'status' }, t(toast))));
     }
     function PanelIcon({ size = 18 }) { return h(Icon, { name: 'book', size }); }
     return { inject: ['slots', 'remote', 'layout', 'locale'], async apply(ctx) { await ctx.remote.$mount({ package: '@local/dsh-knowledge-base', descriptors: [descriptor] }); const namespace = 'dsh-knowledge-base'; ctx.effect(() => ctx.locale.register(namespace, { 'zh-CN': Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[0]])), en: Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[1]])) })); const t = key => messages[key]?.[/^zh(?:-|$)/i.test(ctx.locale.getSnapshot().active) ? 0 : 1] ?? key; ctx.inject(['remote.knowledgeBase'], scoped => { scoped.slots.inject('main', () => scoped.slots.register({ name: 'main', key: panelId }, () => h(KnowledgePanel, { ctx: scoped, t }))); scoped.slots.inject('sidebar.panellist', () => scoped.slots.register({ name: 'sidebar.panellist', id: panelId, order: 32, label: () => t('nav') }, PanelIcon)); }); } };
