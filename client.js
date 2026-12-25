@@ -48,14 +48,17 @@ window.__ModuleLoader__.load({
 .dsh-kb :is(.dsh-kb-file, .dsh-kb-version, .dsh-kb-num, .dsh-kb-citation, kbd, .dsh-kb-line-num, .dsh-kb-source-head, code, pre) { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
 /* Top bar: the search shrinks in normal flow. */
-.dsh-kb-top { display: flex; align-items: center; gap: 12px; flex: none; height: 52px; padding: 0 18px; min-width: 0; }
+.dsh-kb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; flex: none; min-height: 52px; padding: 12px 24px 10px; min-width: 0; }
 .dsh-kb-brand { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 0 1 auto; }
 .dsh-kb-brand h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 650; }
+.dsh-kb-top .dsh-kb-brand { order: 1; }
+.dsh-kb-top .dsh-kb-version { order: 2; }
+.dsh-kb-top .dsh-kb-search { order: 3; flex-basis: 100%; }
 .dsh-kb-segment { display: flex; align-items: center; gap: 2px; padding: 2px; border-radius: 8px; background: var(--kb-layer); flex: none; }
 .dsh-kb-segment button { border: 0; background: transparent; border-radius: 7px; padding: 3px 8px; white-space: nowrap; color: var(--kb-muted); font-size: 12px; }
 .dsh-kb-segment button:hover { background: var(--kb-hover); }
 .dsh-kb-segment button[aria-pressed=true] { background: var(--kb-active); color: var(--kb-text); font-weight: 600; }
-.dsh-kb-search { display: flex; align-items: center; gap: 6px; flex: 1 1 520px; min-width: 220px; max-width: 760px; height: 32px; padding: 0 9px; border: 1px solid var(--kb-line); border-radius: 10px; background: var(--kb-layer); color: var(--kb-muted); }
+.dsh-kb-search { display: flex; align-items: center; gap: 6px; flex: 1 1 520px; min-width: 220px; max-width: none; height: 34px; padding: 0 9px; border: 1px solid var(--kb-line); border-radius: 10px; background: var(--kb-layer); color: var(--kb-muted); }
 .dsh-kb-search:focus-within { border-color: var(--kb-accent); }
 .dsh-kb-search input { width: 0; flex: 1; min-width: 0; font: inherit; color: var(--kb-text); outline: none; border: 0; padding: 0; background: transparent; }
 .dsh-kb-search input::placeholder { color: var(--kb-muted); }
