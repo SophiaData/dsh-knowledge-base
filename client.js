@@ -55,7 +55,7 @@ window.__ModuleLoader__.load({
 .dsh-kb-segment button { border: 0; background: transparent; border-radius: 7px; padding: 3px 8px; white-space: nowrap; color: var(--kb-muted); font-size: 12px; }
 .dsh-kb-segment button:hover { background: var(--kb-hover); }
 .dsh-kb-segment button[aria-pressed=true] { background: var(--kb-active); color: var(--kb-text); font-weight: 600; }
-.dsh-kb-search { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; max-width: 420px; height: 32px; padding: 0 9px; border: 1px solid var(--kb-line); border-radius: 10px; background: var(--kb-layer); color: var(--kb-muted); }
+.dsh-kb-search { display: flex; align-items: center; gap: 6px; flex: 1 1 520px; min-width: 220px; max-width: 760px; height: 32px; padding: 0 9px; border: 1px solid var(--kb-line); border-radius: 10px; background: var(--kb-layer); color: var(--kb-muted); }
 .dsh-kb-search:focus-within { border-color: var(--kb-accent); }
 .dsh-kb-search input { width: 0; flex: 1; min-width: 0; font: inherit; color: var(--kb-text); outline: none; border: 0; padding: 0; background: transparent; }
 .dsh-kb-search input::placeholder { color: var(--kb-muted); }
@@ -71,7 +71,7 @@ window.__ModuleLoader__.load({
 .dsh-kb-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; padding: 0 18px 16px 10px; }
 .dsh-kb-workspace.is-desktop-detail { grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); }
 .dsh-kb-list-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.dsh-kb-workspace:not(.is-desktop-detail) .dsh-kb-list-pane { width: min(100%, 720px); margin-inline: auto; }
+.dsh-kb-workspace:not(.is-desktop-detail) .dsh-kb-list-pane { width: min(100%, 1120px); margin-inline: auto; }
 .dsh-kb-list-head { display: grid; gap: 9px; padding: 12px 6px 8px; min-width: 0; }
 .dsh-kb-list-filters { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .dsh-kb-list-head > .dsh-kb-segment { justify-self: start; max-width: 100%; flex-wrap: wrap; }
