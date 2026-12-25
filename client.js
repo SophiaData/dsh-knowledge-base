@@ -68,7 +68,8 @@ window.__ModuleLoader__.load({
 .dsh-kb-dot.is-ready { background: var(--kb-accent); }
 
 /* The list sits directly on the desk; only the detail is a paper surface. */
-.dsh-kb-workspace { display: grid; grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; padding: 0 18px 16px 10px; }
+.dsh-kb-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; padding: 0 18px 16px 10px; }
+.dsh-kb-workspace.is-desktop-detail { grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); }
 .dsh-kb-list-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
 .dsh-kb-list-head { display: grid; gap: 9px; padding: 12px 6px 8px; min-width: 0; }
 .dsh-kb-list-filters { display: flex; align-items: center; gap: 5px; min-width: 0; }
@@ -93,8 +94,10 @@ window.__ModuleLoader__.load({
 .dsh-kb-progress, .dsh-kb-empty, .dsh-kb-footer { padding: 12px; color: var(--kb-muted); }
 .dsh-kb-footer { text-align: center; }
 
-.dsh-kb-reader-canvas { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; padding: 24px 28px 40px; background: var(--kb-desk); }
-.dsh-kb-detail { flex: 1 1 auto; width: min(100%, 800px); min-width: 0; min-height: 0; margin: 0 auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 4px; background: var(--kb-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--kb-text) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--kb-text) 14%, transparent); }
+.dsh-kb-reader-canvas { display: none; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; padding: 24px 28px 40px; background: var(--kb-desk); }
+.dsh-kb-workspace.is-desktop-detail .dsh-kb-reader-canvas { display: flex; }
+.dsh-kb-detail { display: none; flex: 1 1 auto; width: min(100%, 800px); min-width: 0; min-height: 0; margin: 0 auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 4px; background: var(--kb-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--kb-text) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--kb-text) 14%, transparent); }
+.dsh-kb-workspace.is-desktop-detail .dsh-kb-detail { display: block; }
 .dsh-kb-toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 46px; padding: 6px 14px; background: var(--kb-paper); border-bottom: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); }
 .dsh-kb .dsh-kb-citation { min-width: 0; flex: 1; display: flex; align-items: center; gap: 5px; padding: 4px; border: 0; border-radius: 8px; background: transparent; text-align: start; color: var(--kb-muted); font-size: 11px; }
 .dsh-kb-citation:not(:disabled):hover { background: var(--kb-hover); }
@@ -150,11 +153,13 @@ window.__ModuleLoader__.load({
   .dsh-kb-page { padding: 34px 24px 48px; }
 }
 @container (max-width: 820px) {
-  .dsh-kb-workspace { grid-template-columns: minmax(0, 1fr); padding: 0; }
+  .dsh-kb-workspace, .dsh-kb-workspace.is-desktop-detail { grid-template-columns: minmax(0, 1fr); padding: 0; }
   .dsh-kb-reader-canvas { padding: 0; }
   .dsh-kb-detail { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; }
-  .dsh-kb-reader-canvas, .dsh-kb-workspace.is-mobile-detail .dsh-kb-list-pane { display: none; }
+  .dsh-kb-reader-canvas { display: none; }
+  .dsh-kb-workspace.is-mobile-detail .dsh-kb-list-pane { display: none; }
   .dsh-kb-workspace.is-mobile-detail .dsh-kb-reader-canvas { display: flex; }
+  .dsh-kb-workspace.is-mobile-detail .dsh-kb-detail { display: block; }
   .dsh-kb-list-head { width: min(100%, 680px); margin-inline: auto; padding-inline: 16px; }
   .dsh-kb-list-scroll { padding: 8px 16px 24px; }
   .dsh-kb-items { max-width: 648px; margin-inline: auto; gap: 12px; }
@@ -356,9 +361,9 @@ window.__ModuleLoader__.load({
       const locale = React.useSyncExternalStore(fn => ctx.locale.subscribe(fn), () => ctx.locale.getSnapshot());
       const saved = useMemo(loadView, []); const root = useRef(null); const detailRef = useRef(null); const searchRef = useRef(null); const resultRefs = useRef(new Map());
       const generation = useRef(0); const activeMore = useRef(false); const preferred = useRef(saved.selected); const restoreLimit = useRef(saved.loaded); const copyTimer = useRef(); const selectionRef = useRef(saved.selected);
-      const [draft, setDraft] = useState(saved.query); const [state, setState] = useState(saved.state); const [query, setQuery] = useState(saved.query); const [filter, setFilter] = useState(saved.filter); const [items, setItems] = useState([]); const [total, setTotal] = useState(0); const [counts, setCounts] = useState({}); const [nextOffset, setNextOffset] = useState(null); const [loading, setLoading] = useState(true); const [error, setError] = useState(false); const [selection, setSelection] = useState(saved.selected); const [readResult, setReadResult] = useState(null); const [readAttempt, setReadAttempt] = useState(0); const [listAttempt, setListAttempt] = useState(0); const [expanded, setExpanded] = useState(false); const [mode, setMode] = useState('read'); const [mobileDetail, setMobileDetail] = useState(false); const [version, setVersion] = useState(null); const [versionSource, setVersionSource] = useState(''); const [toast, setToast] = useState(null);
+      const [draft, setDraft] = useState(saved.query); const [state, setState] = useState(saved.state); const [desktopDetail, setDesktopDetail] = useState(false); const [query, setQuery] = useState(saved.query); const [filter, setFilter] = useState(saved.filter); const [items, setItems] = useState([]); const [total, setTotal] = useState(0); const [counts, setCounts] = useState({}); const [nextOffset, setNextOffset] = useState(null); const [loading, setLoading] = useState(true); const [error, setError] = useState(false); const [selection, setSelection] = useState(saved.selected); const [readResult, setReadResult] = useState(null); const [readAttempt, setReadAttempt] = useState(0); const [listAttempt, setListAttempt] = useState(0); const [expanded, setExpanded] = useState(false); const [mode, setMode] = useState('read'); const [mobileDetail, setMobileDetail] = useState(false); const [version, setVersion] = useState(null); const [versionSource, setVersionSource] = useState(''); const [toast, setToast] = useState(null);
       useEffect(() => { let active = true; request(ctx, 'status', {}).then(value => { if (active) { setVersion(typeof value.version === 'string' ? value.version : ''); setVersionSource(typeof value.source === 'string' ? value.source : ''); } }).catch(() => { if (active) setVersion(''); }); return () => { active = false; }; }, [ctx]);
-      useEffect(() => { const timer = setTimeout(() => { const clean = draft.trim(); if (clean !== query) { preferred.current = ''; setFilter('all'); setQuery(clean); setMobileDetail(false); } }, 275); return () => clearTimeout(timer); }, [draft, query]);
+      useEffect(() => { const timer = setTimeout(() => { const clean = draft.trim(); if (clean !== query) { preferred.current = ''; setFilter('all'); setQuery(clean); setDesktopDetail(false); setMobileDetail(false); } }, 275); return () => clearTimeout(timer); }, [draft, query]);
       useEffect(() => {
         let active = true; const token = ++generation.current; activeMore.current = false;
         setLoading(true); setError(false); setNextOffset(null); setItems([]); setReadResult(null); setTotal(0); setCounts({});
@@ -421,13 +426,13 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         if (mode === 'source' && document) detailRef.current?.querySelector('.dsh-kb-lines .dsh-kb-hit')?.scrollIntoView({ block: 'start' });
       }, [mode, document, expanded]);
-      function select(next, open = true) { if (next !== selectionRef.current) { selectionRef.current = next; preferred.current = next; setSelection(next); setReadResult(null); setReadAttempt(n => n + 1); } if (open) setMobileDetail(true); }
-      function backToList() { const previous = selectionRef.current; setMobileDetail(false); window.requestAnimationFrame(() => resultRefs.current.get(previous)?.focus()); }
+      function select(next, open = true) { if (next !== selectionRef.current) { selectionRef.current = next; preferred.current = next; setSelection(next); setReadResult(null); setReadAttempt(n => n + 1); } if (open) { setDesktopDetail(true); setMobileDetail(true); } }
+      function backToList() { const previous = selectionRef.current; setDesktopDetail(false); setMobileDetail(false); window.requestAnimationFrame(() => resultRefs.current.get(previous)?.focus()); }
       function close() { backToList(); select('', false); }
       useEffect(() => { if (mobileDetail && selected && root.current?.clientWidth <= 820) detailRef.current?.querySelector('.dsh-kb-mobile-back')?.focus(); }, [mobileDetail, selectedPath, selectedLine]);
-      function submit(value) { const clean = value.trim(); setDraft(clean); if (clean !== query) { preferred.current = ''; setQuery(clean); setFilter('all'); setMobileDetail(false); } }
+      function submit(value) { const clean = value.trim(); setDraft(clean); if (clean !== query) { preferred.current = ''; setQuery(clean); setFilter('all'); setDesktopDetail(false); setMobileDetail(false); } }
       function switchState(next) { if (next === state) return; setState(next); setDraft(''); setQuery(''); setFilter('all'); preferred.current = ''; setMobileDetail(false); setReadAttempt(n => n + 1); }
-      function filterBy(next) { if (next !== filter) { preferred.current = ''; setFilter(next); setMobileDetail(false); } }
+      function filterBy(next) { if (next !== filter) { preferred.current = ''; setFilter(next); setDesktopDetail(false); setMobileDetail(false); } }
       function refreshList() { restoreLimit.current = Math.max(items.length, 20); setReadResult(null); setItems([]); setReadAttempt(n => n + 1); setListAttempt(n => n + 1); }
       function loadMore() {
         if (nextOffset == null || loading || activeMore.current) return;
@@ -467,7 +472,7 @@ window.__ModuleLoader__.load({
              title: versionSource ? `${t('localSource')}: ${versionSource}` : t('manage'), 'aria-label': t('manage') },
              h('span', { className: `dsh-kb-dot${version ? ' is-ready' : ''}`, 'aria-hidden': true }),
              h('span', { role: 'status' }, version === null ? t('versionLoading') : version ? `v${version}` : t('versionUnknown')))),
-        h('div', { className: `dsh-kb-workspace${mobileDetail && selected ? ' is-mobile-detail' : ''}` },
+        h('div', { className: `dsh-kb-workspace${desktopDetail && selected ? ' is-desktop-detail' : ''}${mobileDetail && selected ? ' is-mobile-detail' : ''}` },
           h('section', { className: 'dsh-kb-list-pane', 'aria-label': t('results') },
              h('div', { className: 'dsh-kb-list-head' },
                segmented(t('status'), states.map(s => [s,t(s)]), state, switchState),
