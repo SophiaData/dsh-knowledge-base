@@ -31,7 +31,7 @@ window.__ModuleLoader__.load({
   --kb-paper: var(--dsw-alias-bg-base); --kb-layer: var(--dsw-alias-bg-layer-1); --kb-soft: var(--dsw-alias-bg-layer-2);
   --kb-line: var(--dsw-alias-border-l1); --kb-accent: var(--dsw-alias-brand-primary); --kb-text: var(--dsw-alias-label-primary); --kb-muted: var(--dsw-alias-label-secondary);
   --kb-error: var(--dsw-alias-state-error-primary);
-  --kb-desk: color-mix(in srgb, var(--kb-paper) 65%, var(--kb-soft));
+  --kb-desk: color-mix(in srgb, var(--kb-soft) 78%, var(--kb-paper));
   --kb-hover: color-mix(in srgb, var(--kb-text) 7%, transparent); --kb-active: color-mix(in srgb, var(--kb-text) 11%, transparent);
   --kb-hit: color-mix(in srgb, var(--kb-accent) 17%, var(--kb-layer)); --kb-shadow: 0 4px 16px color-mix(in srgb, var(--kb-text) 7%, transparent);
   container-type: inline-size; position: relative; display: flex; flex-direction: column; flex: 1; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden;
@@ -70,7 +70,9 @@ window.__ModuleLoader__.load({
 /* The list sits directly on the desk; only the detail is a paper surface. */
 .dsh-kb-workspace { display: grid; grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; padding: 0 18px 16px 10px; }
 .dsh-kb-list-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.dsh-kb-list-head { display: flex; align-items: center; justify-content: flex-end; gap: 5px; padding: 3px 6px; min-width: 0; }
+.dsh-kb-list-head { display: grid; gap: 9px; padding: 12px 6px 8px; min-width: 0; }
+.dsh-kb-list-filters { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.dsh-kb-list-head > .dsh-kb-segment { justify-self: start; max-width: 100%; flex-wrap: wrap; }
 .dsh-kb-pills { display: flex; flex: 1; flex-wrap: wrap; gap: 2px; align-items: center; min-width: 0; }
 .dsh-kb .dsh-kb-pill { border: 0; border-radius: 999px; padding: 4px 10px; background: transparent; color: var(--kb-muted); font-size: 12px; white-space: nowrap; flex: none; }
 .dsh-kb .dsh-kb-pill:hover { background: var(--kb-hover); }
@@ -80,20 +82,20 @@ window.__ModuleLoader__.load({
 .dsh-kb-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .dsh-kb-result { position: relative; display: block; width: 100%; padding: 11px 12px; border: 0; border-radius: 10px; background: transparent; text-align: start; }
 .dsh-kb-result:hover { background: var(--kb-hover); }
-.dsh-kb-result[aria-current=true] { background: var(--kb-paper); box-shadow: 0 2px 6px color-mix(in srgb, var(--kb-text) 7%, transparent); }
+.dsh-kb-result[aria-current=true] { background: var(--kb-active); }
 .dsh-kb-result[aria-current=true]::before { content: ""; position: absolute; inset-block: 9px; inset-inline-start: 0; width: 2.5px; border-radius: 7px; background: var(--kb-accent); }
 .dsh-kb-result-title, .dsh-kb-result-snippet { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
-.dsh-kb-result-title { font-size: 13px; font-weight: 650; line-height: 1.4; }
-.dsh-kb-result-snippet { margin: 4px 0; color: var(--kb-muted); font-size: 12px; line-height: 1.5; }
+.dsh-kb-result-title { font-size: 14px; font-weight: 650; line-height: 1.4; }
+.dsh-kb-result-snippet { margin: 4px 0; color: var(--kb-muted); font-size: 12px; line-height: 1.5; -webkit-line-clamp: 1; }
 .dsh-kb-result-meta { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--kb-muted); font-size: 11px; }
 .dsh-kb-file, .dsh-kb-citation span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dsh-kb-badge { flex: none; color: var(--kb-muted); font-size: 11px; }
 .dsh-kb-progress, .dsh-kb-empty, .dsh-kb-footer { padding: 12px; color: var(--kb-muted); }
 .dsh-kb-footer { text-align: center; }
 
-.dsh-kb-reader-canvas { min-width: 0; min-height: 0; overflow: auto; padding: 24px 28px 40px; background: var(--kb-desk); }
-.dsh-kb-detail { width: min(100%, 800px); min-width: 0; min-height: calc(100% - 64px); margin: 0 auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 4px; background: var(--kb-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--kb-text) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--kb-text) 14%, transparent); }
-.dsh-kb-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 14px; background: var(--kb-paper); border-bottom: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); }
+.dsh-kb-reader-canvas { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; padding: 24px 28px 40px; background: var(--kb-desk); }
+.dsh-kb-detail { flex: 1 1 auto; width: min(100%, 800px); min-width: 0; min-height: 0; margin: 0 auto; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 4px; background: var(--kb-paper); box-shadow: 0 1px 2px color-mix(in srgb, var(--kb-text) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--kb-text) 14%, transparent); }
+.dsh-kb-toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 46px; padding: 6px 14px; background: var(--kb-paper); border-bottom: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); }
 .dsh-kb .dsh-kb-citation { min-width: 0; flex: 1; display: flex; align-items: center; gap: 5px; padding: 4px; border: 0; border-radius: 8px; background: transparent; text-align: start; color: var(--kb-muted); font-size: 11px; }
 .dsh-kb-citation:not(:disabled):hover { background: var(--kb-hover); }
 .dsh-kb .dsh-kb-mobile-back { display: none; }
@@ -142,22 +144,39 @@ window.__ModuleLoader__.load({
 .dsh-kb-toast { position: absolute; z-index: 3; inset-inline-end: 18px; bottom: 18px; padding: 7px 12px; border: 1px solid var(--kb-line); border-radius: 8px; background: var(--kb-paper); box-shadow: var(--kb-shadow); }
 .dsh-kb-toast.is-error { color: var(--kb-error); border-color: color-mix(in srgb, var(--kb-error) 45%, var(--kb-line)); }
 
+@container (820px < width <= 1040px) {
+  .dsh-kb-workspace { grid-template-columns: clamp(220px, 24cqi, 248px) minmax(0, 1fr); gap: 12px; }
+  .dsh-kb-reader-canvas { padding: 18px 14px 26px; }
+  .dsh-kb-page { padding: 34px 24px 48px; }
+}
 @container (max-width: 820px) {
   .dsh-kb-workspace { grid-template-columns: minmax(0, 1fr); padding: 0; }
   .dsh-kb-reader-canvas { padding: 0; }
   .dsh-kb-detail { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; }
-  .dsh-kb-detail, .dsh-kb-workspace.is-mobile-detail .dsh-kb-list-pane { display: none; }
-  .dsh-kb-workspace.is-mobile-detail .dsh-kb-detail { display: block; }
+  .dsh-kb-reader-canvas, .dsh-kb-workspace.is-mobile-detail .dsh-kb-list-pane { display: none; }
+  .dsh-kb-workspace.is-mobile-detail .dsh-kb-reader-canvas { display: flex; }
+  .dsh-kb-list-head { width: min(100%, 680px); margin-inline: auto; padding-inline: 16px; }
+  .dsh-kb-list-scroll { padding: 8px 16px 24px; }
+  .dsh-kb-items { max-width: 648px; margin-inline: auto; gap: 12px; }
+  .dsh-kb-result { display: flex; flex-direction: column; align-items: stretch; gap: 5px; background: var(--kb-paper); padding: 16px 18px; border-radius: 14px; box-shadow: var(--kb-shadow); }
+  .dsh-kb-result-title { font-size: 15px; }
+  .dsh-kb-result-snippet { margin: 0; -webkit-line-clamp: 2; }
+  .dsh-kb-result-meta { display: contents; }
+  .dsh-kb-result-meta .dsh-kb-badge { order: -1; color: var(--kb-accent); font-weight: 650; }
+  .dsh-kb-result-meta .dsh-kb-file { margin-top: 3px; color: var(--kb-muted); font-size: 11px; }
+  .dsh-kb-page { padding: 32px clamp(16px, 5cqi, 40px) 48px; }
   .dsh-kb .dsh-kb-mobile-back { display: inline-flex; }
   .dsh-kb-top { gap: 6px; padding-inline: 10px; }
   .dsh-kb-segment button { padding-inline: 5px; }
   .dsh-kb-toolbar { padding-inline: 8px; }
 }
 @container (max-width: 560px) {
-  .dsh-kb-brand h1, .dsh-kb-search kbd, .dsh-kb-copy-label, .dsh-kb-mobile-back > span { display: none; }
-  .dsh-kb-search { padding-inline: 5px; }
+  .dsh-kb-search kbd, .dsh-kb-copy-label, .dsh-kb-mobile-back > span { display: none; }
+  .dsh-kb-top { height: auto; flex-wrap: wrap; padding-block: 8px; }
+  .dsh-kb-search { flex: 1 0 100%; max-width: none; order: 1; }
   .dsh-kb-version [role=status] { max-width: 55px; overflow: hidden; text-overflow: ellipsis; }
-  .dsh-kb-citation svg { display: none; }
+  .dsh-kb .dsh-kb-citation { flex: 1 0 100%; order: 1; }
+  .dsh-kb-markdown :is(h1, h2, h3, h4, h5, h6), .dsh-kb-lines li { scroll-margin-top: 96px; }
 }
 `;
     function Icon({ name, size = 16 }) {
@@ -443,7 +462,6 @@ window.__ModuleLoader__.load({
         h('style', null, styles),
         h('header', { className: 'dsh-kb-top' },
           h('div', { className: 'dsh-kb-brand', title: t('title') }, h(Icon, { name: 'book', size: 20 }), h('h1', null, t('title'))),
-          segmented(t('status'), states.map(s => [s,t(s)]), state, switchState),
            h('form', { className: 'dsh-kb-search', role: 'search', onSubmit: event => { event.preventDefault(); submit(draft); } }, h(Icon, { name: 'search' }), h('input', { ref: searchRef, type: 'text', maxLength: 300, placeholder: t('placeholder'), 'aria-label': t('search'), value: draft, onChange: event => setDraft(event.target.value) }), draft ? button(t('clear'), 'close', () => submit('')) : h('kbd', { title: t('shortcuts') }, '/ · Ctrl/Cmd+K')),
            h('button', { type: 'button', className: 'dsh-kb-version', onClick: () => ctx.layout.selectPanel('plugins'),
              title: versionSource ? `${t('localSource')}: ${versionSource}` : t('manage'), 'aria-label': t('manage') },
@@ -451,9 +469,11 @@ window.__ModuleLoader__.load({
              h('span', { role: 'status' }, version === null ? t('versionLoading') : version ? `v${version}` : t('versionUnknown')))),
         h('div', { className: `dsh-kb-workspace${mobileDetail && selected ? ' is-mobile-detail' : ''}` },
           h('section', { className: 'dsh-kb-list-pane', 'aria-label': t('results') },
-            h('div', { className: 'dsh-kb-list-head' },
+             h('div', { className: 'dsh-kb-list-head' },
+               segmented(t('status'), states.map(s => [s,t(s)]), state, switchState),
+               h('div', { className: 'dsh-kb-list-filters' },
                state === 'formal' && h('div', { className: 'dsh-kb-pills', role: 'group', 'aria-label': t('filters') }, ['all', ...types].map(type => h('button', { key: type, type: 'button', className: 'dsh-kb-pill', 'aria-pressed': filter === type, onClick: () => filterBy(type) }, t(type), (type !== 'all' || filter !== 'all') && ' ', (type !== 'all' || filter !== 'all') && h('span', { className: 'dsh-kb-num' }, type === 'all' && types.every(key => Number.isInteger(counts[key])) ? types.reduce((sum, key) => sum + counts[key], 0) : Number.isInteger(counts[type]) ? counts[type] : '–')))),
-               h('span', { className: 'dsh-kb-list-total dsh-kb-num', title: query || t('results') }, query ? `${t('search')}: ${total}` : total)),
+               h('span', { className: 'dsh-kb-list-total dsh-kb-num', title: query || t('results') }, query ? `${t('search')}: ${total}` : total))),
             h('div', { className: 'dsh-kb-list-scroll' },
               items.length > 0 && h('ul', { className: 'dsh-kb-items' }, items.map(result => {
                 const id = resultKey(result); const filename = result.path.split(/[\\/]/).pop();
@@ -473,8 +493,8 @@ window.__ModuleLoader__.load({
               currentRead?.error && h('div', { role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t(currentRead.stale ? 'stale' : 'readError')), h('button', { type: 'button', className: 'dsh-kb-button', onClick: () => setReadAttempt(n => n + 1) }, t('retry')), currentRead.stale && h('button', { type: 'button', className: 'dsh-kb-button', onClick: refreshList }, t('refreshList'))),
                document && (mode === 'read' ? h(React.Fragment, null, markdown.sections.length >= 3 && h('nav', { className: 'dsh-kb-anchors', 'aria-label': t('sections') }, h('span', { className: 'dsh-kb-muted' }, t('sections')), markdown.sections.map(section => h('button', { type: 'button', key: section.id, onClick: () => goAnchor(section.id) }, section.label))), h('div', { className: 'dsh-kb-markdown' }, markdown.nodes)) : h(React.Fragment, null,
                 h('div', { className: 'dsh-kb-source-head' }, h('span', null, t(endLine === selected.line ? 'line' : 'lineRange').replace('%s', endLine === selected.line ? selected.line : `${selected.line}–${endLine}`)), collapsedSource.length < renderedSource.length && h('button', { type: 'button', className: 'dsh-kb-button', 'aria-expanded': expanded, onClick: () => setExpanded(open => !open) }, t(expanded ? 'collapse' : 'expand'))),
-                h('ol', { className: 'dsh-kb-lines', start: displayLines[0]?.line }, displayLines.map(row => h('li', { key: row.line, className: row.line >= selected.line && row.line <= endLine ? 'dsh-kb-hit' : undefined }, h('span', { className: 'dsh-kb-line-num', 'aria-hidden': true }, row.line), h('code', null, highlightMatches(row.text, query))))))))) : h('div', { className: 'dsh-kb-empty' }, t('choose')))),
-          toast && h('div', { className: `dsh-kb-toast${toast === 'copyError' ? ' is-error' : ''}`, role: 'status' }, t(toast))));
+                 h('ol', { className: 'dsh-kb-lines', start: displayLines[0]?.line }, displayLines.map(row => h('li', { key: row.line, className: row.line >= selected.line && row.line <= endLine ? 'dsh-kb-hit' : undefined }, h('span', { className: 'dsh-kb-line-num', 'aria-hidden': true }, row.line), h('code', null, highlightMatches(row.text, query))))))))) : h('div', { className: 'dsh-kb-empty' }, t('choose'))))),
+          toast && h('div', { className: `dsh-kb-toast${toast === 'copyError' ? ' is-error' : ''}`, role: 'status' }, t(toast)));
     }
     function PanelIcon({ size = 18 }) { return h(Icon, { name: 'book', size }); }
     return { inject: ['slots', 'remote', 'layout', 'locale'], async apply(ctx) { await ctx.remote.$mount({ package: '@local/dsh-knowledge-base', descriptors: [descriptor] }); const namespace = 'dsh-knowledge-base'; ctx.effect(() => ctx.locale.register(namespace, { 'zh-CN': Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[0]])), en: Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[1]])) })); const t = key => messages[key]?.[/^zh(?:-|$)/i.test(ctx.locale.getSnapshot().active) ? 0 : 1] ?? key; ctx.inject(['remote.knowledgeBase'], scoped => { scoped.slots.inject('main', () => scoped.slots.register({ name: 'main', key: panelId }, () => h(KnowledgePanel, { ctx: scoped, t }))); scoped.slots.inject('sidebar.panellist', () => scoped.slots.register({ name: 'sidebar.panellist', id: panelId, order: 32, label: () => t('nav') }, PanelIcon)); }); } };
