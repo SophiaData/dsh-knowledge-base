@@ -35,7 +35,7 @@ window.__ModuleLoader__.load({
   --kb-hover: color-mix(in srgb, var(--kb-text) 7%, transparent); --kb-active: color-mix(in srgb, var(--kb-text) 11%, transparent);
   --kb-hit: color-mix(in srgb, var(--kb-accent) 17%, var(--kb-layer)); --kb-shadow: 0 4px 16px color-mix(in srgb, var(--kb-text) 7%, transparent);
   container-type: inline-size; position: relative; display: flex; flex-direction: column; flex: 1; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden;
-  background: var(--kb-desk); color: var(--kb-text); font-size: 13px; line-height: 1.55;
+  background: var(--kb-paper); color: var(--kb-text); font-size: 13px; line-height: 1.55; margin: 10px; border: 1px solid color-mix(in srgb, var(--kb-line) 55%, transparent); border-radius: 24px; box-shadow: 0 8px 28px color-mix(in srgb, var(--kb-text) 10%, transparent);
 }
 .dsh-kb * { box-sizing: border-box; }
 .dsh-kb :where(button) { font: inherit; color: inherit; cursor: pointer; }
