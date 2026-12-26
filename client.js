@@ -31,13 +31,16 @@ window.__ModuleLoader__.load({
   --kb-paper: var(--dsw-alias-bg-base); --kb-layer: var(--dsw-alias-bg-layer-1); --kb-soft: var(--dsw-alias-bg-layer-2);
   --kb-line: var(--dsw-alias-border-l1); --kb-accent: var(--dsw-alias-brand-primary); --kb-text: var(--dsw-alias-label-primary); --kb-muted: var(--dsw-alias-label-secondary);
   --kb-error: var(--dsw-alias-state-error-primary);
-  --kb-desk: color-mix(in srgb, var(--kb-soft) 78%, var(--kb-paper));
+  --kb-desk: color-mix(in srgb, var(--kb-paper) 92%, #a89579);
+  --kb-category: color-mix(in srgb, #bd590f 78%, var(--kb-text));
   --kb-hover: color-mix(in srgb, var(--kb-text) 7%, transparent); --kb-active: color-mix(in srgb, var(--kb-text) 11%, transparent);
   --kb-hit: color-mix(in srgb, var(--kb-accent) 17%, var(--kb-layer)); --kb-shadow: 0 4px 16px color-mix(in srgb, var(--kb-text) 7%, transparent);
   container-type: inline-size; position: relative; display: flex; flex-direction: column; flex: 1; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden;
-  background: var(--kb-paper); color: var(--kb-text); font-size: 13px; line-height: 1.55; margin: 10px; border: 1px solid color-mix(in srgb, var(--kb-line) 55%, transparent); border-radius: 24px; box-shadow: 0 8px 28px color-mix(in srgb, var(--kb-text) 10%, transparent);
+  box-sizing: border-box; background: var(--kb-desk); color: var(--kb-text); font-size: 15px; line-height: 1.6; padding: 12px min(3%, 32px); scrollbar-color: color-mix(in srgb, var(--kb-muted) 55%, transparent) transparent;
 }
-.dsh-kb * { box-sizing: border-box; }
+.dsh-kb * { box-sizing: border-box; scrollbar-color: color-mix(in srgb, var(--kb-muted) 55%, transparent) transparent; }
+.dsh-kb-shell { container-type: inline-size; display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; width: min(100%, 860px); margin-inline: auto; border-radius: 28px; overflow: hidden; background: var(--kb-paper); border: 1px solid var(--kb-line); box-shadow: 0 12px 40px color-mix(in srgb, var(--kb-text) 8%, transparent); }
+.dsh-kb-shell:has(.is-desktop-detail) { width: min(100%, 1200px); }
 .dsh-kb :where(button) { font: inherit; color: inherit; cursor: pointer; }
 .dsh-kb button:disabled { opacity: .55; cursor: default; }
 .dsh-kb :is(button, article, [tabindex]):focus-visible { outline: 2px solid var(--kb-accent); outline-offset: -2px; }
@@ -48,9 +51,9 @@ window.__ModuleLoader__.load({
 .dsh-kb :is(.dsh-kb-file, .dsh-kb-version, .dsh-kb-num, .dsh-kb-citation, kbd, .dsh-kb-line-num, .dsh-kb-source-head, code, pre) { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
 /* Top bar: the search shrinks in normal flow. */
-.dsh-kb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; flex: none; min-height: 52px; padding: 12px 24px 10px; min-width: 0; }
+.dsh-kb-top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 12px; flex: none; padding: 20px 32px 14px; min-width: 0; }
 .dsh-kb-brand { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 0 1 auto; }
-.dsh-kb-brand h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 650; }
+.dsh-kb-brand h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 19px; font-weight: 650; }
 .dsh-kb-top .dsh-kb-brand { order: 1; }
 .dsh-kb-top .dsh-kb-version { order: 2; }
 .dsh-kb-top .dsh-kb-search { order: 3; width: 100%; flex: 0 0 100%; }
@@ -58,7 +61,7 @@ window.__ModuleLoader__.load({
 .dsh-kb-segment button { border: 0; background: transparent; border-radius: 7px; padding: 3px 8px; white-space: nowrap; color: var(--kb-muted); font-size: 12px; }
 .dsh-kb-segment button:hover { background: var(--kb-hover); }
 .dsh-kb-segment button[aria-pressed=true] { background: var(--kb-active); color: var(--kb-text); font-weight: 600; }
-.dsh-kb-search { display: flex; align-items: center; gap: 6px; flex: 1 1 520px; min-width: 220px; max-width: none; height: 34px; padding: 0 9px; border: 1px solid var(--kb-line); border-radius: 10px; background: var(--kb-layer); color: var(--kb-muted); }
+.dsh-kb-search { display: flex; align-items: center; gap: 10px; min-width: 0; height: 48px; padding: 0 15px; border: 1px solid var(--kb-line); border-radius: 15px; background: var(--kb-paper); box-shadow: var(--kb-shadow); color: var(--kb-muted); }
 .dsh-kb-search:focus-within { border-color: var(--kb-accent); }
 .dsh-kb-search input { width: 0; flex: 1; min-width: 0; font: inherit; color: var(--kb-text); outline: none; border: 0; padding: 0; background: transparent; }
 .dsh-kb-search input::placeholder { color: var(--kb-muted); }
@@ -71,11 +74,11 @@ window.__ModuleLoader__.load({
 .dsh-kb-dot.is-ready { background: var(--kb-accent); }
 
 /* The list sits directly on the desk; only the detail is a paper surface. */
-.dsh-kb-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; padding: 0 18px 16px 10px; }
+.dsh-kb-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; flex: 1; min-width: 0; min-height: 0; background: color-mix(in srgb, var(--kb-desk) 58%, var(--kb-paper)); padding: 0 24px 16px; }
 .dsh-kb-workspace.is-desktop-detail { grid-template-columns: clamp(256px, 26vw, 310px) minmax(0, 1fr); }
 .dsh-kb-list-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; }
-.dsh-kb-workspace:not(.is-desktop-detail) .dsh-kb-list-pane { width: min(100%, 1440px); margin-inline: auto; }
-.dsh-kb-list-head { display: grid; gap: 9px; padding: 12px 6px 8px; min-width: 0; }
+.dsh-kb-workspace:not(.is-desktop-detail) .dsh-kb-list-pane { width: 100%; margin-inline: auto; }
+.dsh-kb-list-head { display: grid; gap: 12px; padding: 16px 8px 18px; min-width: 0; }
 .dsh-kb-list-filters { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .dsh-kb-list-head > .dsh-kb-segment { justify-self: start; max-width: 100%; flex-wrap: wrap; }
 .dsh-kb-pills { display: flex; flex: 1; flex-wrap: wrap; gap: 2px; align-items: center; min-width: 0; }
@@ -84,15 +87,22 @@ window.__ModuleLoader__.load({
 .dsh-kb .dsh-kb-pill[aria-pressed=true] { background: var(--kb-active); color: var(--kb-text); font-weight: 600; }
 .dsh-kb-list-total { color: var(--kb-muted); font-size: 11px; white-space: nowrap; flex: none; }
 .dsh-kb-list-scroll { flex: 1; min-height: 0; padding: 4px 6px 10px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.dsh-kb-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.dsh-kb-result { position: relative; display: block; width: 100%; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--kb-line) 70%, transparent); border-radius: 14px; background: var(--kb-paper); text-align: start; box-shadow: 0 2px 10px color-mix(in srgb, var(--kb-text) 5%, transparent); }
+.dsh-kb-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.dsh-kb-result { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 7px; width: 100%; padding: 22px 24px; border: 1px solid color-mix(in srgb, var(--kb-line) 45%, transparent); border-radius: 16px; background: var(--kb-paper); text-align: start; box-shadow: 0 2px 10px color-mix(in srgb, var(--kb-text) 6%, transparent); }
 .dsh-kb-result:hover { background: color-mix(in srgb, var(--kb-paper) 92%, var(--kb-accent)); }
 .dsh-kb-result[aria-current=true] { background: var(--kb-paper); border-color: color-mix(in srgb, var(--kb-accent) 42%, var(--kb-line)); }
 .dsh-kb-result[aria-current=true]::before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: -1px; width: 3px; border-radius: 7px; background: var(--kb-accent); }
 .dsh-kb-result-title, .dsh-kb-result-snippet { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
-.dsh-kb-result-title { font-size: 14px; font-weight: 650; line-height: 1.4; }
-.dsh-kb-result-snippet { margin: 4px 0; color: var(--kb-muted); font-size: 12px; line-height: 1.5; -webkit-line-clamp: 1; }
-.dsh-kb-result-meta { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--kb-muted); font-size: 11px; }
+.dsh-kb-result-title { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.dsh-kb-result-snippet { margin: 0; color: var(--kb-muted); font-size: 14px; line-height: 1.65; -webkit-line-clamp: 2; }
+.dsh-kb-result-meta { display: contents; color: var(--kb-muted); font-size: 12px; }
+.dsh-kb-result-meta .dsh-kb-badge { order: -1; color: var(--kb-category); font-size: 13px; font-weight: 650; }
+.dsh-kb-result-meta .dsh-kb-file { margin-top: 4px; }
+.dsh-kb-workspace:not(.is-desktop-detail) .dsh-kb-result[aria-current=true] { border-color: color-mix(in srgb, var(--kb-line) 45%, transparent); }
+.dsh-kb-workspace:not(.is-desktop-detail) .dsh-kb-result[aria-current=true]::before { display: none; }
+.dsh-kb-workspace.is-desktop-detail .dsh-kb-result { padding: 12px; gap: 4px; }
+.dsh-kb-workspace.is-desktop-detail .dsh-kb-result-title { font-size: 14px; }
+.dsh-kb-workspace.is-desktop-detail .dsh-kb-result-snippet { font-size: 12px; -webkit-line-clamp: 1; }
 .dsh-kb-file, .dsh-kb-citation span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dsh-kb-badge { flex: none; color: var(--kb-muted); font-size: 11px; }
 .dsh-kb-progress, .dsh-kb-empty, .dsh-kb-footer { padding: 12px; color: var(--kb-muted); }
@@ -165,18 +175,18 @@ window.__ModuleLoader__.load({
   .dsh-kb-workspace.is-mobile-detail .dsh-kb-list-pane { display: none; }
   .dsh-kb-workspace.is-mobile-detail .dsh-kb-reader-canvas { display: flex; }
   .dsh-kb-workspace.is-mobile-detail .dsh-kb-detail { display: block; }
-  .dsh-kb-list-head { width: min(100%, 680px); margin-inline: auto; padding-inline: 16px; }
+  .dsh-kb-list-head { width: 100%; margin-inline: auto; padding-inline: 16px; }
   .dsh-kb-list-scroll { padding: 8px 16px 24px; }
-  .dsh-kb-items { max-width: 648px; margin-inline: auto; gap: 12px; }
+  .dsh-kb-items { margin-inline: auto; gap: 12px; }
   .dsh-kb-result { display: flex; flex-direction: column; align-items: stretch; gap: 5px; background: var(--kb-paper); padding: 16px 18px; border-radius: 14px; box-shadow: var(--kb-shadow); }
   .dsh-kb-result-title { font-size: 15px; }
   .dsh-kb-result-snippet { margin: 0; -webkit-line-clamp: 2; }
   .dsh-kb-result-meta { display: contents; }
-  .dsh-kb-result-meta .dsh-kb-badge { order: -1; color: var(--kb-accent); font-weight: 650; }
+  .dsh-kb-result-meta .dsh-kb-badge { order: -1; color: var(--kb-category); font-weight: 650; }
   .dsh-kb-result-meta .dsh-kb-file { margin-top: 3px; color: var(--kb-muted); font-size: 11px; }
   .dsh-kb-page { padding: 32px clamp(16px, 5cqi, 40px) 48px; }
   .dsh-kb .dsh-kb-mobile-back { display: inline-flex; }
-  .dsh-kb-top { gap: 6px; padding-inline: 10px; }
+  .dsh-kb-top { gap: 10px; padding-inline: 16px; }
   .dsh-kb-segment button { padding-inline: 5px; }
   .dsh-kb-toolbar { padding-inline: 8px; }
 }
@@ -436,7 +446,7 @@ window.__ModuleLoader__.load({
       function close() { backToList(); select('', false); }
       useEffect(() => { if (mobileDetail && selected && root.current?.clientWidth <= 820) detailRef.current?.querySelector('.dsh-kb-mobile-back')?.focus(); }, [mobileDetail, selectedPath, selectedLine]);
       function submit(value) { const clean = value.trim(); setDraft(clean); if (clean !== query) { preferred.current = ''; setQuery(clean); setFilter('all'); setDesktopDetail(false); setMobileDetail(false); } }
-      function switchState(next) { if (next === state) return; setState(next); setDraft(''); setQuery(''); setFilter('all'); preferred.current = ''; setMobileDetail(false); setReadAttempt(n => n + 1); }
+      function switchState(next) { if (next === state) return; setState(next); setDraft(''); setQuery(''); setFilter('all'); preferred.current = ''; setDesktopDetail(false); setMobileDetail(false); setReadAttempt(n => n + 1); }
       function filterBy(next) { if (next !== filter) { preferred.current = ''; setFilter(next); setDesktopDetail(false); setMobileDetail(false); } }
       function refreshList() { restoreLimit.current = Math.max(items.length, 20); setReadResult(null); setItems([]); setReadAttempt(n => n + 1); setListAttempt(n => n + 1); }
       function loadMore() {
@@ -469,7 +479,7 @@ window.__ModuleLoader__.load({
       const segmented = (label, values, active, action) => h('div', { className: 'dsh-kb-segment', role: 'group', 'aria-label': label }, values.map(([value, caption]) => h('button', { type: 'button', key: value, 'aria-pressed': active === value, onClick: () => action(value) }, caption)));
       const goAnchor = id => { const target = [...(detailRef.current?.querySelectorAll('[id]') || [])].find(node => node.id === id); target?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
       return h('section', { className: 'dsh-kb', ref: root, 'aria-label': t('title') },
-        h('style', null, styles),
+        h('style', null, styles), h('div', { className: 'dsh-kb-shell' },
         h('header', { className: 'dsh-kb-top' },
           h('div', { className: 'dsh-kb-brand', title: t('title') }, h(Icon, { name: 'book', size: 20 }), h('h1', null, t('title'))),
            h('form', { className: 'dsh-kb-search', role: 'search', onSubmit: event => { event.preventDefault(); submit(draft); } }, h(Icon, { name: 'search' }), h('input', { ref: searchRef, type: 'text', maxLength: 300, placeholder: t('placeholder'), 'aria-label': t('search'), value: draft, onChange: event => setDraft(event.target.value) }), draft ? button(t('clear'), 'close', () => submit('')) : h('kbd', { title: t('shortcuts') }, '/ · Ctrl/Cmd+K')),
@@ -487,7 +497,7 @@ window.__ModuleLoader__.load({
             h('div', { className: 'dsh-kb-list-scroll' },
               items.length > 0 && h('ul', { className: 'dsh-kb-items' }, items.map(result => {
                 const id = resultKey(result); const filename = result.path.split(/[\\/]/).pop();
-                return h('li', { key: id }, h('button', { type: 'button', className: 'dsh-kb-result', ref: node => { if (node) resultRefs.current.set(id, node); else resultRefs.current.delete(id); }, 'aria-current': selection === id ? 'true' : undefined, onClick: () => select(id) }, h('div', { className: 'dsh-kb-result-title' }, highlightMatches(result.title || filename, query)), result.snippet && h('div', { className: 'dsh-kb-result-snippet' }, highlightMatches(result.snippet.replace(/\s+/g, ' '), query)), h('div', { className: 'dsh-kb-result-meta' }, state === 'formal' && types.includes(result.type) && h('span', { className: 'dsh-kb-badge' }, t(result.type)), h('span', { title: sourceLabel(result.path, result.line, result.endLine), className: 'dsh-kb-file' }, sourceLabel(filename, result.line, result.endLine)))));
+                return h('li', { key: id }, h('button', { type: 'button', className: 'dsh-kb-result', ref: node => { if (node) resultRefs.current.set(id, node); else resultRefs.current.delete(id); }, 'aria-current': selection === id ? 'true' : undefined, onClick: () => select(id) }, h('div', { className: 'dsh-kb-result-title' }, highlightMatches(result.title || filename, query)), result.snippet && h('div', { className: 'dsh-kb-result-snippet' }, highlightMatches(result.snippet.replace(/\s+/g, ' '), query)), h('div', { className: 'dsh-kb-result-meta' }, state === 'formal' && types.includes(result.type) && h('span', { className: 'dsh-kb-badge' }, t(result.type)), h('span', { title: sourceLabel(result.path, result.line, result.endLine), className: 'dsh-kb-file' }, sourceLabel(result.path, result.line, result.endLine)))));
               })),
               loading && h('div', { className: 'dsh-kb-progress', role: 'status' }, t('loading')),
               error && h('div', { className: 'dsh-kb-empty', role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t('searchError')), h('button', { className: 'dsh-kb-button', type: 'button', onClick: refreshList }, t('refreshList'))),
@@ -504,7 +514,7 @@ window.__ModuleLoader__.load({
                document && (mode === 'read' ? h(React.Fragment, null, markdown.sections.length >= 3 && h('nav', { className: 'dsh-kb-anchors', 'aria-label': t('sections') }, h('span', { className: 'dsh-kb-muted' }, t('sections')), markdown.sections.map(section => h('button', { type: 'button', key: section.id, onClick: () => goAnchor(section.id) }, section.label))), h('div', { className: 'dsh-kb-markdown' }, markdown.nodes)) : h(React.Fragment, null,
                 h('div', { className: 'dsh-kb-source-head' }, h('span', null, t(endLine === selected.line ? 'line' : 'lineRange').replace('%s', endLine === selected.line ? selected.line : `${selected.line}–${endLine}`)), collapsedSource.length < renderedSource.length && h('button', { type: 'button', className: 'dsh-kb-button', 'aria-expanded': expanded, onClick: () => setExpanded(open => !open) }, t(expanded ? 'collapse' : 'expand'))),
                  h('ol', { className: 'dsh-kb-lines', start: displayLines[0]?.line }, displayLines.map(row => h('li', { key: row.line, className: row.line >= selected.line && row.line <= endLine ? 'dsh-kb-hit' : undefined }, h('span', { className: 'dsh-kb-line-num', 'aria-hidden': true }, row.line), h('code', null, highlightMatches(row.text, query))))))))) : h('div', { className: 'dsh-kb-empty' }, t('choose'))))),
-          toast && h('div', { className: `dsh-kb-toast${toast === 'copyError' ? ' is-error' : ''}`, role: 'status' }, t(toast)));
+          toast && h('div', { className: `dsh-kb-toast${toast === 'copyError' ? ' is-error' : ''}`, role: 'status' }, t(toast))));
     }
     function PanelIcon({ size = 18 }) { return h(Icon, { name: 'book', size }); }
     return { inject: ['slots', 'remote', 'layout', 'locale'], async apply(ctx) { await ctx.remote.$mount({ package: '@local/dsh-knowledge-base', descriptors: [descriptor] }); const namespace = 'dsh-knowledge-base'; ctx.effect(() => ctx.locale.register(namespace, { 'zh-CN': Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[0]])), en: Object.fromEntries(Object.entries(messages).map(([key, pair]) => [key, pair[1]])) })); const t = key => messages[key]?.[/^zh(?:-|$)/i.test(ctx.locale.getSnapshot().active) ? 0 : 1] ?? key; ctx.inject(['remote.knowledgeBase'], scoped => { scoped.slots.inject('main', () => scoped.slots.register({ name: 'main', key: panelId }, () => h(KnowledgePanel, { ctx: scoped, t }))); scoped.slots.inject('sidebar.panellist', () => scoped.slots.register({ name: 'sidebar.panellist', id: panelId, order: 32, label: () => t('nav') }, PanelIcon)); }); } };
