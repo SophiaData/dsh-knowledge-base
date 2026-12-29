@@ -266,8 +266,14 @@ export function createKnowledge(root, version) {
     }
   }
 
+  async function metagraph() {
+    try { return JSON.parse(await readFile(new URL('./metadata-graph.json', import.meta.url), 'utf8')) }
+    catch { return { error: '无法读取表血缘快照。' } }
+  }
+
   return async (action, input) => {
     if (action === 'status') return { version, source: base }
+    if (action === 'metagraph') return metagraph()
     if (action === 'graph') return list(input?.state ?? 'formal', input?.query ?? '', input?.offset ?? 0, 'all', input?.domain ?? 'ord')
     if (action === 'resolve' && Array.isArray(input?.refs)) return list(input.state, input.query ?? '', 0, 'all', undefined, input.refs)
     if (action === 'list') return list(input?.state, input?.query, input?.offset, input?.type)

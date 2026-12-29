@@ -1,0 +1,7460 @@
+{
+ "generatedAt": "2026-12-29T13:09:09.988Z",
+ "scope": "订单域及营销域生产 SQL 扫描快照",
+ "source": "DataWorks 生产节点脚本 + get_table_ddl 实时元数据",
+ "tables": [
+  {
+   "id": "giikin.dim_pub_line_all",
+   "project": "giikin",
+   "name": "dim_pub_line_all",
+   "columns": [
+    {
+     "name": "line_id",
+     "type": "STRING",
+     "comment": "线路id",
+     "partition": false
+    },
+    {
+     "name": "line_code",
+     "type": "STRING",
+     "comment": "线路代码",
+     "partition": false
+    },
+    {
+     "name": "line_name",
+     "type": "STRING",
+     "comment": "线路名称",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "DATETIME",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "DATETIME",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "currency_id",
+     "type": "STRING",
+     "comment": "币种id",
+     "partition": false
+    },
+    {
+     "name": "language_id",
+     "type": "STRING",
+     "comment": "语种id",
+     "partition": false
+    },
+    {
+     "name": "language_name",
+     "type": "STRING",
+     "comment": "语种名称",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "currency_name",
+     "type": "STRING",
+     "comment": "币种名称",
+     "partition": false
+    },
+    {
+     "name": "language_1_code",
+     "type": "STRING",
+     "comment": "语种编码(ISO 639-1)",
+     "partition": false
+    },
+    {
+     "name": "language_3_code",
+     "type": "STRING",
+     "comment": "语种编码(ISO 639-3)",
+     "partition": false
+    },
+    {
+     "name": "language_name_list",
+     "type": "STRING",
+     "comment": "语种名称列表",
+     "partition": false
+    },
+    {
+     "name": "phone_area_code",
+     "type": "STRING",
+     "comment": "电话区号",
+     "partition": false
+    },
+    {
+     "name": "timezone",
+     "type": "STRING",
+     "comment": "时区",
+     "partition": false
+    },
+    {
+     "name": "currency_kv",
+     "type": "STRING",
+     "comment": "币种键值对 key-value 例 美元-USD",
+     "partition": false
+    },
+    {
+     "name": "country_area",
+     "type": "STRING",
+     "comment": "国家面积 单位平方千米",
+     "partition": false
+    },
+    {
+     "name": "country_3_code",
+     "type": "STRING",
+     "comment": "线路三字码",
+     "partition": false
+    },
+    {
+     "name": "country_domain",
+     "type": "STRING",
+     "comment": "线路顶级域名",
+     "partition": false
+    },
+    {
+     "name": "phone_length_list",
+     "type": "STRING",
+     "comment": "电话长度列表",
+     "partition": false
+    },
+    {
+     "name": "max_phone_length",
+     "type": "BIGINT",
+     "comment": "最大电话长度",
+     "partition": false
+    },
+    {
+     "name": "continent_en_name",
+     "type": "STRING",
+     "comment": "大洲英文名称",
+     "partition": false
+    },
+    {
+     "name": "continent_cn_name",
+     "type": "STRING",
+     "comment": "大洲中文名称",
+     "partition": false
+    },
+    {
+     "name": "continent_area",
+     "type": "STRING",
+     "comment": "区域名称 例：东南亚，中东",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "分区字段",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dim_pub_team_all",
+   "project": "giikin",
+   "name": "dim_pub_team_all",
+   "columns": [
+    {
+     "name": "team_id",
+     "type": "STRING",
+     "comment": "团队id",
+     "partition": false
+    },
+    {
+     "name": "team_name",
+     "type": "STRING",
+     "comment": "团队名称",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "STRING",
+     "comment": "组织编码",
+     "partition": false
+    },
+    {
+     "name": "team_alias",
+     "type": "STRING",
+     "comment": "别名",
+     "partition": false
+    },
+    {
+     "name": "team_owner",
+     "type": "STRING",
+     "comment": "团队负责人",
+     "partition": false
+    },
+    {
+     "name": "family_code",
+     "type": "STRING",
+     "comment": "家族编码",
+     "partition": false
+    },
+    {
+     "name": "family_name",
+     "type": "STRING",
+     "comment": "家族名称",
+     "partition": false
+    },
+    {
+     "name": "simple_family_name",
+     "type": "STRING",
+     "comment": "家族名称简称",
+     "partition": false
+    },
+    {
+     "name": "family_owner",
+     "type": "STRING",
+     "comment": "家族负责人id",
+     "partition": false
+    },
+    {
+     "name": "is_join_salary",
+     "type": "STRING",
+     "comment": "是否参与薪资绩效考核",
+     "partition": false
+    },
+    {
+     "name": "company_subject_id",
+     "type": "STRING",
+     "comment": "公司主体id",
+     "partition": false
+    },
+    {
+     "name": "company_subject_name",
+     "type": "STRING",
+     "comment": "公司主体名称",
+     "partition": false
+    },
+    {
+     "name": "business_type_id",
+     "type": "STRING",
+     "comment": "业务属性id",
+     "partition": false
+    },
+    {
+     "name": "business_type_name",
+     "type": "STRING",
+     "comment": "业务属性名称",
+     "partition": false
+    },
+    {
+     "name": "is_multi_currency",
+     "type": "STRING",
+     "comment": "是否多币种团队",
+     "partition": false
+    },
+    {
+     "name": "type_name",
+     "type": "STRING",
+     "comment": "市场类型",
+     "partition": false
+    },
+    {
+     "name": "is_brand",
+     "type": "STRING",
+     "comment": "是否品牌团队",
+     "partition": false
+    },
+    {
+     "name": "team_job",
+     "type": "STRING",
+     "comment": "团队关联的岗位, job1,job2...",
+     "partition": false
+    },
+    {
+     "name": "team_experience",
+     "type": "STRING",
+     "comment": "经验",
+     "partition": false
+    },
+    {
+     "name": "team_coin",
+     "type": "STRING",
+     "comment": "金币",
+     "partition": false
+    },
+    {
+     "name": "team_status",
+     "type": "STRING",
+     "comment": "状态",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "STRING",
+     "comment": "添加时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "STRING",
+     "comment": "修改时间",
+     "partition": false
+    },
+    {
+     "name": "display_org_code",
+     "type": "STRING",
+     "comment": "前端展示组织code",
+     "partition": false
+    },
+    {
+     "name": "display_family_code",
+     "type": "STRING",
+     "comment": "前端展示家族编码",
+     "partition": false
+    },
+    {
+     "name": "display_family_name",
+     "type": "STRING",
+     "comment": "前端展示家族名称",
+     "partition": false
+    },
+    {
+     "name": "display_simple_family_name",
+     "type": "STRING",
+     "comment": "前端展示家族名称简称",
+     "partition": false
+    },
+    {
+     "name": "company_id",
+     "type": "STRING",
+     "comment": "企业ID",
+     "partition": false
+    },
+    {
+     "name": "remark",
+     "type": "STRING",
+     "comment": "备注",
+     "partition": false
+    },
+    {
+     "name": "is_cs_mp",
+     "type": "STRING",
+     "comment": "是否郑州客服中台",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "日分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dmr_mkt_ad_effect_day",
+   "project": "giikin",
+   "name": "dmr_mkt_ad_effect_day",
+   "columns": [
+    {
+     "name": "platform",
+     "type": "STRING",
+     "comment": "平台",
+     "partition": false
+    },
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组ID",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列ID",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账号ID",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账号名称",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "花费日期",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "广告花费",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光量",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "点击量",
+     "partition": false
+    },
+    {
+     "name": "buys",
+     "type": "BIGINT",
+     "comment": "购买次数",
+     "partition": false
+    },
+    {
+     "name": "add_cart_cnt",
+     "type": "BIGINT",
+     "comment": "加入购物车次数",
+     "partition": false
+    },
+    {
+     "name": "add_pay_info_cnt",
+     "type": "BIGINT",
+     "comment": "加入支付信息次数",
+     "partition": false
+    },
+    {
+     "name": "play_25_vv",
+     "type": "BIGINT",
+     "comment": "播放进度>= 25% 的视频播放数",
+     "partition": false
+    },
+    {
+     "name": "play_50_vv",
+     "type": "BIGINT",
+     "comment": "播放进度>= 50% 的视频播放数",
+     "partition": false
+    },
+    {
+     "name": "play_75_vv",
+     "type": "BIGINT",
+     "comment": "播放进度>= 75% 的视频播放数",
+     "partition": false
+    },
+    {
+     "name": "play_100_vv",
+     "type": "BIGINT",
+     "comment": "播放进度到  100% 的视频播放数",
+     "partition": false
+    },
+    {
+     "name": "vv",
+     "type": "BIGINT",
+     "comment": "视频播放数",
+     "partition": false
+    },
+    {
+     "name": "avg_vv_dur",
+     "type": "DECIMAL(38,18)",
+     "comment": "平均播放时长",
+     "partition": false
+    },
+    {
+     "name": "spend_cny_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币花费",
+     "partition": false
+    },
+    {
+     "name": "line_code",
+     "type": "STRING",
+     "comment": "线路编码",
+     "partition": false
+    },
+    {
+     "name": "line_name",
+     "type": "STRING",
+     "comment": "线路名称",
+     "partition": false
+    },
+    {
+     "name": "site_id",
+     "type": "STRING",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "STRING",
+     "comment": "商品id",
+     "partition": false
+    },
+    {
+     "name": "opt_id",
+     "type": "STRING",
+     "comment": "优化师id",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "STRING",
+     "comment": "组织编码",
+     "partition": false
+    },
+    {
+     "name": "family_name",
+     "type": "STRING",
+     "comment": "家族名称",
+     "partition": false
+    },
+    {
+     "name": "team_id",
+     "type": "STRING",
+     "comment": "团队id",
+     "partition": false
+    },
+    {
+     "name": "likes_cnt",
+     "type": "BIGINT",
+     "comment": "点赞数",
+     "partition": false
+    },
+    {
+     "name": "comments_cnt",
+     "type": "BIGINT",
+     "comment": "评论数",
+     "partition": false
+    },
+    {
+     "name": "shares_cnt",
+     "type": "BIGINT",
+     "comment": "分享数",
+     "partition": false
+    },
+    {
+     "name": "uv",
+     "type": "BIGINT",
+     "comment": "触达数",
+     "partition": false
+    },
+    {
+     "name": "cnv",
+     "type": "BIGINT",
+     "comment": "转化数",
+     "partition": false
+    },
+    {
+     "name": "order_cnt",
+     "type": "BIGINT",
+     "comment": "广告订单数",
+     "partition": false
+    },
+    {
+     "name": "order_cny_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币订单金额",
+     "partition": false
+    },
+    {
+     "name": "effect_order_cnt",
+     "type": "BIGINT",
+     "comment": "有效订单数",
+     "partition": false
+    },
+    {
+     "name": "video_play_3_cnt",
+     "type": "BIGINT",
+     "comment": "3s视频播放数(facebook)",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "分区字段",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_effect_facebook_day",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告ID",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组ID",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列ID",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账号ID",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账号名称",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "广告花费",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光量",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "点击量",
+     "partition": false
+    },
+    {
+     "name": "buys",
+     "type": "BIGINT",
+     "comment": "购买次数",
+     "partition": false
+    },
+    {
+     "name": "add_cart_cnt",
+     "type": "BIGINT",
+     "comment": "加购量",
+     "partition": false
+    },
+    {
+     "name": "add_pay_info_cnt",
+     "type": "BIGINT",
+     "comment": "添加支付信息量",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "广告花费日期",
+     "partition": false
+    },
+    {
+     "name": "pull_time",
+     "type": "STRING",
+     "comment": "数据拉取日期",
+     "partition": false
+    },
+    {
+     "name": "spend_cny_amt",
+     "type": "DECIMAL(24,6)",
+     "comment": "人民币花费",
+     "partition": false
+    },
+    {
+     "name": "in_clicks",
+     "type": "BIGINT",
+     "comment": "链接点击",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_effect_full_facebook_day",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组id",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "花费日期",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账户id",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账户名称",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "create_date",
+     "type": "STRING",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_date",
+     "type": "STRING",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "ad_purpose",
+     "type": "STRING",
+     "comment": "投放目的/优化目标",
+     "partition": false
+    },
+    {
+     "name": "buy_type",
+     "type": "STRING",
+     "comment": "购买类型",
+     "partition": false
+    },
+    {
+     "name": "frequency",
+     "type": "STRING",
+     "comment": "频率",
+     "partition": false
+    },
+    {
+     "name": "play_75_vv",
+     "type": "BIGINT",
+     "comment": "播放进度为75%的播放数",
+     "partition": false
+    },
+    {
+     "name": "play_95_vv",
+     "type": "BIGINT",
+     "comment": "播放进度为95%的播放数",
+     "partition": false
+    },
+    {
+     "name": "play_25_vv",
+     "type": "BIGINT",
+     "comment": "播放进度为25%的播放数",
+     "partition": false
+    },
+    {
+     "name": "play_50_vv",
+     "type": "BIGINT",
+     "comment": "播放进度为50%的播放数",
+     "partition": false
+    },
+    {
+     "name": "play_100_vv",
+     "type": "BIGINT",
+     "comment": "播放进度为100%的播放数",
+     "partition": false
+    },
+    {
+     "name": "vv",
+     "type": "BIGINT",
+     "comment": "视频播放数",
+     "partition": false
+    },
+    {
+     "name": "avg_vv_dur",
+     "type": "DECIMAL(38,18)",
+     "comment": "平均观看时长",
+     "partition": false
+    },
+    {
+     "name": "spend_cny_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币花费",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "原币花费",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光数",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "全部点击数",
+     "partition": false
+    },
+    {
+     "name": "in_clicks",
+     "type": "BIGINT",
+     "comment": "链接点击数",
+     "partition": false
+    },
+    {
+     "name": "uv",
+     "type": "BIGINT",
+     "comment": "触达数",
+     "partition": false
+    },
+    {
+     "name": "in_post_cnt",
+     "type": "BIGINT",
+     "comment": "链接帖子互动量",
+     "partition": false
+    },
+    {
+     "name": "play_30_cnt",
+     "type": "BIGINT",
+     "comment": "视频播放30s的次数",
+     "partition": false
+    },
+    {
+     "name": "action_list",
+     "type": "STRING",
+     "comment": "视频播放数据合集",
+     "partition": false
+    },
+    {
+     "name": "json_data",
+     "type": "STRING",
+     "comment": "原始json字段",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_effect_google_day",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_effect_google_day",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告ID",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组ID",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列ID",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账号ID",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账号名称",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "广告花费",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光量",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "点击量",
+     "partition": false
+    },
+    {
+     "name": "buys",
+     "type": "BIGINT",
+     "comment": "购买次数",
+     "partition": false
+    },
+    {
+     "name": "vv",
+     "type": "BIGINT",
+     "comment": "视频播放量",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "广告花费日期",
+     "partition": false
+    },
+    {
+     "name": "ad_time",
+     "type": "STRING",
+     "comment": "广告效果时间",
+     "partition": false
+    },
+    {
+     "name": "pull_time",
+     "type": "STRING",
+     "comment": "数据拉取日期",
+     "partition": false
+    },
+    {
+     "name": "spend_cny_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币花费",
+     "partition": false
+    },
+    {
+     "name": "all_cnv",
+     "type": "BIGINT",
+     "comment": "所有转化次数",
+     "partition": false
+    },
+    {
+     "name": "uv",
+     "type": "BIGINT",
+     "comment": "触达数",
+     "partition": false
+    },
+    {
+     "name": "likes_cnt",
+     "type": "BIGINT",
+     "comment": "点赞数",
+     "partition": false
+    },
+    {
+     "name": "shares_cnt",
+     "type": "BIGINT",
+     "comment": "分享数",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "分区字段",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_effect_line_day",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_effect_line_day",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "花费日期",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组id",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账户id",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账户名称",
+     "partition": false
+    },
+    {
+     "name": "platform",
+     "type": "STRING",
+     "comment": "广告平台",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "原币花费",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "点击",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光",
+     "partition": false
+    },
+    {
+     "name": "buys",
+     "type": "BIGINT",
+     "comment": "购买次数",
+     "partition": false
+    },
+    {
+     "name": "all_cnv",
+     "type": "BIGINT",
+     "comment": "所有转化次数",
+     "partition": false
+    },
+    {
+     "name": "spend_cny_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币花费金额",
+     "partition": false
+    },
+    {
+     "name": "pull_time",
+     "type": "STRING",
+     "comment": "拉取时间",
+     "partition": false
+    },
+    {
+     "name": "json_data",
+     "type": "STRING",
+     "comment": "json数据",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "获取时间日期",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_effect_snapchat_day",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组id",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账户id",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账户名称",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "花费日期",
+     "partition": false
+    },
+    {
+     "name": "pull_timestamp",
+     "type": "STRING",
+     "comment": "拉取时间",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "原币花费金额",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "点击量",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光量",
+     "partition": false
+    },
+    {
+     "name": "uv",
+     "type": "BIGINT",
+     "comment": "用户数",
+     "partition": false
+    },
+    {
+     "name": "buys",
+     "type": "BIGINT",
+     "comment": "购买量",
+     "partition": false
+    },
+    {
+     "name": "vv",
+     "type": "BIGINT",
+     "comment": "视频播放量",
+     "partition": false
+    },
+    {
+     "name": "play_25_vv",
+     "type": "BIGINT",
+     "comment": "播放量进度至25% 的视频播放量",
+     "partition": false
+    },
+    {
+     "name": "play_50_vv",
+     "type": "BIGINT",
+     "comment": "播放量进度至50% 的视频播放量",
+     "partition": false
+    },
+    {
+     "name": "play_75_vv",
+     "type": "BIGINT",
+     "comment": "播放量进度至75% 的视频播放量",
+     "partition": false
+    },
+    {
+     "name": "play_100_vv",
+     "type": "BIGINT",
+     "comment": "播放量进度至100% 的视频播放量",
+     "partition": false
+    },
+    {
+     "name": "spend_cny_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币花费",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "分区字段",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_effect_tiktok_hour",
+   "columns": [
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "spend_date",
+     "type": "STRING",
+     "comment": "花费日期",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账户id",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账户名称",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种代码",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组id",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "ad_group_name",
+     "type": "STRING",
+     "comment": "广告组名称",
+     "partition": false
+    },
+    {
+     "name": "origin_spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "原币花费",
+     "partition": false
+    },
+    {
+     "name": "cnv",
+     "type": "BIGINT",
+     "comment": "转化次数",
+     "partition": false
+    },
+    {
+     "name": "cost_cnv",
+     "type": "DECIMAL(38,18)",
+     "comment": "转化成本",
+     "partition": false
+    },
+    {
+     "name": "online_order_cnt",
+     "type": "BIGINT",
+     "comment": "网页下单数",
+     "partition": false
+    },
+    {
+     "name": "online_cost_cnt",
+     "type": "DECIMAL(38,18)",
+     "comment": "网页下单成本",
+     "partition": false
+    },
+    {
+     "name": "clicks",
+     "type": "BIGINT",
+     "comment": "点击",
+     "partition": false
+    },
+    {
+     "name": "pv",
+     "type": "BIGINT",
+     "comment": "曝光",
+     "partition": false
+    },
+    {
+     "name": "ctr",
+     "type": "DECIMAL(38,18)",
+     "comment": "点击率",
+     "partition": false
+    },
+    {
+     "name": "cpm",
+     "type": "DECIMAL(38,18)",
+     "comment": "千次成本",
+     "partition": false
+    },
+    {
+     "name": "vv",
+     "type": "BIGINT",
+     "comment": "视频浏览数",
+     "partition": false
+    },
+    {
+     "name": "play_25_vv",
+     "type": "BIGINT",
+     "comment": "视频观看进度到25%的次数",
+     "partition": false
+    },
+    {
+     "name": "play_50_vv",
+     "type": "BIGINT",
+     "comment": "视频观看到进度50%的次数",
+     "partition": false
+    },
+    {
+     "name": "play_75_vv",
+     "type": "BIGINT",
+     "comment": "视频观看到进度75%的次数",
+     "partition": false
+    },
+    {
+     "name": "play_100_vv",
+     "type": "BIGINT",
+     "comment": "视频观看到进度100%的次数",
+     "partition": false
+    },
+    {
+     "name": "avg_vv_dur",
+     "type": "DECIMAL(38,18)",
+     "comment": "平均视频播放时长/平均视频播放率",
+     "partition": false
+    },
+    {
+     "name": "purchase_cnt",
+     "type": "BIGINT",
+     "comment": "购买次数",
+     "partition": false
+    },
+    {
+     "name": "real_time_cnv_cnt",
+     "type": "BIGINT",
+     "comment": "实时转化次数",
+     "partition": false
+    },
+    {
+     "name": "pay_cnt",
+     "type": "BIGINT",
+     "comment": "页面完成支付次数",
+     "partition": false
+    },
+    {
+     "name": "add_cart_cnt",
+     "type": "BIGINT",
+     "comment": "加入购物车次数",
+     "partition": false
+    },
+    {
+     "name": "add_pay_info_cnt",
+     "type": "BIGINT",
+     "comment": "添加支付信息次数",
+     "partition": false
+    },
+    {
+     "name": "uv",
+     "type": "BIGINT",
+     "comment": "触达人数",
+     "partition": false
+    },
+    {
+     "name": "sale_detail_cnt",
+     "type": "BIGINT",
+     "comment": "商品详情页浏览次数 (抖音商店)",
+     "partition": false
+    },
+    {
+     "name": "begin_checkout_cnt",
+     "type": "BIGINT",
+     "comment": "开始下单次数 (抖音商店)",
+     "partition": false
+    },
+    {
+     "name": "sale_pay_cnt",
+     "type": "BIGINT",
+     "comment": "抖音商店完成支付次数",
+     "partition": false
+    },
+    {
+     "name": "total_sale_income",
+     "type": "DECIMAL(38,18)",
+     "comment": "抖音商店总收入",
+     "partition": false
+    },
+    {
+     "name": "likes_cnt",
+     "type": "BIGINT",
+     "comment": "点赞数",
+     "partition": false
+    },
+    {
+     "name": "comments_cnt",
+     "type": "BIGINT",
+     "comment": "评论数",
+     "partition": false
+    },
+    {
+     "name": "shares_cnt",
+     "type": "BIGINT",
+     "comment": "分享数",
+     "partition": false
+    },
+    {
+     "name": "pull_time",
+     "type": "STRING",
+     "comment": "拉取时间",
+     "partition": false
+    },
+    {
+     "name": "spend_amt",
+     "type": "DECIMAL(10,4)",
+     "comment": "人民币花费金额",
+     "partition": false
+    },
+    {
+     "name": "json_data",
+     "type": "STRING",
+     "comment": "json数据",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "日分区",
+     "partition": true
+    },
+    {
+     "name": "ht",
+     "type": "STRING",
+     "comment": "小时分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_order_day",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_order_day",
+   "columns": [
+    {
+     "name": "order_ad_id",
+     "type": "STRING",
+     "comment": "【主键】广告订单对应关系id",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "STRING",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "ad_platform",
+     "type": "STRING",
+     "comment": "广告渠道",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组id",
+     "partition": false
+    },
+    {
+     "name": "ad_creative_name",
+     "type": "STRING",
+     "comment": "广告创意名称",
+     "partition": false
+    },
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "extend_data_1",
+     "type": "STRING",
+     "comment": "扩展字段1",
+     "partition": false
+    },
+    {
+     "name": "extend_data_2",
+     "type": "STRING",
+     "comment": "扩展字段2",
+     "partition": false
+    },
+    {
+     "name": "extend_data_3",
+     "type": "STRING",
+     "comment": "扩展字段3",
+     "partition": false
+    },
+    {
+     "name": "extend_data_4",
+     "type": "STRING",
+     "comment": "扩展字段4",
+     "partition": false
+    },
+    {
+     "name": "extend_data_5",
+     "type": "STRING",
+     "comment": "扩展字段5",
+     "partition": false
+    },
+    {
+     "name": "extend_data_6",
+     "type": "STRING",
+     "comment": "扩展字段6",
+     "partition": false
+    },
+    {
+     "name": "extend_data_7",
+     "type": "STRING",
+     "comment": "扩展字段7",
+     "partition": false
+    },
+    {
+     "name": "extend_data_8",
+     "type": "STRING",
+     "comment": "扩展字段8",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "STRING",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "STRING",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "统计日期，取创建时间日期 yyyymmdd",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "project": "giikin",
+   "name": "dwd_mkt_ad_sale_campaign_opt_hourly",
+   "columns": [
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列ID",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_name",
+     "type": "STRING",
+     "comment": "广告系列名称",
+     "partition": false
+    },
+    {
+     "name": "platform",
+     "type": "STRING",
+     "comment": "广告平台",
+     "partition": false
+    },
+    {
+     "name": "begin_date",
+     "type": "STRING",
+     "comment": "(关系变更)开始日期 大于等于",
+     "partition": false
+    },
+    {
+     "name": "end_date",
+     "type": "STRING",
+     "comment": "(关系变更)结束日期 小于等于",
+     "partition": false
+    },
+    {
+     "name": "opt_id",
+     "type": "STRING",
+     "comment": "(关系变更)优化师ID",
+     "partition": false
+    },
+    {
+     "name": "opt_name",
+     "type": "STRING",
+     "comment": "(关系变更)优化师名称",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "账户ID",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "账户名称",
+     "partition": false
+    },
+    {
+     "name": "site_id",
+     "type": "STRING",
+     "comment": "站点ID",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "STRING",
+     "comment": "商品ID",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "STRING",
+     "comment": "组织代码",
+     "partition": false
+    },
+    {
+     "name": "currency_code",
+     "type": "STRING",
+     "comment": "币种编码",
+     "partition": false
+    },
+    {
+     "name": "ad_type",
+     "type": "STRING",
+     "comment": "广告类型 1:商品；2：分类；3：活动；4：站点",
+     "partition": false
+    },
+    {
+     "name": "sub_type",
+     "type": "STRING",
+     "comment": "平台子类型",
+     "partition": false
+    },
+    {
+     "name": "adjust_befrom",
+     "type": "STRING",
+     "comment": "(关系变更)渠道：插件：plug；异常花费：errSpend；系列名称命名规则：nameRule；",
+     "partition": false
+    },
+    {
+     "name": "change_user_id",
+     "type": "STRING",
+     "comment": "(关系变更)操作人id",
+     "partition": false
+    },
+    {
+     "name": "adjust_update_time",
+     "type": "STRING",
+     "comment": "(关系变更)修改时间",
+     "partition": false
+    },
+    {
+     "name": "del_status",
+     "type": "STRING",
+     "comment": "删除状态",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "STRING",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "STRING",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "team_id",
+     "type": "STRING",
+     "comment": "团队id",
+     "partition": false
+    },
+    {
+     "name": "line_code",
+     "type": "STRING",
+     "comment": "线路编码",
+     "partition": false
+    },
+    {
+     "name": "family_name",
+     "type": "STRING",
+     "comment": "家族名称",
+     "partition": false
+    },
+    {
+     "name": "sale_campaign_id",
+     "type": "STRING",
+     "comment": "(关系变更)关联表主键",
+     "partition": false
+    },
+    {
+     "name": "update_ht",
+     "type": "STRING",
+     "comment": "数据更新批次标识yyyymmddhh，标记本记录最近一次被ODS刷新的批次",
+     "partition": false
+    },
+    {
+     "name": "create_source",
+     "type": "STRING",
+     "comment": "创建来源：1-手动创建；2-light cone智能体创建；3-爆品智投",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "日分区",
+     "partition": true
+    },
+    {
+     "name": "ht",
+     "type": "STRING",
+     "comment": "小时分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_mkt_google_video_insights_day",
+   "project": "giikin",
+   "name": "dwd_mkt_google_video_insights_day",
+   "columns": [
+    {
+     "name": "video_id",
+     "type": "STRING",
+     "comment": "视频id",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账户id",
+     "partition": false
+    },
+    {
+     "name": "video_dur",
+     "type": "BIGINT",
+     "comment": "视频时长",
+     "partition": false
+    },
+    {
+     "name": "click",
+     "type": "BIGINT",
+     "comment": "点击数",
+     "partition": false
+    },
+    {
+     "name": "all_cnv",
+     "type": "BIGINT",
+     "comment": "总转化次数",
+     "partition": false
+    },
+    {
+     "name": "video_dur_100_ratio",
+     "type": "DECIMAL(38,18)",
+     "comment": "播放进度100%的比率 ",
+     "partition": false
+    },
+    {
+     "name": "video_dur_25_ratio",
+     "type": "DECIMAL(38,18)",
+     "comment": "播放进度25%的比率 ",
+     "partition": false
+    },
+    {
+     "name": "video_dur_50_ratio",
+     "type": "DECIMAL(38,18)",
+     "comment": "播放进度50%的比率 ",
+     "partition": false
+    },
+    {
+     "name": "video_dur_75_ratio",
+     "type": "DECIMAL(38,18)",
+     "comment": "播放进度75%的比率 ",
+     "partition": false
+    },
+    {
+     "name": "vv_ratio",
+     "type": "DECIMAL(38,18)",
+     "comment": "观看占比",
+     "partition": false
+    },
+    {
+     "name": "vv",
+     "type": "BIGINT",
+     "comment": "视频观看次数",
+     "partition": false
+    },
+    {
+     "name": "video_show_cnt",
+     "type": "BIGINT",
+     "comment": "视频展示次数",
+     "partition": false
+    },
+    {
+     "name": "video_join_cnt",
+     "type": "BIGINT",
+     "comment": "视频参与次数",
+     "partition": false
+    },
+    {
+     "name": "start_date",
+     "type": "STRING",
+     "comment": "开始日期",
+     "partition": false
+    },
+    {
+     "name": "end_date",
+     "type": "STRING",
+     "comment": "结束日期",
+     "partition": false
+    },
+    {
+     "name": "ad_campaign_id",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "ad_group_id",
+     "type": "STRING",
+     "comment": "广告组id",
+     "partition": false
+    },
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告id",
+     "partition": false
+    },
+    {
+     "name": "json_data",
+     "type": "STRING",
+     "comment": "源json原始报文",
+     "partition": false
+    },
+    {
+     "name": "pull_time",
+     "type": "STRING",
+     "comment": "数据拉取时间",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "日期分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.dwd_pty_ad_acct_all",
+   "project": "giikin",
+   "name": "dwd_pty_ad_acct_all",
+   "columns": [
+    {
+     "name": "platform",
+     "type": "STRING",
+     "comment": "平台",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_id",
+     "type": "STRING",
+     "comment": "广告账户id",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_name",
+     "type": "STRING",
+     "comment": "广告账户名",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "STRING",
+     "comment": "组织编码",
+     "partition": false
+    },
+    {
+     "name": "timezone",
+     "type": "STRING",
+     "comment": "时区",
+     "partition": false
+    },
+    {
+     "name": "currency",
+     "type": "STRING",
+     "comment": "币种",
+     "partition": false
+    },
+    {
+     "name": "acct_status",
+     "type": "STRING",
+     "comment": "账号状态",
+     "partition": false
+    },
+    {
+     "name": "status_reason",
+     "type": "STRING",
+     "comment": "账号状态原因",
+     "partition": false
+    },
+    {
+     "name": "ad_acct_create_time",
+     "type": "STRING",
+     "comment": "账户创建时间",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "STRING",
+     "comment": "账户状态最近一次变为有效的时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "STRING",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "last_sync_time",
+     "type": "STRING",
+     "comment": "账户最近一次抓取时间",
+     "partition": false
+    },
+    {
+     "name": "acct_expiry_date",
+     "type": "STRING",
+     "comment": "账户有效截止日期",
+     "partition": false
+    },
+    {
+     "name": "success_reason",
+     "type": "STRING",
+     "comment": "账户抓花费失败原因",
+     "partition": false
+    },
+    {
+     "name": "acct_disable_time",
+     "type": "STRING",
+     "comment": "账户禁用时间",
+     "partition": false
+    },
+    {
+     "name": "last_spend_date",
+     "type": "STRING",
+     "comment": "上次有花费的日期",
+     "partition": false
+    },
+    {
+     "name": "acct_status_id",
+     "type": "STRING",
+     "comment": "1 = ACTIVE 2 = DISABLED 3 = UNSETTLED 7 = PENDING_RISK_REVIEW 8 = PENDING_SETTLEMENT 9 = IN_GRACE_PERIOD 100 = PENDING_CLOSURE 101 = CLOSED 201 = ANY_ACTIVE 202 = ANY_CLOSED",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "分区字段",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin.ods_pl_gorder__gk_order_ad_hour",
+   "project": "giikin",
+   "name": "ods_pl_gorder__gk_order_ad_hour",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "BIGINT",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "adfrom",
+     "type": "STRING",
+     "comment": "广告渠道",
+     "partition": false
+    },
+    {
+     "name": "campaign_id",
+     "type": "STRING",
+     "comment": "系列ID",
+     "partition": false
+    },
+    {
+     "name": "adset_id",
+     "type": "STRING",
+     "comment": "广告组ID",
+     "partition": false
+    },
+    {
+     "name": "creative_name",
+     "type": "STRING",
+     "comment": "广告创意名称",
+     "partition": false
+    },
+    {
+     "name": "ad_id",
+     "type": "STRING",
+     "comment": "广告ID",
+     "partition": false
+    },
+    {
+     "name": "ext1",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext2",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext3",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext4",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext5",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext6",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext7",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "ext8",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "intime",
+     "type": "DATETIME",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "uptime",
+     "type": "DATETIME",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "dt",
+     "type": "STRING",
+     "comment": "日分区",
+     "partition": true
+    },
+    {
+     "name": "ht",
+     "type": "STRING",
+     "comment": "小时分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_dim_pro_gk_sale_df",
+   "project": "giikin_aliyun",
+   "name": "tb_dim_pro_gk_sale_df",
+   "columns": [
+    {
+     "name": "sale_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "sale_name",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "area_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "currency_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "show_sale_name",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "show_type",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "price",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "special_price",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "fake_num",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "rview_total",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "rview_num",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "domain",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "seo_url",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "hours",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "keywords",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "description",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "promotion",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "logo_url",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "content",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "params",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "opt_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "site_type",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "chooser_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "recommener",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "designer_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "tpl_path",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "is_shipping",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "rate",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "clone_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "market_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "impstatus",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "abbreviation",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "pre_price",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "product_type",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "logistics_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "promotions",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "is_test_product",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "uploader",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "is_change",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "original_designer",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "default_payment",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "del_reason_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "shelf_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "stock",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "status",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "lang_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "payment_method",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "sign_rate",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "has_cate",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "sale_attr",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "has_appraise",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "seo_name",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "extend",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "low_price",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "is_change_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "start_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "end_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "product_name",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "chooser_belong_flag",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "report_time",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "preview_url",
+     "type": "",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "category_id",
+     "type": "",
+     "comment": "",
+     "partition": false
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_dim_pro_gk_site_hzf",
+   "project": "giikin_aliyun",
+   "name": "tb_dim_pro_gk_site_hzf",
+   "columns": [
+    {
+     "name": "site_id",
+     "type": "BIGINT",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "site_name",
+     "type": "STRING",
+     "comment": "站点名称",
+     "partition": false
+    },
+    {
+     "name": "team_code",
+     "type": "BIGINT",
+     "comment": "团队编码",
+     "partition": false
+    },
+    {
+     "name": "currency_id",
+     "type": "BIGINT",
+     "comment": "货币id",
+     "partition": false
+    },
+    {
+     "name": "show_sale_name",
+     "type": "STRING",
+     "comment": "网站显示的名称",
+     "partition": false
+    },
+    {
+     "name": "show_type",
+     "type": "BIGINT",
+     "comment": "显示类型【1.产品页面 2。促销页面 3.电商页 4、APP】",
+     "partition": false
+    },
+    {
+     "name": "price",
+     "type": "DECIMAL(24,6)",
+     "comment": "原价",
+     "partition": false
+    },
+    {
+     "name": "special_price",
+     "type": "BIGINT",
+     "comment": "特价",
+     "partition": false
+    },
+    {
+     "name": "fake_num",
+     "type": "BIGINT",
+     "comment": "虚拟购买数量",
+     "partition": false
+    },
+    {
+     "name": "rview_total",
+     "type": "BIGINT",
+     "comment": "评论总数量",
+     "partition": false
+    },
+    {
+     "name": "rview_num",
+     "type": "BIGINT",
+     "comment": "虚拟好评论数量",
+     "partition": false
+    },
+    {
+     "name": "domain",
+     "type": "STRING",
+     "comment": "域名地址",
+     "partition": false
+    },
+    {
+     "name": "seo_url",
+     "type": "STRING",
+     "comment": "seo产品链接地址【默认跟上面的域名】",
+     "partition": false
+    },
+    {
+     "name": "countdown_time",
+     "type": "BIGINT",
+     "comment": "倒计时时间",
+     "partition": false
+    },
+    {
+     "name": "keywords",
+     "type": "STRING",
+     "comment": "优化的关键词",
+     "partition": false
+    },
+    {
+     "name": "description",
+     "type": "STRING",
+     "comment": "描述",
+     "partition": false
+    },
+    {
+     "name": "promotion",
+     "type": "STRING",
+     "comment": "广告宣传",
+     "partition": false
+    },
+    {
+     "name": "logo_url",
+     "type": "STRING",
+     "comment": "商品logo图地址",
+     "partition": false
+    },
+    {
+     "name": "content",
+     "type": "STRING",
+     "comment": "内容",
+     "partition": false
+    },
+    {
+     "name": "params",
+     "type": "STRING",
+     "comment": "参数",
+     "partition": false
+    },
+    {
+     "name": "opt_id",
+     "type": "BIGINT",
+     "comment": "操作者id",
+     "partition": false
+    },
+    {
+     "name": "site_type",
+     "type": "BIGINT",
+     "comment": "网站类型【1自建2复制3克隆4简站】",
+     "partition": false
+    },
+    {
+     "name": "chooser_id",
+     "type": "BIGINT",
+     "comment": "选品人",
+     "partition": false
+    },
+    {
+     "name": "recommener",
+     "type": "BIGINT",
+     "comment": "推荐人",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "DATETIME",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "DATETIME",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "designer_id",
+     "type": "BIGINT",
+     "comment": "设计师id",
+     "partition": false
+    },
+    {
+     "name": "tpl_path",
+     "type": "STRING",
+     "comment": "产品模板目录",
+     "partition": false
+    },
+    {
+     "name": "is_shipping",
+     "type": "BIGINT",
+     "comment": "0:免运费  1：有运费",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "BIGINT",
+     "comment": "产品id",
+     "partition": false
+    },
+    {
+     "name": "rate",
+     "type": "DECIMAL(24,6)",
+     "comment": "当前市场的价格汇率（没汇率按商品固有价格逻辑处理）",
+     "partition": false
+    },
+    {
+     "name": "clone_id",
+     "type": "BIGINT",
+     "comment": "克隆原商品ID",
+     "partition": false
+    },
+    {
+     "name": "market_id",
+     "type": "BIGINT",
+     "comment": "市场id",
+     "partition": false
+    },
+    {
+     "name": "impstatus",
+     "type": "BIGINT",
+     "comment": "商品是否导入",
+     "partition": false
+    },
+    {
+     "name": "abbreviation",
+     "type": "STRING",
+     "comment": "促销显示的商品名称",
+     "partition": false
+    },
+    {
+     "name": "pre_price",
+     "type": "DECIMAL(24,6)",
+     "comment": "改派前价格",
+     "partition": false
+    },
+    {
+     "name": "product_type",
+     "type": "STRING",
+     "comment": "产品类型:A赠品 C功能性产品等等",
+     "partition": false
+    },
+    {
+     "name": "logistics_id",
+     "type": "BIGINT",
+     "comment": "物流公司",
+     "partition": false
+    },
+    {
+     "name": "promotions",
+     "type": "STRING",
+     "comment": "促销语",
+     "partition": false
+    },
+    {
+     "name": "is_test_product",
+     "type": "BIGINT",
+     "comment": "是否是测品",
+     "partition": false
+    },
+    {
+     "name": "uploader",
+     "type": "BIGINT",
+     "comment": "上传者",
+     "partition": false
+    },
+    {
+     "name": "is_change",
+     "type": "BIGINT",
+     "comment": "是否改派",
+     "partition": false
+    },
+    {
+     "name": "original_designer",
+     "type": "BIGINT",
+     "comment": "原设计师",
+     "partition": false
+    },
+    {
+     "name": "default_payment",
+     "type": "STRING",
+     "comment": "商品默认选中的支付方式",
+     "partition": false
+    },
+    {
+     "name": "del_reason_id",
+     "type": "BIGINT",
+     "comment": "商品下架原因的id",
+     "partition": false
+    },
+    {
+     "name": "shelf_time",
+     "type": "DATETIME",
+     "comment": "下架时间",
+     "partition": false
+    },
+    {
+     "name": "stock",
+     "type": "BIGINT",
+     "comment": "商品库存量",
+     "partition": false
+    },
+    {
+     "name": "site_status",
+     "type": "BIGINT",
+     "comment": "状态,0下架，1上架，3待优化，4待上架",
+     "partition": false
+    },
+    {
+     "name": "lang_id",
+     "type": "BIGINT",
+     "comment": "语种ID",
+     "partition": false
+    },
+    {
+     "name": "payment_method",
+     "type": "STRING",
+     "comment": "付款方式",
+     "partition": false
+    },
+    {
+     "name": "sign_rate",
+     "type": "BIGINT",
+     "comment": "签收率",
+     "partition": false
+    },
+    {
+     "name": "has_cate",
+     "type": "BIGINT",
+     "comment": "0 无分类 1 有分类",
+     "partition": false
+    },
+    {
+     "name": "sale_attr",
+     "type": "STRING",
+     "comment": "销售属性",
+     "partition": false
+    },
+    {
+     "name": "has_appraise",
+     "type": "BIGINT",
+     "comment": "是否有评价 1 有 0 没有",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "STRING",
+     "comment": "组织编码",
+     "partition": false
+    },
+    {
+     "name": "seo_name",
+     "type": "STRING",
+     "comment": "seo名称",
+     "partition": false
+    },
+    {
+     "name": "extend",
+     "type": "STRING",
+     "comment": "扩展数据json格式",
+     "partition": false
+    },
+    {
+     "name": "low_price",
+     "type": "BIGINT",
+     "comment": "是否低价",
+     "partition": false
+    },
+    {
+     "name": "is_change_time",
+     "type": "DATETIME",
+     "comment": "改派时间",
+     "partition": false
+    },
+    {
+     "name": "start_time",
+     "type": "STRING",
+     "comment": "开始时间",
+     "partition": false
+    },
+    {
+     "name": "end_time",
+     "type": "STRING",
+     "comment": "结束时间",
+     "partition": false
+    },
+    {
+     "name": "beform_type",
+     "type": "STRING",
+     "comment": "平台类型",
+     "partition": false
+    },
+    {
+     "name": "is_thirdshop",
+     "type": "BIGINT",
+     "comment": "是否三方站点 1 是 0 否",
+     "partition": false
+    },
+    {
+     "name": "store_type",
+     "type": "STRING",
+     "comment": "三方店铺类型（1 本土店 2 跨境店 3 仓发店 4 海外仓 5 全托管 6 SIP店铺）",
+     "partition": false
+    },
+    {
+     "name": "is_multi_curreny",
+     "type": "STRING",
+     "comment": "是否多币种站点 1 是 0 否",
+     "partition": false
+    },
+    {
+     "name": "business_type_id",
+     "type": "STRING",
+     "comment": "业务类型id",
+     "partition": false
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_dwd_ord_gk_order_info_crt_df",
+   "project": "giikin_aliyun",
+   "name": "tb_dwd_ord_gk_order_info_crt_df",
+   "columns": [
+    {
+     "name": "order_id",
+     "type": "BIGINT",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "crt_time",
+     "type": "STRING",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "bill_number",
+     "type": "STRING",
+     "comment": "账单号",
+     "partition": false
+    },
+    {
+     "name": "order_number",
+     "type": "STRING",
+     "comment": "订单号",
+     "partition": false
+    },
+    {
+     "name": "waybill_number",
+     "type": "STRING",
+     "comment": "运单号",
+     "partition": false
+    },
+    {
+     "name": "pay_type_id",
+     "type": "BIGINT",
+     "comment": "支付类型nr_payment表主键id",
+     "partition": false
+    },
+    {
+     "name": "pay_type",
+     "type": "STRING",
+     "comment": "支付类型",
+     "partition": false
+    },
+    {
+     "name": "order_status_id",
+     "type": "BIGINT",
+     "comment": "订单状态id",
+     "partition": false
+    },
+    {
+     "name": "market_id",
+     "type": "BIGINT",
+     "comment": "区域id 300 是 plus，200是老单页，商城3.0是100",
+     "partition": false
+    },
+    {
+     "name": "lang_id",
+     "type": "BIGINT",
+     "comment": "语种id",
+     "partition": false
+    },
+    {
+     "name": "lang_name",
+     "type": "STRING",
+     "comment": "语种名称",
+     "partition": false
+    },
+    {
+     "name": "currency_id",
+     "type": "BIGINT",
+     "comment": "币种id",
+     "partition": false
+    },
+    {
+     "name": "currency_name",
+     "type": "STRING",
+     "comment": "币种名称",
+     "partition": false
+    },
+    {
+     "name": "line_code",
+     "type": "STRING",
+     "comment": "线路编码",
+     "partition": false
+    },
+    {
+     "name": "line_name",
+     "type": "STRING",
+     "comment": "线路名称",
+     "partition": false
+    },
+    {
+     "name": "currency_lang_id",
+     "type": "BIGINT",
+     "comment": "币种+语种",
+     "partition": false
+    },
+    {
+     "name": "team_code",
+     "type": "BIGINT",
+     "comment": "团队id",
+     "partition": false
+    },
+    {
+     "name": "team_name",
+     "type": "STRING",
+     "comment": "团队名称",
+     "partition": false
+    },
+    {
+     "name": "family_name",
+     "type": "STRING",
+     "comment": "家族名称",
+     "partition": false
+    },
+    {
+     "name": "company",
+     "type": "STRING",
+     "comment": "分公司名称",
+     "partition": false
+    },
+    {
+     "name": "org_code",
+     "type": "STRING",
+     "comment": "组织机构",
+     "partition": false
+    },
+    {
+     "name": "org_name",
+     "type": "STRING",
+     "comment": "组织名称",
+     "partition": false
+    },
+    {
+     "name": "order_amt",
+     "type": "DECIMAL(24,4)",
+     "comment": "订单金额",
+     "partition": false
+    },
+    {
+     "name": "sale_cnt",
+     "type": "BIGINT",
+     "comment": "商品数量",
+     "partition": false
+    },
+    {
+     "name": "cust_id",
+     "type": "BIGINT",
+     "comment": "用户id",
+     "partition": false
+    },
+    {
+     "name": "site_id",
+     "type": "BIGINT",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "site_name",
+     "type": "STRING",
+     "comment": "站点名称",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "BIGINT",
+     "comment": "商品id",
+     "partition": false
+    },
+    {
+     "name": "opt_id",
+     "type": "BIGINT",
+     "comment": "优化师id",
+     "partition": false
+    },
+    {
+     "name": "payment_id",
+     "type": "BIGINT",
+     "comment": "支付方式id",
+     "partition": false
+    },
+    {
+     "name": "userid",
+     "type": "BIGINT",
+     "comment": "操作者id",
+     "partition": false
+    },
+    {
+     "name": "logistics_id",
+     "type": "BIGINT",
+     "comment": "物流渠道id",
+     "partition": false
+    },
+    {
+     "name": "logistics_name",
+     "type": "STRING",
+     "comment": "物流渠道名称（包含线路及派送方式）",
+     "partition": false
+    },
+    {
+     "name": "logistics_full_name",
+     "type": "STRING",
+     "comment": "物流公司全称",
+     "partition": false
+    },
+    {
+     "name": "logistics_simple_name",
+     "type": "STRING",
+     "comment": "物流公司简称",
+     "partition": false
+    },
+    {
+     "name": "track_status",
+     "type": "BIGINT",
+     "comment": "(默认为0,1是已签收,2是已退回) 1代表修改订单数据，2修改订单规格，100代表克隆订单",
+     "partition": false
+    },
+    {
+     "name": "secondsend_status",
+     "type": "BIGINT",
+     "comment": "0为默认值,1被审核为二次派单,2被确认为二次派单的订单（该字段确定订单是否改派）",
+     "partition": false
+    },
+    {
+     "name": "resend",
+     "type": "BIGINT",
+     "comment": "重新发货：0正常，1为重新发货，2重新发货已出库",
+     "partition": false
+    },
+    {
+     "name": "lowerstatus",
+     "type": "BIGINT",
+     "comment": "是否下架，1已下架",
+     "partition": false
+    },
+    {
+     "name": "is_clone",
+     "type": "BIGINT",
+     "comment": "0代表非克隆。大于0为克隆，存放被克隆订单id",
+     "partition": false
+    },
+    {
+     "name": "transfer_status",
+     "type": "BIGINT",
+     "comment": "是否走分仓。1代表不走分仓，0走分仓",
+     "partition": false
+    },
+    {
+     "name": "logistics_status_a",
+     "type": "BIGINT",
+     "comment": "作废字段",
+     "partition": false
+    },
+    {
+     "name": "weight",
+     "type": "DECIMAL(24,4)",
+     "comment": "重量 (已发货前是预估数据（在审单阶段由田笙汐提供，如果审单没有由晓利补充），发货后是实际数据)",
+     "partition": false
+    },
+    {
+     "name": "volume",
+     "type": "DECIMAL(24,4)",
+     "comment": "体积",
+     "partition": false
+    },
+    {
+     "name": "logistics_style_id",
+     "type": "STRING",
+     "comment": "运输方式id",
+     "partition": false
+    },
+    {
+     "name": "logistics_style",
+     "type": "STRING",
+     "comment": "运输方式名称",
+     "partition": false
+    },
+    {
+     "name": "ship_name",
+     "type": "STRING",
+     "comment": "邮寄用户名",
+     "partition": false
+    },
+    {
+     "name": "ship_lastname",
+     "type": "STRING",
+     "comment": "邮寄用户姓",
+     "partition": false
+    },
+    {
+     "name": "ship_phone",
+     "type": "STRING",
+     "comment": "邮寄电话",
+     "partition": false
+    },
+    {
+     "name": "ship_country",
+     "type": "STRING",
+     "comment": "邮寄国家",
+     "partition": false
+    },
+    {
+     "name": "ship_state",
+     "type": "STRING",
+     "comment": "邮寄省",
+     "partition": false
+    },
+    {
+     "name": "ship_city",
+     "type": "STRING",
+     "comment": "邮寄市",
+     "partition": false
+    },
+    {
+     "name": "ship_address",
+     "type": "STRING",
+     "comment": "邮寄地址",
+     "partition": false
+    },
+    {
+     "name": "ship_zip",
+     "type": "STRING",
+     "comment": "邮寄编码",
+     "partition": false
+    },
+    {
+     "name": "ship_email",
+     "type": "STRING",
+     "comment": "邮寄邮箱",
+     "partition": false
+    },
+    {
+     "name": "ip",
+     "type": "STRING",
+     "comment": "ip",
+     "partition": false
+    },
+    {
+     "name": "notes",
+     "type": "STRING",
+     "comment": "用户留言",
+     "partition": false
+    },
+    {
+     "name": "begroup",
+     "type": "STRING",
+     "comment": "产品所在分组",
+     "partition": false
+    },
+    {
+     "name": "flag",
+     "type": "STRING",
+     "comment": "状态标记",
+     "partition": false
+    },
+    {
+     "name": "befrom",
+     "type": "STRING",
+     "comment": "订单来源",
+     "partition": false
+    },
+    {
+     "name": "card_api",
+     "type": "STRING",
+     "comment": "广告系列id",
+     "partition": false
+    },
+    {
+     "name": "auto_verify",
+     "type": "STRING",
+     "comment": "自动审核",
+     "partition": false
+    },
+    {
+     "name": "del_reason_id",
+     "type": "STRING",
+     "comment": "删除原因",
+     "partition": false
+    },
+    {
+     "name": "del_reason",
+     "type": "STRING",
+     "comment": "删除原因",
+     "partition": false
+    },
+    {
+     "name": "question_reason_id",
+     "type": "STRING",
+     "comment": "问题原因",
+     "partition": false
+    },
+    {
+     "name": "question_reason",
+     "type": "STRING",
+     "comment": "问题原因",
+     "partition": false
+    },
+    {
+     "name": "card_no",
+     "type": "STRING",
+     "comment": "卡号",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "STRING",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "verify_time",
+     "type": "STRING",
+     "comment": "审核时间",
+     "partition": false
+    },
+    {
+     "name": "transfer_time",
+     "type": "STRING",
+     "comment": "转采购时间",
+     "partition": false
+    },
+    {
+     "name": "delivery_time",
+     "type": "STRING",
+     "comment": "发货时间",
+     "partition": false
+    },
+    {
+     "name": "finishtime",
+     "type": "STRING",
+     "comment": "完成时间",
+     "partition": false
+    },
+    {
+     "name": "logistics_update_time",
+     "type": "STRING",
+     "comment": "物流状态修改时间",
+     "partition": false
+    },
+    {
+     "name": "del_time",
+     "type": "STRING",
+     "comment": "删除时间",
+     "partition": false
+    },
+    {
+     "name": "remark",
+     "type": "STRING",
+     "comment": "备注",
+     "partition": false
+    },
+    {
+     "name": "cart_info",
+     "type": "STRING",
+     "comment": "终端设备类型【WAP  PC】或者其他自定义值",
+     "partition": false
+    },
+    {
+     "name": "ship_phone2",
+     "type": "STRING",
+     "comment": "运输电话",
+     "partition": false
+    },
+    {
+     "name": "order_status_name",
+     "type": "STRING",
+     "comment": "订单状态名称",
+     "partition": false
+    },
+    {
+     "name": "logistics_fee",
+     "type": "DECIMAL(24,6)",
+     "comment": "物流费用（生产源数据表中数据，暂时作废）",
+     "partition": false
+    },
+    {
+     "name": "coupon",
+     "type": "DECIMAL(24,6)",
+     "comment": "优惠券",
+     "partition": false
+    },
+    {
+     "name": "service_fee",
+     "type": "DECIMAL(24,6)",
+     "comment": "服务费",
+     "partition": false
+    },
+    {
+     "name": "discount",
+     "type": "DECIMAL(24,6)",
+     "comment": "折扣",
+     "partition": false
+    },
+    {
+     "name": "remote_fee",
+     "type": "DECIMAL(24,6)",
+     "comment": "偏远费",
+     "partition": false
+    },
+    {
+     "name": "consumption_tax",
+     "type": "DECIMAL(24,6)",
+     "comment": "消费税",
+     "partition": false
+    },
+    {
+     "name": "user_agent",
+     "type": "STRING",
+     "comment": "ua",
+     "partition": false
+    },
+    {
+     "name": "pay_domain",
+     "type": "STRING",
+     "comment": "支付域名",
+     "partition": false
+    },
+    {
+     "name": "dpe_style",
+     "type": "STRING",
+     "comment": "dpe下单类型(货物类型)",
+     "partition": false
+    },
+    {
+     "name": "logistics_control",
+     "type": "BIGINT",
+     "comment": "物流匹配方式",
+     "partition": false
+    },
+    {
+     "name": "api_create",
+     "type": "BIGINT",
+     "comment": "这个订单是否api下单到物流公司【0否1是】",
+     "partition": false
+    },
+    {
+     "name": "fbclid",
+     "type": "STRING",
+     "comment": "fbclid",
+     "partition": false
+    },
+    {
+     "name": "import_weight",
+     "type": "DECIMAL(24,6)",
+     "comment": "物流导入重量",
+     "partition": false
+    },
+    {
+     "name": "ship_address2",
+     "type": "STRING",
+     "comment": "第二地址",
+     "partition": false
+    },
+    {
+     "name": "sale_name",
+     "type": "STRING",
+     "comment": "商品名称",
+     "partition": false
+    },
+    {
+     "name": "show_type",
+     "type": "STRING",
+     "comment": "显示类型",
+     "partition": false
+    },
+    {
+     "name": "show_name",
+     "type": "STRING",
+     "comment": "显示类型名称",
+     "partition": false
+    },
+    {
+     "name": "chooser_id",
+     "type": "STRING",
+     "comment": "选品id",
+     "partition": false
+    },
+    {
+     "name": "recommener",
+     "type": "STRING",
+     "comment": "推荐人",
+     "partition": false
+    },
+    {
+     "name": "designer_id",
+     "type": "STRING",
+     "comment": "设计师id",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "STRING",
+     "comment": "产品id",
+     "partition": false
+    },
+    {
+     "name": "product_name",
+     "type": "STRING",
+     "comment": "产品名称",
+     "partition": false
+    },
+    {
+     "name": "is_test_product",
+     "type": "STRING",
+     "comment": "是否测品",
+     "partition": false
+    },
+    {
+     "name": "is_change",
+     "type": "STRING",
+     "comment": "是否改派(商品是否改派标签，不作为订单是否改派的标志)",
+     "partition": false
+    },
+    {
+     "name": "low_price",
+     "type": "STRING",
+     "comment": "是否低价",
+     "partition": false
+    },
+    {
+     "name": "buyer_id",
+     "type": "STRING",
+     "comment": "采购员id",
+     "partition": false
+    },
+    {
+     "name": "category_id",
+     "type": "STRING",
+     "comment": "品类id",
+     "partition": false
+    },
+    {
+     "name": "category_lvl1_name",
+     "type": "STRING",
+     "comment": "一级分类名称",
+     "partition": false
+    },
+    {
+     "name": "category_lvl2_name",
+     "type": "STRING",
+     "comment": "二级分类名称",
+     "partition": false
+    },
+    {
+     "name": "category_lvl3_name",
+     "type": "STRING",
+     "comment": "三级分类名称",
+     "partition": false
+    },
+    {
+     "name": "logistics_status_id",
+     "type": "BIGINT",
+     "comment": "物流状态id",
+     "partition": false
+    },
+    {
+     "name": "mobile",
+     "type": "STRING",
+     "comment": "移动标示",
+     "partition": false
+    },
+    {
+     "name": "browser",
+     "type": "STRING",
+     "comment": "浏览器",
+     "partition": false
+    },
+    {
+     "name": "platform",
+     "type": "STRING",
+     "comment": "系统平台",
+     "partition": false
+    },
+    {
+     "name": "os",
+     "type": "STRING",
+     "comment": "操作系统",
+     "partition": false
+    },
+    {
+     "name": "engine",
+     "type": "STRING",
+     "comment": "浏览器引擎",
+     "partition": false
+    },
+    {
+     "name": "engineversion",
+     "type": "STRING",
+     "comment": "引擎版本",
+     "partition": false
+    },
+    {
+     "name": "order_cny_amt",
+     "type": "DECIMAL(24,6)",
+     "comment": "订单金额(人民币)",
+     "partition": false
+    },
+    {
+     "name": "befrom_old",
+     "type": "STRING",
+     "comment": "订单来源（原数据）",
+     "partition": false
+    },
+    {
+     "name": "cod_or_online",
+     "type": "STRING",
+     "comment": "货到付款或者在线支付",
+     "partition": false
+    },
+    {
+     "name": "ad_name",
+     "type": "STRING",
+     "comment": "广告名称",
+     "partition": false
+    },
+    {
+     "name": "adtype",
+     "type": "BIGINT",
+     "comment": "广告类型（1:广告系列；2：广告组；3：广告）",
+     "partition": false
+    },
+    {
+     "name": "tag",
+     "type": "BIGINT",
+     "comment": "投放类型（1:商品；2：分类；3：活动；4：站点）",
+     "partition": false
+    },
+    {
+     "name": "site_type",
+     "type": "STRING",
+     "comment": "网站类型【1自建2复制3克隆4简站】",
+     "partition": false
+    },
+    {
+     "name": "is_first_journey",
+     "type": "BIGINT",
+     "comment": "是否头程",
+     "partition": false
+    },
+    {
+     "name": "order_price",
+     "type": "DECIMAL(24,6)",
+     "comment": "采购成本",
+     "partition": false
+    },
+    {
+     "name": "payed",
+     "type": "DECIMAL(24,6)",
+     "comment": "收款金额",
+     "partition": false
+    },
+    {
+     "name": "payed4",
+     "type": "DECIMAL(24,6)",
+     "comment": "退款金额",
+     "partition": false
+    },
+    {
+     "name": "finish_status",
+     "type": "BIGINT",
+     "comment": "账单回款状态 0 未回款 2 已回款 4 已退款 3 拒收 5 售后订单",
+     "partition": false
+    },
+    {
+     "name": "third_platform_fee",
+     "type": "DECIMAL(24,6)",
+     "comment": "三方平台费用",
+     "partition": false
+    },
+    {
+     "name": "freight",
+     "type": "DECIMAL(24,6)",
+     "comment": "运费(不包含手续费)",
+     "partition": false
+    },
+    {
+     "name": "freight1",
+     "type": "DECIMAL(24,6)",
+     "comment": "头程运费",
+     "partition": false
+    },
+    {
+     "name": "fee13",
+     "type": "DECIMAL(24,6)",
+     "comment": "到付服务费",
+     "partition": false
+    },
+    {
+     "name": "fee46",
+     "type": "DECIMAL(24,6)",
+     "comment": "在线服务费",
+     "partition": false
+    },
+    {
+     "name": "is_unusual_weight",
+     "type": "BIGINT",
+     "comment": "重量是否异常 1：是,0：否",
+     "partition": false
+    },
+    {
+     "name": "is_unusual_freight",
+     "type": "BIGINT",
+     "comment": "物流运费是否异常 1：是,0：否",
+     "partition": false
+    },
+    {
+     "name": "main_sale_cnt",
+     "type": "BIGINT",
+     "comment": "主商品数量",
+     "partition": false
+    },
+    {
+     "name": "family_manager",
+     "type": "STRING",
+     "comment": "家族负责人",
+     "partition": false
+    },
+    {
+     "name": "logistics_status",
+     "type": "STRING",
+     "comment": "物流状态",
+     "partition": false
+    },
+    {
+     "name": "operat_cost",
+     "type": "DECIMAL(24,6)",
+     "comment": "运营成本",
+     "partition": false
+    },
+    {
+     "name": "off_stock_type",
+     "type": "BIGINT",
+     "comment": "库存下架类型（1:SKU库存下架; 2:包裹下架;3:SKU库存+包裹下架;4:收货单下单;5:收货单+SKU库存下架)",
+     "partition": false
+    },
+    {
+     "name": "exclud_apportion_purchase_cost",
+     "type": "DECIMAL(24,6)",
+     "comment": "采购成本（不含海外仓储分摊费用）",
+     "partition": false
+    },
+    {
+     "name": "package_cost",
+     "type": "DECIMAL(24,6)",
+     "comment": "饰品盒成本",
+     "partition": false
+    },
+    {
+     "name": "is_effective_order",
+     "type": "BIGINT",
+     "comment": "是否有效订单（1 有效  0 无效）",
+     "partition": false
+    },
+    {
+     "name": "user_id",
+     "type": "STRING",
+     "comment": "用户id",
+     "partition": false
+    },
+    {
+     "name": "clone_type",
+     "type": "STRING",
+     "comment": "克隆类型",
+     "partition": false
+    },
+    {
+     "name": "return_type",
+     "type": "BIGINT",
+     "comment": "退货类型：1：部分退款，2：全额退款",
+     "partition": false
+    },
+    {
+     "name": "is_return",
+     "type": "BIGINT",
+     "comment": "是否退货 0：否  1：是",
+     "partition": false
+    },
+    {
+     "name": "refund_amount",
+     "type": "DECIMAL(24,6)",
+     "comment": "退款金额",
+     "partition": false
+    },
+    {
+     "name": "refund_source",
+     "type": "STRING",
+     "comment": "退款数据来源",
+     "partition": false
+    },
+    {
+     "name": "before_ship_change_status",
+     "type": "STRING",
+     "comment": "发货前改派状态",
+     "partition": false
+    },
+    {
+     "name": "pt",
+     "type": "STRING",
+     "comment": "天分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "project": "giikin_aliyun",
+   "name": "tb_dwd_ord_order_detail_df",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "comment": "id",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "BIGINT",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "price",
+     "type": "DECIMAL(24,6)",
+     "comment": "价格",
+     "partition": false
+    },
+    {
+     "name": "quantity",
+     "type": "BIGINT",
+     "comment": "数量",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "BIGINT",
+     "comment": "商品id",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "BIGINT",
+     "comment": "产品id",
+     "partition": false
+    },
+    {
+     "name": "poid",
+     "type": "BIGINT",
+     "comment": "SKU ID （poid）",
+     "partition": false
+    },
+    {
+     "name": "sale_name",
+     "type": "STRING",
+     "comment": "商品名称",
+     "partition": false
+    },
+    {
+     "name": "product_name",
+     "type": "STRING",
+     "comment": "产品名称",
+     "partition": false
+    },
+    {
+     "name": "sale_spec",
+     "type": "STRING",
+     "comment": "商品细节",
+     "partition": false
+    },
+    {
+     "name": "logo_url",
+     "type": "STRING",
+     "comment": "链接",
+     "partition": false
+    },
+    {
+     "name": "is_gift",
+     "type": "BIGINT",
+     "comment": "是否是赠品",
+     "partition": false
+    },
+    {
+     "name": "is_rewrite",
+     "type": "BIGINT",
+     "comment": "是否重写",
+     "partition": false
+    },
+    {
+     "name": "add_time",
+     "type": "DATETIME",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "DATETIME",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "refund_status",
+     "type": "BIGINT",
+     "comment": "退款状态",
+     "partition": false
+    },
+    {
+     "name": "sale_url",
+     "type": "STRING",
+     "comment": "商品链接",
+     "partition": false
+    },
+    {
+     "name": "coll_id",
+     "type": "BIGINT",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "coll_name",
+     "type": "STRING",
+     "comment": "站点名称",
+     "partition": false
+    },
+    {
+     "name": "pt",
+     "type": "STRING",
+     "comment": "天分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "project": "giikin_aliyun",
+   "name": "tb_dwd_ord_order_detail_di",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "comment": "id",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "BIGINT",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "price",
+     "type": "DECIMAL(24,6)",
+     "comment": "价格",
+     "partition": false
+    },
+    {
+     "name": "quantity",
+     "type": "BIGINT",
+     "comment": "数量",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "BIGINT",
+     "comment": "商品id",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "BIGINT",
+     "comment": "产品id",
+     "partition": false
+    },
+    {
+     "name": "poid",
+     "type": "BIGINT",
+     "comment": "poid",
+     "partition": false
+    },
+    {
+     "name": "sale_name",
+     "type": "STRING",
+     "comment": "商品名称",
+     "partition": false
+    },
+    {
+     "name": "product_name",
+     "type": "STRING",
+     "comment": "产品名称",
+     "partition": false
+    },
+    {
+     "name": "sale_spec",
+     "type": "STRING",
+     "comment": "商品细节",
+     "partition": false
+    },
+    {
+     "name": "logo_url",
+     "type": "STRING",
+     "comment": "链接",
+     "partition": false
+    },
+    {
+     "name": "is_gift",
+     "type": "BIGINT",
+     "comment": "是否是赠品",
+     "partition": false
+    },
+    {
+     "name": "is_rewrite",
+     "type": "BIGINT",
+     "comment": "是否重写",
+     "partition": false
+    },
+    {
+     "name": "add_time",
+     "type": "DATETIME",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "DATETIME",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "refund_status",
+     "type": "BIGINT",
+     "comment": "退款状态",
+     "partition": false
+    },
+    {
+     "name": "sale_url",
+     "type": "STRING",
+     "comment": "商品链接",
+     "partition": false
+    },
+    {
+     "name": "coll_id",
+     "type": "BIGINT",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "coll_name",
+     "type": "STRING",
+     "comment": "站点名称",
+     "partition": false
+    },
+    {
+     "name": "pt",
+     "type": "STRING",
+     "comment": "天分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_ods_ord_gk_order_detail_del_record_di",
+   "project": "giikin_aliyun",
+   "name": "tb_ods_ord_gk_order_detail_del_record_di",
+   "columns": [
+    {
+     "name": "id",
+     "type": "STRING",
+     "comment": "",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "STRING",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "detail_id",
+     "type": "STRING",
+     "comment": "订单详情id",
+     "partition": false
+    },
+    {
+     "name": "user_id",
+     "type": "STRING",
+     "comment": "操作人",
+     "partition": false
+    },
+    {
+     "name": "create_time",
+     "type": "STRING",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "STRING",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "order_crt_time",
+     "type": "STRING",
+     "comment": "订单创建时间",
+     "partition": false
+    },
+    {
+     "name": "pt",
+     "type": "STRING",
+     "comment": "日分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "project": "giikin_aliyun",
+   "name": "tb_ods_ord_gk_order_detail_di",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "comment": "id",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "BIGINT",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "price",
+     "type": "DECIMAL(24,6)",
+     "comment": "价格",
+     "partition": false
+    },
+    {
+     "name": "quantity",
+     "type": "BIGINT",
+     "comment": "数量",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "BIGINT",
+     "comment": "商品id",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "BIGINT",
+     "comment": "产品id",
+     "partition": false
+    },
+    {
+     "name": "poid",
+     "type": "BIGINT",
+     "comment": "poid",
+     "partition": false
+    },
+    {
+     "name": "sale_name",
+     "type": "STRING",
+     "comment": "商品名称",
+     "partition": false
+    },
+    {
+     "name": "product_name",
+     "type": "STRING",
+     "comment": "产品名称",
+     "partition": false
+    },
+    {
+     "name": "sale_spec",
+     "type": "STRING",
+     "comment": "商品细节",
+     "partition": false
+    },
+    {
+     "name": "product_spec",
+     "type": "STRING",
+     "comment": "产品细节",
+     "partition": false
+    },
+    {
+     "name": "logo_url",
+     "type": "STRING",
+     "comment": "链接",
+     "partition": false
+    },
+    {
+     "name": "is_gift",
+     "type": "BIGINT",
+     "comment": "是否是赠品",
+     "partition": false
+    },
+    {
+     "name": "is_rewrite",
+     "type": "BIGINT",
+     "comment": "是否重写",
+     "partition": false
+    },
+    {
+     "name": "refund_status",
+     "type": "BIGINT",
+     "comment": "退款状态",
+     "partition": false
+    },
+    {
+     "name": "addtime",
+     "type": "DATETIME",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "DATETIME",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "old_id",
+     "type": "BIGINT",
+     "comment": "老表id",
+     "partition": false
+    },
+    {
+     "name": "order_crt_time",
+     "type": "STRING",
+     "comment": "订单创建时间",
+     "partition": false
+    },
+    {
+     "name": "market_id",
+     "type": "STRING",
+     "comment": "区域id",
+     "partition": false
+    },
+    {
+     "name": "coll_id",
+     "type": "STRING",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "pt",
+     "type": "STRING",
+     "comment": "天分区",
+     "partition": true
+    }
+   ]
+  },
+  {
+   "id": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "project": "giikin_aliyun",
+   "name": "tb_ods_ord_gk_order_detail_hi",
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "comment": "id",
+     "partition": false
+    },
+    {
+     "name": "order_id",
+     "type": "BIGINT",
+     "comment": "订单id",
+     "partition": false
+    },
+    {
+     "name": "price",
+     "type": "DECIMAL(24,6)",
+     "comment": "价格",
+     "partition": false
+    },
+    {
+     "name": "quantity",
+     "type": "BIGINT",
+     "comment": "数量",
+     "partition": false
+    },
+    {
+     "name": "sale_id",
+     "type": "BIGINT",
+     "comment": "商品id",
+     "partition": false
+    },
+    {
+     "name": "product_id",
+     "type": "BIGINT",
+     "comment": "产品id",
+     "partition": false
+    },
+    {
+     "name": "poid",
+     "type": "BIGINT",
+     "comment": "poid",
+     "partition": false
+    },
+    {
+     "name": "sale_name",
+     "type": "STRING",
+     "comment": "商品名称",
+     "partition": false
+    },
+    {
+     "name": "product_name",
+     "type": "STRING",
+     "comment": "产品名称",
+     "partition": false
+    },
+    {
+     "name": "sale_spec",
+     "type": "STRING",
+     "comment": "商品细节",
+     "partition": false
+    },
+    {
+     "name": "product_spec",
+     "type": "STRING",
+     "comment": "产品细节",
+     "partition": false
+    },
+    {
+     "name": "logo_url",
+     "type": "STRING",
+     "comment": "链接",
+     "partition": false
+    },
+    {
+     "name": "is_gift",
+     "type": "BIGINT",
+     "comment": "是否是赠品",
+     "partition": false
+    },
+    {
+     "name": "is_rewrite",
+     "type": "BIGINT",
+     "comment": "是否重写",
+     "partition": false
+    },
+    {
+     "name": "refund_status",
+     "type": "BIGINT",
+     "comment": "退款状态",
+     "partition": false
+    },
+    {
+     "name": "addtime",
+     "type": "DATETIME",
+     "comment": "创建时间",
+     "partition": false
+    },
+    {
+     "name": "update_time",
+     "type": "DATETIME",
+     "comment": "更新时间",
+     "partition": false
+    },
+    {
+     "name": "old_id",
+     "type": "BIGINT",
+     "comment": "老表id",
+     "partition": false
+    },
+    {
+     "name": "order_crt_time",
+     "type": "STRING",
+     "comment": "订单创建时间",
+     "partition": false
+    },
+    {
+     "name": "market_id",
+     "type": "STRING",
+     "comment": "区域id",
+     "partition": false
+    },
+    {
+     "name": "coll_id",
+     "type": "STRING",
+     "comment": "站点id",
+     "partition": false
+    },
+    {
+     "name": "pt",
+     "type": "STRING",
+     "comment": "日分区",
+     "partition": true
+    },
+    {
+     "name": "ht",
+     "type": "STRING",
+     "comment": "小时分区",
+     "partition": true
+    }
+   ]
+  }
+ ],
+ "tableEdges": [
+  {
+   "source": "giikin_aliyun.tb_dim_pro_gk_site_hzf",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_ods_ord_gk_order_detail_del_record_di",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_dim_pro_gk_sale_df",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_ods_ord_gk_order_detail_del_record_di",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": true
+  },
+  {
+   "source": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_dim_pro_gk_site_hzf",
+   "target": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "scriptSha256": "149613fcbe3d00c57a51de829ed656dcc6f2560eed5d32cfd92f2a4f20f7bb38",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_effect_google_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_google_video_insights_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dmr_mkt_ad_effect_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": true
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_effect_line_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.ods_pl_gorder__gk_order_ad_hour",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_pty_ad_acct_all",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin_aliyun.tb_dwd_ord_gk_order_info_crt_df",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dim_pub_line_all",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_order_day",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dim_pub_team_all",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  },
+  {
+   "source": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "target": "giikin.dmr_mkt_ad_effect_day",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "scriptSha256": "379c59a05546fd023fb8bf83591aabc9442a21db35496725ebfa83e1cdfabda3",
+   "confidence": "parsed",
+   "self": false
+  }
+ ],
+ "fieldEdges": [
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "id",
+   "expression": "pt1.id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "id",
+   "expression": "pt1.id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_del_record_di",
+   "sourceColumn": "detail_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "id",
+   "expression": "pt1.id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "order_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "order_id",
+   "expression": "pt1.order_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_del_record_di",
+   "sourceColumn": "order_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "order_id",
+   "expression": "pt1.order_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "order_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "order_id",
+   "expression": "pt1.order_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "price",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "price",
+   "expression": "pt1.price",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "price",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "price",
+   "expression": "pt1.price",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "quantity",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "quantity",
+   "expression": "pt1.quantity",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "quantity",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "quantity",
+   "expression": "pt1.quantity",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "sale_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_id",
+   "expression": "pt1.sale_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "sale_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_id",
+   "expression": "pt1.sale_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "product_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "product_id",
+   "expression": "pt1.product_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "product_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "product_id",
+   "expression": "pt1.product_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "poid",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "poid",
+   "expression": "pt1.poid",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "poid",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "poid",
+   "expression": "pt1.poid",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "sale_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_name",
+   "expression": "pt1.sale_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "sale_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_name",
+   "expression": "pt1.sale_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "product_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "product_name",
+   "expression": "pt1.product_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "product_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "product_name",
+   "expression": "pt1.product_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "sale_spec",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_spec",
+   "expression": "pt1.sale_spec",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "sale_spec",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_spec",
+   "expression": "pt1.sale_spec",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "logo_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "logo_url",
+   "expression": "pt1.logo_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "logo_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "logo_url",
+   "expression": "pt1.logo_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "is_gift",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "is_gift",
+   "expression": "pt1.is_gift",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "is_gift",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "is_gift",
+   "expression": "pt1.is_gift",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "is_rewrite",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "is_rewrite",
+   "expression": "pt1.is_rewrite",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "is_rewrite",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "is_rewrite",
+   "expression": "pt1.is_rewrite",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_del_record_di",
+   "sourceColumn": "order_crt_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "add_time",
+   "expression": "pt1.order_crt_time AS add_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "order_crt_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "add_time",
+   "expression": "pt1.order_crt_time AS add_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "order_crt_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "add_time",
+   "expression": "pt1.order_crt_time AS add_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "update_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "update_time",
+   "expression": "pt1.update_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "update_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "update_time",
+   "expression": "pt1.update_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "refund_status",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "refund_status",
+   "expression": "pt1.refund_status",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "refund_status",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "refund_status",
+   "expression": "pt1.refund_status",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dim_pro_gk_sale_df",
+   "sourceColumn": "preview_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "sale_url",
+   "expression": "pt3.preview_url AS sale_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_di",
+   "sourceColumn": "coll_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "coll_id",
+   "expression": "pt1.coll_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_ods_ord_gk_order_detail_hi",
+   "sourceColumn": "coll_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "coll_id",
+   "expression": "pt1.coll_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dim_pro_gk_site_hzf",
+   "sourceColumn": "site_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "targetColumn": "coll_name",
+   "expression": "gsd.site_name AS coll_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "id",
+   "expression": "odd.id UNION ALL odd.id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "id",
+   "expression": "odd.id UNION ALL odd.id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "order_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "order_id",
+   "expression": "odd.order_id UNION ALL odd.order_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "order_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "order_id",
+   "expression": "odd.order_id UNION ALL odd.order_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "price",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "price",
+   "expression": "odd.price UNION ALL odd.price",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "price",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "price",
+   "expression": "odd.price UNION ALL odd.price",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "quantity",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "quantity",
+   "expression": "odd.quantity UNION ALL odd.quantity",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "quantity",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "quantity",
+   "expression": "odd.quantity UNION ALL odd.quantity",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "sale_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_id",
+   "expression": "odd.sale_id UNION ALL odd.sale_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "sale_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_id",
+   "expression": "odd.sale_id UNION ALL odd.sale_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "product_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "product_id",
+   "expression": "odd.product_id UNION ALL odd.product_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "product_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "product_id",
+   "expression": "odd.product_id UNION ALL odd.product_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "poid",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "poid",
+   "expression": "odd.poid UNION ALL odd.poid",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "poid",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "poid",
+   "expression": "odd.poid UNION ALL odd.poid",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "sale_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_name",
+   "expression": "odd.sale_name UNION ALL odd.sale_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "sale_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_name",
+   "expression": "odd.sale_name UNION ALL odd.sale_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "product_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "product_name",
+   "expression": "odd.product_name UNION ALL odd.product_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "product_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "product_name",
+   "expression": "odd.product_name UNION ALL odd.product_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "sale_spec",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_spec",
+   "expression": "odd.sale_spec UNION ALL odd.sale_spec",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "sale_spec",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_spec",
+   "expression": "odd.sale_spec UNION ALL odd.sale_spec",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "logo_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "logo_url",
+   "expression": "odd.logo_url UNION ALL odd.logo_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "logo_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "logo_url",
+   "expression": "odd.logo_url UNION ALL odd.logo_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "is_gift",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "is_gift",
+   "expression": "odd.is_gift UNION ALL odd.is_gift",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "is_gift",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "is_gift",
+   "expression": "odd.is_gift UNION ALL odd.is_gift",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "is_rewrite",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "is_rewrite",
+   "expression": "odd.is_rewrite UNION ALL odd.is_rewrite",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "is_rewrite",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "is_rewrite",
+   "expression": "odd.is_rewrite UNION ALL odd.is_rewrite",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "add_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "add_time",
+   "expression": "odd.add_time UNION ALL odd.add_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "add_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "add_time",
+   "expression": "odd.add_time UNION ALL odd.add_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "update_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "update_time",
+   "expression": "odd.update_time UNION ALL odd.update_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "update_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "update_time",
+   "expression": "odd.update_time UNION ALL odd.update_time",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "refund_status",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "refund_status",
+   "expression": "odd.refund_status UNION ALL odd.refund_status",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "refund_status",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "refund_status",
+   "expression": "odd.refund_status UNION ALL odd.refund_status",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "sale_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_url",
+   "expression": "odd.sale_url UNION ALL odd.sale_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "sale_url",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "sale_url",
+   "expression": "odd.sale_url UNION ALL odd.sale_url",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "coll_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "coll_id",
+   "expression": "odd.coll_id UNION ALL odd.coll_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "coll_id",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "coll_id",
+   "expression": "odd.coll_id UNION ALL odd.coll_id",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "coll_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "coll_name",
+   "expression": "odd.coll_name UNION ALL gsd.site_name AS coll_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dim_pro_gk_site_hzf",
+   "sourceColumn": "site_name",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "coll_name",
+   "expression": "odd.coll_name UNION ALL gsd.site_name AS coll_name",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "sourceColumn": "pt",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "pt",
+   "expression": "odd.pt UNION ALL REPLACE(SUBSTRING(odd.add_time, 1, 10), '-', '') AS pt",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_order_detail_di",
+   "sourceColumn": "add_time",
+   "targetTable": "giikin_aliyun.tb_dwd_ord_order_detail_df",
+   "targetColumn": "pt",
+   "expression": "odd.pt UNION ALL REPLACE(SUBSTRING(odd.add_time, 1, 10), '-', '') AS pt",
+   "nodeId": "10000408467",
+   "nodeName": "004_h_tb_dwd_ord_order_detail_df",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "platform",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "platform",
+   "expression": "t1.platform UNION ALL t1.platform",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "platform",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "platform",
+   "expression": "t1.platform UNION ALL t1.platform",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_id",
+   "expression": "t1.ad_id UNION ALL t1.ad_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_id",
+   "expression": "t1.ad_id UNION ALL t1.ad_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_id",
+   "expression": "t1.ad_id UNION ALL t1.ad_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_id",
+   "expression": "t1.ad_id UNION ALL t1.ad_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_id",
+   "expression": "t1.ad_id UNION ALL t1.ad_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_id",
+   "expression": "t1.ad_id UNION ALL t1.ad_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_name",
+   "expression": "t1.ad_name UNION ALL t1.ad_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_name",
+   "expression": "t1.ad_name UNION ALL t1.ad_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_name",
+   "expression": "t1.ad_name UNION ALL t1.ad_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_name",
+   "expression": "t1.ad_name UNION ALL t1.ad_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_name",
+   "expression": "t1.ad_name UNION ALL t1.ad_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_name",
+   "expression": "t1.ad_name UNION ALL t1.ad_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_group_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_id",
+   "expression": "t1.ad_group_id UNION ALL t1.ad_group_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_group_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_id",
+   "expression": "t1.ad_group_id UNION ALL t1.ad_group_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_group_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_id",
+   "expression": "t1.ad_group_id UNION ALL t1.ad_group_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_group_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_id",
+   "expression": "t1.ad_group_id UNION ALL t1.ad_group_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_group_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_id",
+   "expression": "t1.ad_group_id UNION ALL t1.ad_group_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_group_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_id",
+   "expression": "t1.ad_group_id UNION ALL t1.ad_group_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_group_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_name",
+   "expression": "t1.ad_group_name UNION ALL t1.ad_group_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_group_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_name",
+   "expression": "t1.ad_group_name UNION ALL t1.ad_group_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_group_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_name",
+   "expression": "t1.ad_group_name UNION ALL t1.ad_group_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_group_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_name",
+   "expression": "t1.ad_group_name UNION ALL t1.ad_group_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_group_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_name",
+   "expression": "t1.ad_group_name UNION ALL t1.ad_group_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_group_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_group_name",
+   "expression": "t1.ad_group_name UNION ALL t1.ad_group_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_campaign_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_id",
+   "expression": "t1.ad_campaign_id UNION ALL t1.ad_campaign_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_campaign_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_id",
+   "expression": "t1.ad_campaign_id UNION ALL t1.ad_campaign_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_campaign_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_id",
+   "expression": "t1.ad_campaign_id UNION ALL t1.ad_campaign_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_campaign_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_id",
+   "expression": "t1.ad_campaign_id UNION ALL t1.ad_campaign_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_campaign_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_id",
+   "expression": "t1.ad_campaign_id UNION ALL t1.ad_campaign_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_campaign_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_id",
+   "expression": "t1.ad_campaign_id UNION ALL t1.ad_campaign_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_campaign_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_name",
+   "expression": "t1.ad_campaign_name UNION ALL t1.ad_campaign_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_campaign_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_name",
+   "expression": "t1.ad_campaign_name UNION ALL t1.ad_campaign_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_campaign_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_name",
+   "expression": "t1.ad_campaign_name UNION ALL t1.ad_campaign_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_campaign_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_name",
+   "expression": "t1.ad_campaign_name UNION ALL t1.ad_campaign_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_campaign_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_name",
+   "expression": "t1.ad_campaign_name UNION ALL t1.ad_campaign_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_campaign_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_campaign_name",
+   "expression": "t1.ad_campaign_name UNION ALL t1.ad_campaign_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_acct_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_id",
+   "expression": "t1.ad_acct_id UNION ALL t1.ad_acct_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_acct_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_id",
+   "expression": "t1.ad_acct_id UNION ALL t1.ad_acct_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_acct_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_id",
+   "expression": "t1.ad_acct_id UNION ALL t1.ad_acct_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_acct_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_id",
+   "expression": "t1.ad_acct_id UNION ALL t1.ad_acct_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_acct_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_id",
+   "expression": "t1.ad_acct_id UNION ALL t1.ad_acct_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "ad_acct_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_id",
+   "expression": "t1.ad_acct_id UNION ALL t1.ad_acct_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "ad_acct_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_name",
+   "expression": "t1.ad_acct_name UNION ALL t1.ad_acct_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_pty_ad_acct_all",
+   "sourceColumn": "ad_acct_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_name",
+   "expression": "t1.ad_acct_name UNION ALL t1.ad_acct_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "ad_acct_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_name",
+   "expression": "t1.ad_acct_name UNION ALL t1.ad_acct_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "ad_acct_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_name",
+   "expression": "t1.ad_acct_name UNION ALL t1.ad_acct_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "ad_acct_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_name",
+   "expression": "t1.ad_acct_name UNION ALL t1.ad_acct_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "ad_acct_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "ad_acct_name",
+   "expression": "t1.ad_acct_name UNION ALL t1.ad_acct_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_date",
+   "expression": "t1.spend_date UNION ALL t1.spend_date",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_date",
+   "expression": "t1.spend_date UNION ALL t1.spend_date",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_date",
+   "expression": "t1.spend_date UNION ALL t1.spend_date",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_date",
+   "expression": "t1.spend_date UNION ALL t1.spend_date",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_date",
+   "expression": "t1.spend_date UNION ALL t1.spend_date",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_date",
+   "expression": "t1.spend_date UNION ALL t1.spend_date",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "currency_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "currency_code",
+   "expression": "t1.currency_code UNION ALL t1.currency_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "currency_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "currency_code",
+   "expression": "t1.currency_code UNION ALL t1.currency_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "currency_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "currency_code",
+   "expression": "t1.currency_code UNION ALL t1.currency_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "currency_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "currency_code",
+   "expression": "t1.currency_code UNION ALL t1.currency_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "currency_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "currency_code",
+   "expression": "t1.currency_code UNION ALL t1.currency_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "currency_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "currency_code",
+   "expression": "t1.currency_code UNION ALL t1.currency_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_amt",
+   "expression": "t1.spend_amt UNION ALL t1.spend_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_amt",
+   "expression": "t1.spend_amt UNION ALL t1.spend_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_amt",
+   "expression": "t1.spend_amt UNION ALL t1.spend_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "origin_spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_amt",
+   "expression": "t1.spend_amt UNION ALL t1.spend_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_amt",
+   "expression": "t1.spend_amt UNION ALL t1.spend_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_amt",
+   "expression": "t1.spend_amt UNION ALL t1.spend_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "pv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "pv",
+   "expression": "t1.pv UNION ALL t1.pv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "pv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "pv",
+   "expression": "t1.pv UNION ALL t1.pv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "pv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "pv",
+   "expression": "t1.pv UNION ALL t1.pv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "pv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "pv",
+   "expression": "t1.pv UNION ALL t1.pv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "pv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "pv",
+   "expression": "t1.pv UNION ALL t1.pv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "pv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "pv",
+   "expression": "t1.pv UNION ALL t1.pv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "in_clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "clicks",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "clicks",
+   "expression": "t1.clicks UNION ALL t1.clicks",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "buys",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "buys",
+   "expression": "t1.buys UNION ALL t1.buys",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "buys",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "buys",
+   "expression": "t1.buys UNION ALL t1.buys",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "buys",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "buys",
+   "expression": "t1.buys UNION ALL t1.buys",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "buys",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "buys",
+   "expression": "t1.buys UNION ALL t1.buys",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "purchase_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "buys",
+   "expression": "t1.buys UNION ALL t1.buys",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "buys",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "buys",
+   "expression": "t1.buys UNION ALL t1.buys",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "add_cart_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "add_cart_cnt",
+   "expression": "t1.add_cart_cnt UNION ALL t1.add_cart_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "add_cart_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "add_cart_cnt",
+   "expression": "t1.add_cart_cnt UNION ALL t1.add_cart_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "add_cart_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "add_cart_cnt",
+   "expression": "t1.add_cart_cnt UNION ALL t1.add_cart_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "add_pay_info_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "add_pay_info_cnt",
+   "expression": "t1.add_pay_info_cnt UNION ALL t1.add_pay_info_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "add_pay_info_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "add_pay_info_cnt",
+   "expression": "t1.add_pay_info_cnt UNION ALL t1.add_pay_info_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "add_pay_info_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "add_pay_info_cnt",
+   "expression": "t1.add_pay_info_cnt UNION ALL t1.add_pay_info_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "play_25_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_25_vv",
+   "expression": "t1.play_25_vv UNION ALL t1.play_25_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "video_dur_25_ratio",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_25_vv",
+   "expression": "t1.play_25_vv UNION ALL t1.play_25_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "play_25_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_25_vv",
+   "expression": "t1.play_25_vv UNION ALL t1.play_25_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_25_vv",
+   "expression": "t1.play_25_vv UNION ALL t1.play_25_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "play_25_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_25_vv",
+   "expression": "t1.play_25_vv UNION ALL t1.play_25_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "play_25_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_25_vv",
+   "expression": "t1.play_25_vv UNION ALL t1.play_25_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "play_50_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_50_vv",
+   "expression": "t1.play_50_vv UNION ALL t1.play_50_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "play_50_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_50_vv",
+   "expression": "t1.play_50_vv UNION ALL t1.play_50_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "play_50_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_50_vv",
+   "expression": "t1.play_50_vv UNION ALL t1.play_50_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_50_vv",
+   "expression": "t1.play_50_vv UNION ALL t1.play_50_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "video_dur_50_ratio",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_50_vv",
+   "expression": "t1.play_50_vv UNION ALL t1.play_50_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "play_50_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_50_vv",
+   "expression": "t1.play_50_vv UNION ALL t1.play_50_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "video_dur_75_ratio",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_75_vv",
+   "expression": "t1.play_75_vv UNION ALL t1.play_75_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "play_75_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_75_vv",
+   "expression": "t1.play_75_vv UNION ALL t1.play_75_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "play_75_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_75_vv",
+   "expression": "t1.play_75_vv UNION ALL t1.play_75_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "play_75_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_75_vv",
+   "expression": "t1.play_75_vv UNION ALL t1.play_75_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_75_vv",
+   "expression": "t1.play_75_vv UNION ALL t1.play_75_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "play_75_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_75_vv",
+   "expression": "t1.play_75_vv UNION ALL t1.play_75_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "play_100_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_100_vv",
+   "expression": "t1.play_100_vv UNION ALL t1.play_100_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "video_dur_100_ratio",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_100_vv",
+   "expression": "t1.play_100_vv UNION ALL t1.play_100_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "play_100_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_100_vv",
+   "expression": "t1.play_100_vv UNION ALL t1.play_100_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_google_video_insights_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_100_vv",
+   "expression": "t1.play_100_vv UNION ALL t1.play_100_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "play_100_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_100_vv",
+   "expression": "t1.play_100_vv UNION ALL t1.play_100_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "play_100_vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "play_100_vv",
+   "expression": "t1.play_100_vv UNION ALL t1.play_100_vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "vv",
+   "expression": "t1.vv UNION ALL t1.vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "vv",
+   "expression": "t1.vv UNION ALL t1.vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "vv",
+   "expression": "t1.vv UNION ALL t1.vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "vv",
+   "expression": "t1.vv UNION ALL t1.vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "vv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "vv",
+   "expression": "t1.vv UNION ALL t1.vv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "avg_vv_dur",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "avg_vv_dur",
+   "expression": "t1.avg_vv_dur UNION ALL t1.avg_vv_dur",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "avg_vv_dur",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "avg_vv_dur",
+   "expression": "t1.avg_vv_dur UNION ALL t1.avg_vv_dur",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "avg_vv_dur",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "avg_vv_dur",
+   "expression": "t1.avg_vv_dur UNION ALL t1.avg_vv_dur",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "spend_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_cny_amt",
+   "expression": "t1.spend_cny_amt UNION ALL t1.spend_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "spend_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_cny_amt",
+   "expression": "t1.spend_cny_amt UNION ALL t1.spend_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "spend_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_cny_amt",
+   "expression": "t1.spend_cny_amt UNION ALL t1.spend_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "spend_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_cny_amt",
+   "expression": "t1.spend_cny_amt UNION ALL t1.spend_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "spend_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_cny_amt",
+   "expression": "t1.spend_cny_amt UNION ALL t1.spend_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "spend_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "spend_cny_amt",
+   "expression": "t1.spend_cny_amt UNION ALL t1.spend_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "sourceColumn": "line_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "line_code",
+   "expression": "t1.line_code UNION ALL COALESCE(t3.line_code, t1.line_code) AS line_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "line_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "line_code",
+   "expression": "t1.line_code UNION ALL COALESCE(t3.line_code, t1.line_code) AS line_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dim_pub_line_all",
+   "sourceColumn": "line_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "line_code",
+   "expression": "t1.line_code UNION ALL COALESCE(t3.line_code, t1.line_code) AS line_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "line_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "line_name",
+   "expression": "t1.line_name UNION ALL COALESCE(t5.line_name, t1.line_name) AS line_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dim_pub_line_all",
+   "sourceColumn": "line_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "line_name",
+   "expression": "t1.line_name UNION ALL COALESCE(t5.line_name, t1.line_name) AS line_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "site_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "site_id",
+   "expression": "t1.site_id AS site_id UNION ALL COALESCE(t3.site_id, t1.site_id) AS site_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "sourceColumn": "site_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "site_id",
+   "expression": "t1.site_id AS site_id UNION ALL COALESCE(t3.site_id, t1.site_id) AS site_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "sale_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "sale_id",
+   "expression": "t1.sale_id AS sale_id UNION ALL COALESCE(t3.sale_id, t1.sale_id) AS sale_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "sourceColumn": "sale_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "sale_id",
+   "expression": "t1.sale_id AS sale_id UNION ALL COALESCE(t3.sale_id, t1.sale_id) AS sale_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "sourceColumn": "opt_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "opt_id",
+   "expression": "t1.opt_id AS opt_id UNION ALL COALESCE(t3.opt_id, t1.opt_id) AS opt_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "opt_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "opt_id",
+   "expression": "t1.opt_id AS opt_id UNION ALL COALESCE(t3.opt_id, t1.opt_id) AS opt_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "org_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "org_code",
+   "expression": "t1.org_code AS org_code UNION ALL COALESCE(t3.org_code, t1.org_code) AS org_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "sourceColumn": "org_code",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "org_code",
+   "expression": "t1.org_code AS org_code UNION ALL COALESCE(t3.org_code, t1.org_code) AS org_code",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "family_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "family_name",
+   "expression": "t1.family_name AS family_name UNION ALL COALESCE(t6.family_name, t1.family_name) AS family_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dim_pub_team_all",
+   "sourceColumn": "family_name",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "family_name",
+   "expression": "t1.family_name AS family_name UNION ALL COALESCE(t6.family_name, t1.family_name) AS family_name",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dim_pub_team_all",
+   "sourceColumn": "team_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "team_id",
+   "expression": "t1.team_id AS team_id UNION ALL COALESCE(t6.team_id, t1.team_id) AS team_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_sale_campaign_opt_hourly",
+   "sourceColumn": "team_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "team_id",
+   "expression": "t1.team_id AS team_id UNION ALL COALESCE(t6.team_id, t1.team_id) AS team_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "team_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "team_id",
+   "expression": "t1.team_id AS team_id UNION ALL COALESCE(t6.team_id, t1.team_id) AS team_id",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "likes_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "likes_cnt",
+   "expression": "t1.likes_cnt UNION ALL t1.likes_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "likes_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "likes_cnt",
+   "expression": "t1.likes_cnt UNION ALL t1.likes_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "likes_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "likes_cnt",
+   "expression": "t1.likes_cnt UNION ALL t1.likes_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "comments_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "comments_cnt",
+   "expression": "t1.comments_cnt UNION ALL t1.comments_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "comments_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "comments_cnt",
+   "expression": "t1.comments_cnt UNION ALL t1.comments_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "shares_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "shares_cnt",
+   "expression": "t1.shares_cnt UNION ALL t1.shares_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "shares_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "shares_cnt",
+   "expression": "t1.shares_cnt UNION ALL t1.shares_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "shares_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "shares_cnt",
+   "expression": "t1.shares_cnt UNION ALL t1.shares_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "uv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "uv",
+   "expression": "t1.uv UNION ALL t1.uv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "uv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "uv",
+   "expression": "t1.uv UNION ALL t1.uv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "uv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "uv",
+   "expression": "t1.uv UNION ALL t1.uv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "uv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "uv",
+   "expression": "t1.uv UNION ALL t1.uv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "cnv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "cnv",
+   "expression": "t1.cnv UNION ALL t1.cnv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "all_cnv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "cnv",
+   "expression": "t1.cnv UNION ALL t1.cnv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "cnv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "cnv",
+   "expression": "t1.cnv UNION ALL t1.cnv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "all_cnv",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "cnv",
+   "expression": "t1.cnv UNION ALL t1.cnv",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "order_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "order_cnt",
+   "expression": "t1.order_cnt UNION ALL COALESCE(t7.order_cnt, t1.order_cnt) AS order_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_gk_order_info_crt_df",
+   "sourceColumn": "order_id",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "order_cnt",
+   "expression": "t1.order_cnt UNION ALL COALESCE(t7.order_cnt, t1.order_cnt) AS order_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_gk_order_info_crt_df",
+   "sourceColumn": "is_effective_order",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "order_cny_amt",
+   "expression": "t1.order_cny_amt UNION ALL COALESCE(t7.order_cny_amt, t1.order_cny_amt) AS order_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_gk_order_info_crt_df",
+   "sourceColumn": "order_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "order_cny_amt",
+   "expression": "t1.order_cny_amt UNION ALL COALESCE(t7.order_cny_amt, t1.order_cny_amt) AS order_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "order_cny_amt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "order_cny_amt",
+   "expression": "t1.order_cny_amt UNION ALL COALESCE(t7.order_cny_amt, t1.order_cny_amt) AS order_cny_amt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin_aliyun.tb_dwd_ord_gk_order_info_crt_df",
+   "sourceColumn": "is_effective_order",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "effect_order_cnt",
+   "expression": "t1.effect_order_cnt UNION ALL COALESCE(t7.effect_order_cnt, t1.effect_order_cnt) AS effect_order_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "effect_order_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "effect_order_cnt",
+   "expression": "t1.effect_order_cnt UNION ALL COALESCE(t7.effect_order_cnt, t1.effect_order_cnt) AS effect_order_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_full_facebook_day",
+   "sourceColumn": "action_list",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "video_play_3_cnt",
+   "expression": "t1.video_play_3_cnt UNION ALL t1.video_play_3_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "video_play_3_cnt",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "video_play_3_cnt",
+   "expression": "t1.video_play_3_cnt UNION ALL t1.video_play_3_cnt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dmr_mkt_ad_effect_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "dt",
+   "expression": "t1.dt AS dt UNION ALL REPLACE(t1.spend_date, '-', '') AS dt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_line_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "dt",
+   "expression": "t1.dt AS dt UNION ALL REPLACE(t1.spend_date, '-', '') AS dt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_tiktok_hour",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "dt",
+   "expression": "t1.dt AS dt UNION ALL REPLACE(t1.spend_date, '-', '') AS dt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_snapchat_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "dt",
+   "expression": "t1.dt AS dt UNION ALL REPLACE(t1.spend_date, '-', '') AS dt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_facebook_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "dt",
+   "expression": "t1.dt AS dt UNION ALL REPLACE(t1.spend_date, '-', '') AS dt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  },
+  {
+   "sourceTable": "giikin.dwd_mkt_ad_effect_google_day",
+   "sourceColumn": "spend_date",
+   "targetTable": "giikin.dmr_mkt_ad_effect_day",
+   "targetColumn": "dt",
+   "expression": "t1.dt AS dt UNION ALL REPLACE(t1.spend_date, '-', '') AS dt",
+   "nodeId": "10001350839",
+   "nodeName": "dmr_mkt_ad_effect_day",
+   "confidence": "parsed"
+  }
+ ],
+ "stats": {
+  "tables": 22,
+  "tableEdges": 26,
+  "fieldEdges": 260,
+  "nonSelfTableEdges": 24,
+  "nonSelfFieldEdges": 198
+ },
+ "parseLog": {
+  "10000408467": [],
+  "10000414520": [
+   {
+    "statement": "3:混合下架）\n    ,if(t1.order_no is not null,0,if(t9.order_no is not null,0,b.is_effe",
+    "error": "Invalid expression / Unexpected token. Line 2, Col: 5.\n  3:混合下架）\n    \u001b[4m,\u001b[0mif(t1.order_no is not null,0,if(t9.order_n"
+   },
+   {
+    "statement": "3:混合下架）\n    ,a.is_effective_order        \n    ,a.user_id\n    ,a.ht\n    ,a.clone_",
+    "error": "Invalid expression / Unexpected token. Line 2, Col: 5.\n  3:混合下架）\n    \u001b[4m,\u001b[0ma.is_effective_order        \n    ,a.user_i"
+   }
+  ],
+  "10001350839": []
+ }
+}
