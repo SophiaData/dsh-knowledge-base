@@ -24,15 +24,26 @@ export function apply(ctx, config) {
   const execute = createKnowledge(config?.root || 'E:/agent-memory', manifest.version)
   const unitKey = 'knowledge_' + createHash('sha256').update(path.resolve(config?.root || 'E:/agent-memory')).digest('hex').slice(0,20)
   let unit, queue = Promise.resolve(), closing
-  ctx.on('dispose', () => {
-    // Freeze admission synchronously, then drain the final queue exactly once.
+  ctx.effect(() => () => {
+    // Cordis runs effect cleanups on plugin unload. Freeze admission, drain, then close once.
     closing ??= queue.then(() => unit?.close())
     return closing
   })
+  async function openUnit() {
+    const backend = ctx.storage.backend.get('json')
+    const descriptor = { name:unitKey, version:1, tables:[], hasGlobal:true, layout:'single' }
+    try { return await backend.kv.open(descriptor) }
+    catch (error) {
+      // Older releases used a non-firing dispose listener. While that instance is still in this backend, reuse its sole handle.
+      const legacy = /already open/.test(String(error?.message)) ? backend.open?.get?.(unitKey) : undefined
+      if (!legacy) throw error
+      return legacy
+    }
+  }
   async function memory(input) {
     const { state, operation, uid, revision } = input || {}
     if (!['formal','pending','archived'].includes(state)) return { error: '无效状态' }
-    unit ??= await ctx.storage.backend.get('json').kv.open({ name:unitKey, version:1, tables:[], hasGlobal:true, layout:'single' })
+    unit ??= await openUnit()
     const data = (await unit.loadAll()).global ?? {}
     const section = data[state] ?? { favorites:[], recent:[] }
     if (operation === 'load') return section

@@ -7,7 +7,7 @@ test('profile references: serialize updates, scope states, deduplicate and forge
   let data=null, service, close
   const unit={loadAll:async()=>({global:data}),setGlobal:async value=>{data=structuredClone(value)},close:async()=>{}}
   const ctx={storage:{backend:{get:()=>({kv:{open:async desc=>{assert.match(desc.name,/^[a-z][a-z0-9_]*$/);return unit}}})}},
-    on:(_,fn)=>{close=fn},provide:(_,s)=>{service=s},typert:{register(){}}}
+    effect:cb=>{close=cb()},provide:(_,s)=>{service=s},typert:{register(){}}}
   apply(ctx,{root:'.'})
   const run=(operation,state='formal',uid='a'.repeat(64))=>service.query('memory',JSON.stringify({operation,state,uid,revision:'b'.repeat(64)}))
   await Promise.all([run('save'),run('save'),run('open')]);await close();apply(ctx,{root:'.'})
@@ -59,7 +59,7 @@ test('dispose drains accepted writes once and rejects late arrivals',async()=>{
     async close(){events.push('close')}
   }
   apply({storage:{backend:{get:()=>({kv:{open:async()=>unit}})}},typert:{register(){}},
-    on:(_,fn)=>{dispose=fn},provide:(_,s)=>{service=s}},{root:'.'})
+    effect:cb=>{dispose=cb()},provide:(_,s)=>{service=s}},{root:'.'})
   const save=()=>service.query('memory',JSON.stringify({state:'formal',operation:'save',uid:'1'.repeat(64),revision:'2'.repeat(64)}))
   const first=save();await started
   const queued=save(),drain=dispose(),late=save()
@@ -68,4 +68,24 @@ test('dispose drains accepted writes once and rejects late arrivals',async()=>{
   assert.ok((await late).error);assert.ok((await save()).error)
   assert.equal((await first).favorites.length,1);assert.equal((await queued).favorites.length,1)
   assert.deepEqual(events,['load','write','load','write','close'])
+})
+test('reuses a legacy open handle on hot reload, then closes it on unload', async () => {
+  let service, unload, closed = 0
+  const open = new Map()
+  const data = { formal: { favorites: [{ uid: 'c'.repeat(64), revision: 'd'.repeat(64) }], recent: [] } }
+  const unit = { loadAll: async () => ({ global: data }), setGlobal: async () => {}, close: async () => { closed++; open.clear() } }
+  const backend = { open, kv: { open: async desc => { if (open.has(desc.name)) throw new Error("unit '"+desc.name+"' is already open; a unit has exactly one live handle"); open.set(desc.name, unit); return unit } } }
+  const makeCtx = () => ({ storage: { backend: { get: () => backend } }, effect: cb => { unload = cb() }, provide: (_, s) => { service = s }, typert: { register() {} } })
+  // Legacy instance 0.2.1 opened the unit and never fired its dispose listener.
+  apply(makeCtx(), { root: '.' })
+  await service.query('memory', JSON.stringify({ state: 'formal', operation: 'load' }))
+  assert.equal(open.size, 1)
+  // New instance must reuse the live handle instead of failing 'already open'.
+  apply(makeCtx(), { root: '.' })
+  const loaded = await service.query('memory', JSON.stringify({ state: 'formal', operation: 'load' }))
+  assert.equal(loaded.favorites.length, 1)
+  const current = unload
+  await current()
+  assert.equal(closed, 1)
+  assert.equal(open.size, 0)
 })
