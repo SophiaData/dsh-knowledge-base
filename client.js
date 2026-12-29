@@ -405,7 +405,7 @@ window.__ModuleLoader__.load({
         onKeyDown:e => { if (['Enter',' '].includes(e.key)) {e.preventDefault();action();} }},
         h('title',null,title),h('rect',{x,y:y-14,width:w,height:28,rx:9,fill:'var(--kb-hit)',stroke:'var(--kb-line)'}),
         h('text',{x:x+10,y:y+4,fill:'var(--kb-text)',fontSize:12},label));
-      const shorten = (s,n) => s.length>n ? s.slice(0,n-1)+'…' : s;
+      const shorten = (s,n) => { const text = String(s ?? ''); return text.length>n ? text.slice(0,n-1)+'…' : text; };
       return h('div',{className:'dsh-kb-map'},
         h('div',{className:'dsh-kb-atlas'},overview.map(g=>h('button',{key:g.code,type:'button','aria-pressed':domain===g.code,onClick:()=>choose(g.code)},g.label+' · '+g.tables))),
         h('p',null,t('evidenceHint')),
@@ -449,6 +449,7 @@ window.__ModuleLoader__.load({
       const shelf = view === 'favorites' || view === 'recent';
       const records = view === 'recent' ? recent : favorites;
       const graph = view === 'atlas';
+      const graphItems = graph ? items.filter(row => row && typeof row.name === 'string') : [];
       useEffect(()=>{
         let live=true;
         (async()=>{for(const s of states){
@@ -613,16 +614,16 @@ window.__ModuleLoader__.load({
                  view==='list' && state === 'formal' && h('div', { className: 'dsh-kb-pills', role: 'group', 'aria-label': t('filters') }, ['all', ...types].map(type => h('button', { key: type, type: 'button', className: 'dsh-kb-pill', 'aria-pressed': filter === type, onClick: () => filterBy(type) }, t(type)))),
                  h('span', { className: 'dsh-kb-list-total', title: query || t('results') }, t('resultHint').replace('%s', total)))),
             h('div', { key: view+domain+offset+query, className: 'dsh-kb-list-scroll' },
-              graph && !loading && !error && h(DomainMap,{overview,domain,items,t,choose:code=>navigate('atlas',code),open:r=>select(resultKey(r))}),
+              graph && !loading && !error && h(DomainMap,{overview,domain,items:graphItems,t,choose:code=>navigate('atlas',code),open:r=>select(resultKey(r))}),
               graph && h('div',{className:'dsh-kb-atlas'},
                 h('button',{type:'button',disabled:!offset||loading,onClick:()=>navigate('atlas',domain,Math.max(0,offset-12))},t('prev')),
-                h('span',null,`${items.length ? offset+1 : 0}–${offset+items.length} / ${total}`),
+                h('span',null,`${graphItems.length ? offset+1 : 0}–${offset+graphItems.length} / ${total}`),
                 h('button',{type:'button',disabled:nextOffset==null||loading,onClick:()=>navigate('atlas',domain,nextOffset)},t('next'))),
               shelf && !query && missing.length>0 && !loading && !error && h('div',{className:'dsh-kb-atlas'},
                 h('span',null,missing.length+' '+t('unavailable')),
                 view==='favorites' && missing.map(row=>h('button',{key:row.uid,type:'button',
                   onClick:()=>syncMemory('unsave',row)},t('unfavorite')+' · '+row.uid.slice(0,10)))),
-              items.length > 0 && h('ul', { className: 'dsh-kb-items' }, items.map(result => {
+              !graph && items.length > 0 && h('ul', { className: 'dsh-kb-items' }, items.map(result => {
                 const id = resultKey(result); const filename = result.path.split(/[\\/]/).pop();
                 const lineLabel = `:${result.line}${result.endLine > result.line ? `–${result.endLine}` : ''}`;
                 return h('li', { key: id }, h('button', { type: 'button', className: 'dsh-kb-result', ref: node => { if (node) resultRefs.current.set(id, node); else resultRefs.current.delete(id); }, 'aria-current': selection === id ? 'true' : undefined, onClick: () => select(id) },
