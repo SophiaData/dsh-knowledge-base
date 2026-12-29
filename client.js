@@ -25,7 +25,8 @@ window.__ModuleLoader__.load({
       search: ['搜索', 'Search'], placeholder: ['搜索表名、口径定义、命名规范或排障记录...', 'Search tables, definitions, naming rules or troubleshooting...'], clear: ['清空搜索', 'Clear search'], filters: ['按分类筛选', 'Filter by category'], all: ['全部', 'All'], rule: ['规范', 'Standard'], table: ['表口径', 'Table'], incident: ['排障', 'Troubleshooting'], guide: ['导航', 'Guide'],
       formal: ['正式知识', 'Formal'], pending: ['待审核', 'Pending'], archived: ['已归档', 'Archived'], status: ['知识状态', 'Knowledge status'],
       results: ['知识条目', 'Knowledge entries'], browse: ['目录浏览', 'Browse directory'], loading: ['正在加载…', 'Loading…'], searchError: ['加载失败，请重试。', 'Could not load entries. Try again.'], empty: ['暂无匹配条目。', 'No matching entries.'], filteredEmpty: ['此分类下没有匹配条目。', 'No entries in this category.'], loadMore: ['加载更多', 'Load more'], noMore: ['已显示全部条目', 'All entries shown'], close: ['关闭详情', 'Close details'], back: ['返回列表', 'Back to list'], detail: ['原文详情', 'Document detail'], choose: ['选择左侧条目阅读原文', 'Select an entry to read its source'], readLoading: ['正在读取原文…', 'Loading document…'], readError: ['读取原文失败。', 'Could not load document.'], retry: ['重试', 'Retry'], refreshList: ['刷新列表', 'Refresh list'], stale: ['出处已失效，刷新列表后重新读取。', 'This citation is stale. Refresh the list to read again.'], original: ['原文源码', 'Source'], reading: ['阅读视图', 'Reading view'], code: ['代码', 'Code'], plain: ['纯文本', 'Plain text'], line: ['第 %s 行', 'Line %s'], lineRange: ['第 %s 行', 'Lines %s'], expand: ['展开上下文', 'Expand context'], collapse: ['收起上下文', 'Collapse context'], copy: ['复制原文与出处', 'Copy text and citation'], copyCitation: ['复制出处', 'Copy citation'], copyCode: ['复制代码', 'Copy code'], copied: ['已复制', 'Copied'], copyError: ['复制失败，请手动复制。', 'Copy failed. Copy manually.'], verifyHint: ['线上字段与分区仍需另行核验。', 'Verify live columns and partitions separately.'], sections: ['本节目录', 'In this section'], shortcuts: ['搜索 / 或 Ctrl/Cmd+K · 切换阅读 M · 上下选择 ↑ ↓ · 关闭 Esc', 'Search / or Ctrl/Cmd+K · Toggle view M · Navigate ↑ ↓ · Close Esc'],
-      favorites:['我的收藏','Favorites'], recent:['最近阅读','History'], atlas:['业务域图谱','Domain graph'],
+      favorites:['我的收藏','Favorites'], recent:['最近阅读','History'], atlas:['表结构血缘','Table lineage'],
+      metaScope:['扫描快照：真实生产 DDL 与节点 SQL 解析；表依赖来自 SQL 引用，字段血缘由 SQL 表达式推导，需以生产任务复核。','Snapshot of production DDL and parsed node SQL; table dependencies come from SQL references and field lineage is derived from expressions.'], metaSearch:['筛选表名或字段…','Filter tables or columns…'], metaDiagram:['表依赖','Table dependencies'], metaColumns:['表结构','Columns'], metaMappings:['字段来源（SQL 解析）','Field lineage (parsed SQL)'], metaLoading:['正在读取表血缘快照…','Loading metadata snapshot…'], metaError:['无法读取表血缘快照。','Could not read metadata snapshot.'],
       favorite:['收藏','Save'], unfavorite:['取消收藏','Unsave'], changed:['原文有更新','Updated'],
       prev:['上一页','Previous'], next:['下一页','Next'], tableRefs:['表名引用','table names'], sectionsCount:['章节','sections'],
       storageFail:['个人记录不可用，请检查 DSH 配置存储或收藏上限。','Local storage unavailable.'],
@@ -223,6 +224,32 @@ window.__ModuleLoader__.load({
 .dsh-kb-workspace.is-desktop-detail .dsh-kb-map { display:none; }
 .dsh-kb-top { max-height:46%; overflow:auto; }
 .dsh-kb-result-title { overflow-wrap:anywhere; }
+.dsh-kb-meta{padding:12px;overflow:auto;height:100%;box-sizing:border-box}
+.dsh-kb-meta-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dsh-kb-meta-stat{background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:10px;padding:7px 12px;font-size:12px;color:var(--kb-muted)}
+.dsh-kb-meta-stat b{color:var(--kb-text);font-size:16px;margin-right:4px}
+.dsh-kb-meta-note{font-size:12px;color:var(--kb-muted);margin:0 0 10px}
+.dsh-kb-meta-grid{display:grid;grid-template-columns:minmax(200px,250px) minmax(0,1fr);gap:12px;align-items:start}
+.dsh-kb-meta-list{background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:12px;padding:8px;max-height:66vh;overflow:auto}
+.dsh-kb-meta-list input{width:100%;padding:7px 9px;border:1px solid var(--kb-line);border-radius:8px;background:var(--kb-layer);color:var(--kb-text);margin-bottom:6px;box-sizing:border-box}
+.dsh-kb-meta-table{display:block;width:100%;text-align:left;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:var(--kb-text);font-size:12px;margin-bottom:2px;cursor:pointer}
+.dsh-kb-meta-table:hover,.dsh-kb-meta-table.on{background:var(--kb-hit)}
+.dsh-kb-meta-table b{display:block;font-size:13px;overflow-wrap:anywhere}
+.dsh-kb-meta-table small{color:var(--kb-muted);font-size:11px}
+.dsh-kb-meta-card{background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:12px;padding:12px;min-width:0}
+.dsh-kb-meta-card h3{margin:0 0 6px;font-size:15px;overflow-wrap:anywhere}
+.dsh-kb-meta-card h4{margin:14px 0 6px;font-size:13px;color:var(--kb-accent)}
+.dsh-kb-meta-diagram{overflow-x:auto;background:var(--kb-layer);border-radius:10px;padding:4px}
+.dsh-kb-meta-diagram svg{display:block;min-width:560px;width:100%;max-height:330px}
+.dsh-kb-meta-diagram g{cursor:pointer}
+.dsh-kb-meta-cols{display:grid;grid-template-columns:120px 95px 1fr;gap:2px 8px;font-size:12px}
+.dsh-kb-meta-cols>div{padding:4px 5px;border-bottom:1px solid var(--kb-line);overflow-wrap:anywhere}
+.dsh-kb-meta-cols .head{color:var(--kb-muted);font-size:11px}
+.dsh-kb-meta-map{display:block;padding:5px 0;border-bottom:1px solid var(--kb-line);font-size:12px;line-height:1.7}
+.dsh-kb-meta-map code{font-family:ui-monospace,monospace;color:var(--kb-accent);overflow-wrap:anywhere}
+.dsh-kb-meta-map small{color:var(--kb-muted);display:block;overflow-wrap:anywhere}
+.dsh-kb-meta-part{background:var(--kb-hit);color:var(--kb-accent);border-radius:4px;padding:0 4px;font-size:10px}
+@media(max-width:760px){.dsh-kb-meta{padding:8px}.dsh-kb-meta-grid{grid-template-columns:1fr}.dsh-kb-meta-list{max-height:180px}}
 `;
     function Icon({ name, size = 16, className }) {
       const paths = {
@@ -417,6 +444,46 @@ window.__ModuleLoader__.load({
             node('table',155,24+i*37,295,shorten(r.name,34),r.name,()=>open(r)),
             node('section',490,24+i*37,235,shorten(r.title,13)+' :'+r.line,`${r.path}:${r.line}`,()=>open(r)))))));
     }
+    function MetaGraph({data,error,t,query}) {
+      const [selected,setSelected] = useState(''); const [local,setLocal] = useState('');
+      if (error) return h('div',{className:'dsh-kb-meta'},h('p',{className:'dsh-kb-error'},t('metaError')));
+      if (!data || !Array.isArray(data.tables)) return h('div',{className:'dsh-kb-meta'},t('metaLoading'));
+      const tables=data.tables; const allFields=data.fieldEdges||[];
+      const score={}; for(const m of allFields) if(m.sourceTable!==m.targetTable) score[m.targetTable]=(score[m.targetTable]||0)+1;
+      const best=[...tables].sort((a,b)=>(score[b.id]||0)-(score[a.id]||0))[0];
+      const sel=tables.find(x=>x.id===selected)||best||tables[0];
+      const term=(query||local).trim().toLowerCase();
+      const list=term?tables.filter(tb=>tb.id.toLowerCase().includes(term)||tb.columns.some(c=>c.name.toLowerCase().includes(term)||(c.comment||'').toLowerCase().includes(term))):tables;
+      const edges=(data.tableEdges||[]).filter(e=>e.source!==e.target);
+      const ups=[...new Set(edges.filter(e=>e.target===sel.id).map(e=>e.source))];
+      const downs=[...new Set(edges.filter(e=>e.source===sel.id).map(e=>e.target))];
+      const mappings=allFields.filter(e=>e.targetTable===sel.id&&e.sourceTable!==sel.id);
+      const byCol={}; for(const m of mappings){(byCol[m.targetColumn]=byCol[m.targetColumn]||[]).push(m)}
+      const showU=ups.slice(0,6), showD=downs.slice(0,6);
+      const rows=Math.max(showU.length,showD.length,1), H=Math.max(100,rows*34+24), cy=H/2;
+      const node=(id,x,y,w,act)=>h('g',{key:id+x,role:'button',tabIndex:0,onClick:act,onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}}},
+        h('title',null,id), h('rect',{x:x,y:y-12,width:w,height:24,rx:8,fill:id===sel.id?'var(--kb-hit)':'var(--kb-paper)',stroke:'var(--kb-line)'}),
+        h('text',{x:x+7,y:y+4,fontSize:11,fill:'var(--kb-text)'},id.split('.').pop().slice(0,32)));
+      const lines=[];
+      showU.forEach((id,i)=>{const y=22+i*34;lines.push(h('path',{key:'u'+i,d:'M178 '+y+' H214 V'+cy+' H282',stroke:'var(--kb-muted)',fill:'none'}));lines.push(node(id,4,y,172,()=>setSelected(id)))});
+      showD.forEach((id,i)=>{const y=22+i*34;lines.push(h('path',{key:'d'+i,d:'M478 '+cy+' H526 V'+y+' H562',stroke:'var(--kb-muted)',fill:'none'}));lines.push(node(id,562,y,194,()=>setSelected(id)))});
+      lines.push(node(sel.id,282,cy,196,()=>{}));
+      return h('div',{className:'dsh-kb-meta'},
+        h('div',{className:'dsh-kb-meta-stats'},h('div',{className:'dsh-kb-meta-stat'},h('b',null,data.stats.tables),' 表'),h('div',{className:'dsh-kb-meta-stat'},h('b',null,data.tables.reduce((a,b)=>a+b.columns.length,0)),' 字段'),h('div',{className:'dsh-kb-meta-stat'},h('b',null,data.stats.nonSelfTableEdges),' 表依赖'),h('div',{className:'dsh-kb-meta-stat'},h('b',null,data.stats.nonSelfFieldEdges),' 字段血缘')),
+        h('p',{className:'dsh-kb-meta-note'},t('metaScope')),
+        h('div',{className:'dsh-kb-meta-grid'},
+          h('div',{className:'dsh-kb-meta-list'},h('input',{value:local,onChange:e=>setLocal(e.target.value),placeholder:t('metaSearch'),'aria-label':t('metaSearch')}),
+            list.map(tb=>h('button',{key:tb.id,type:'button',className:'dsh-kb-meta-table'+(tb.id===sel.id?' on':''),onClick:()=>setSelected(tb.id)},h('b',null,tb.name),h('small',null,tb.project+' · '+tb.columns.length+' 列')))),
+          h('div',{className:'dsh-kb-meta-card'},
+            h('h3',null,sel.project+' / '+sel.name),
+            h('h4',null,t('metaDiagram')+' · 上游 '+ups.length+' / 下游 '+downs.length+(ups.length>6||downs.length>6?'（图示前 6 个）':'')),
+            h('div',{className:'dsh-kb-meta-diagram'},h('svg',{viewBox:'0 0 760 '+H,role:'group','aria-label':t('metaDiagram')},lines)),
+            h('h4',null,t('metaColumns')+' · '+sel.columns.length),
+            h('div',{className:'dsh-kb-meta-cols'},h('div',{className:'head'},'字段'),h('div',{className:'head'},'类型'),h('div',{className:'head'},'注释'),
+              sel.columns.map(c=>[h('div',{key:c.name+'n'},c.name,c.partition?h('span',{className:'dsh-kb-meta-part'},'分区'):null),h('div',{key:c.name+'t'},c.type||'—'),h('div',{key:c.name+'c'},c.comment||'')])),
+            h('h4',null,t('metaMappings')+' · '+mappings.length),
+            Object.keys(byCol).map(col=>h('div',{key:col,className:'dsh-kb-meta-map'},h('b',null,col),byCol[col].map((m,i)=>h('div',{key:i},h('code',null,m.sourceTable.split('.').pop()+'.'+m.sourceColumn),' ← ',(m.expression.length>120?m.expression.slice(0,120)+'…':m.expression),h('small',null,m.nodeName+' · SQL 解析推导'))))))));
+    }
     function KnowledgePanel({ ctx, t }) {
       const locale = React.useSyncExternalStore(fn => ctx.locale.subscribe(fn), () => ctx.locale.getSnapshot());
       const saved = useMemo(loadView, []); const root = useRef(null); const detailRef = useRef(null); const searchRef = useRef(null); const resultRefs = useRef(new Map());
@@ -431,6 +498,8 @@ window.__ModuleLoader__.load({
       const [storageError,setStorageError] = useState(false);
       const [totals,setTotals] = useState({});
       const [missing,setMissing] = useState([]);
+      const [meta,setMeta] = useState(null);
+      const [metaError,setMetaError] = useState(false);
       const memoryEpoch = useRef(0);
       const [readyState,setReadyState] = useState('');
       const prefix = readyState===state;
@@ -450,6 +519,7 @@ window.__ModuleLoader__.load({
       const records = view === 'recent' ? recent : favorites;
       const graph = view === 'atlas';
       const graphItems = graph ? items.filter(row => row && typeof row.name === 'string') : [];
+      useEffect(()=>{ if(!graph) return; let live=true; setMeta(null); setMetaError(false); request(ctx,'metagraph',{}).then(value=>{if(live)setMeta(value)}).catch(()=>{if(live)setMetaError(true)}); return ()=>{live=false}; },[ctx,graph]);
       useEffect(()=>{
         let live=true;
         (async()=>{for(const s of states){
@@ -470,7 +540,7 @@ window.__ModuleLoader__.load({
         const refs = shelf && prefix ? records.map(row=>row.uid) : [];
         const input = { state, query, offset: 0, ...(state === 'formal' ? { type: filter } : {}) };
         async function load() {
-          if (graph) return request(ctx,'graph',{state,domain,query,offset});
+          if (graph) return Promise.resolve({results:[],total:0});
           if (!shelf) return request(ctx,'list',input);
           const results=[];
           for (let i=0; i<refs.length && active; i+=50) {
@@ -612,13 +682,9 @@ window.__ModuleLoader__.load({
              h('div', { className: 'dsh-kb-list-head' },
                h('div', { className: 'dsh-kb-list-filters' },
                  view==='list' && state === 'formal' && h('div', { className: 'dsh-kb-pills', role: 'group', 'aria-label': t('filters') }, ['all', ...types].map(type => h('button', { key: type, type: 'button', className: 'dsh-kb-pill', 'aria-pressed': filter === type, onClick: () => filterBy(type) }, t(type)))),
-                 h('span', { className: 'dsh-kb-list-total', title: query || t('results') }, t('resultHint').replace('%s', total)))),
+                 h('span', { className: 'dsh-kb-list-total', title: query || t('results') }, graph ? (meta ? meta.stats.tables+' 表 · '+meta.stats.fieldEdges+' 字段血缘' : t('metaLoading')) : t('resultHint').replace('%s', total)))),
             h('div', { key: view+domain+offset+query, className: 'dsh-kb-list-scroll' },
-              graph && !loading && !error && h(DomainMap,{overview,domain,items:graphItems,t,choose:code=>navigate('atlas',code),open:r=>select(resultKey(r))}),
-              graph && h('div',{className:'dsh-kb-atlas'},
-                h('button',{type:'button',disabled:!offset||loading,onClick:()=>navigate('atlas',domain,Math.max(0,offset-12))},t('prev')),
-                h('span',null,`${graphItems.length ? offset+1 : 0}–${offset+graphItems.length} / ${total}`),
-                h('button',{type:'button',disabled:nextOffset==null||loading,onClick:()=>navigate('atlas',domain,nextOffset)},t('next'))),
+              graph && h(MetaGraph,{data:meta,error:metaError,t,query}),
               shelf && !query && missing.length>0 && !loading && !error && h('div',{className:'dsh-kb-atlas'},
                 h('span',null,missing.length+' '+t('unavailable')),
                 view==='favorites' && missing.map(row=>h('button',{key:row.uid,type:'button',
@@ -632,9 +698,9 @@ window.__ModuleLoader__.load({
                   result.snippet && h('div', { className: 'dsh-kb-result-snippet' }, highlightMatches(result.snippet.replace(/\s+/g, ' '), query)),
                   h('div', { className: 'dsh-kb-result-meta' }, h('span', { title: sourceLabel(result.path, result.line, result.endLine), className: 'dsh-kb-file' }, result.path))));
               })),
-              loading && h('div', { className: 'dsh-kb-progress', role: 'status' }, t('loading')),
-              error && h('div', { className: 'dsh-kb-empty', role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t('searchError')), h('button', { className: 'dsh-kb-button', type: 'button', onClick: refreshList }, t('refreshList'))),
-              !loading && !error && !items.length && h('div', { className: 'dsh-kb-empty', role: 'status' }, t(filter === 'all' ? 'empty' : 'filteredEmpty')),
+              !graph && loading && h('div', { className: 'dsh-kb-progress', role: 'status' }, t('loading')),
+              !graph && error && h('div', { className: 'dsh-kb-empty', role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t('searchError')), h('button', { className: 'dsh-kb-button', type: 'button', onClick: refreshList }, t('refreshList'))),
+              !graph && !loading && !error && !items.length && h('div', { className: 'dsh-kb-empty', role: 'status' }, t(filter === 'all' ? 'empty' : 'filteredEmpty')),
               !graph && !loading && !error && items.length > 0 && h('div', { className: 'dsh-kb-footer' }, nextOffset != null ? h('button', { type: 'button', className: 'dsh-kb-button', onClick: loadMore }, t('loadMore')) : t('noMore')))),
             h('div', { className: 'dsh-kb-reader-canvas' }, h('article', { ref: detailRef, tabIndex: 0, className: 'dsh-kb-detail', 'aria-label': t('detail') }, selected ? h(React.Fragment, null,
              h('header', { className: 'dsh-kb-toolbar' }, h('button', { type: 'button', className: 'dsh-kb-icon dsh-kb-mobile-back', 'aria-label': t('back'), onClick: backToList }, h(Icon, { name: 'back' }), h('span', null, t('back'))),

@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-knowledge-base",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Search and read the warehouse knowledge base in DSH.",
   "type": "module",
   "private": true,
@@ -16,6 +16,7 @@
   "files": [
     "index.js",
     "knowledge.js",
+    "metadata-graph.json",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
