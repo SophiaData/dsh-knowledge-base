@@ -25,6 +25,12 @@ window.__ModuleLoader__.load({
       search: ['搜索', 'Search'], placeholder: ['搜索表名、口径定义、命名规范或排障记录...', 'Search tables, definitions, naming rules or troubleshooting...'], clear: ['清空搜索', 'Clear search'], filters: ['按分类筛选', 'Filter by category'], all: ['全部', 'All'], rule: ['规范', 'Standard'], table: ['表口径', 'Table'], incident: ['排障', 'Troubleshooting'], guide: ['导航', 'Guide'],
       formal: ['正式知识', 'Formal'], pending: ['待审核', 'Pending'], archived: ['已归档', 'Archived'], status: ['知识状态', 'Knowledge status'],
       results: ['知识条目', 'Knowledge entries'], browse: ['目录浏览', 'Browse directory'], loading: ['正在加载…', 'Loading…'], searchError: ['加载失败，请重试。', 'Could not load entries. Try again.'], empty: ['暂无匹配条目。', 'No matching entries.'], filteredEmpty: ['此分类下没有匹配条目。', 'No entries in this category.'], loadMore: ['加载更多', 'Load more'], noMore: ['已显示全部条目', 'All entries shown'], close: ['关闭详情', 'Close details'], back: ['返回列表', 'Back to list'], detail: ['原文详情', 'Document detail'], choose: ['选择左侧条目阅读原文', 'Select an entry to read its source'], readLoading: ['正在读取原文…', 'Loading document…'], readError: ['读取原文失败。', 'Could not load document.'], retry: ['重试', 'Retry'], refreshList: ['刷新列表', 'Refresh list'], stale: ['出处已失效，刷新列表后重新读取。', 'This citation is stale. Refresh the list to read again.'], original: ['原文源码', 'Source'], reading: ['阅读视图', 'Reading view'], code: ['代码', 'Code'], plain: ['纯文本', 'Plain text'], line: ['第 %s 行', 'Line %s'], lineRange: ['第 %s 行', 'Lines %s'], expand: ['展开上下文', 'Expand context'], collapse: ['收起上下文', 'Collapse context'], copy: ['复制原文与出处', 'Copy text and citation'], copyCitation: ['复制出处', 'Copy citation'], copyCode: ['复制代码', 'Copy code'], copied: ['已复制', 'Copied'], copyError: ['复制失败，请手动复制。', 'Copy failed. Copy manually.'], verifyHint: ['线上字段与分区仍需另行核验。', 'Verify live columns and partitions separately.'], sections: ['本节目录', 'In this section'], shortcuts: ['搜索 / 或 Ctrl/Cmd+K · 切换阅读 M · 上下选择 ↑ ↓ · 关闭 Esc', 'Search / or Ctrl/Cmd+K · Toggle view M · Navigate ↑ ↓ · Close Esc'],
+      favorites:['我的收藏','Favorites'], recent:['最近阅读','History'], atlas:['业务域图谱','Domain graph'],
+      favorite:['收藏','Save'], unfavorite:['取消收藏','Unsave'], changed:['原文有更新','Updated'],
+      prev:['上一页','Previous'], next:['下一页','Next'], tableRefs:['表名引用','table names'], sectionsCount:['章节','sections'],
+      storageFail:['个人记录不可用，请检查 DSH 配置存储或收藏上限。','Local storage unavailable.'],
+      evidenceHint:['主题域 → 表名或域名提及 → 原文章节。仅表示文档证据，不是生产血缘。点击节点查看证据。','Domain → table or mention → source section. Documentary evidence, not lineage. Click to read.'],
+      unavailable:['条引用已变更或不可用','unavailable references'], memoryTitle:['知识与记忆','Knowledge & Memory'],
       paperTitle: ['DSH 数仓知识库 — 纸感阅读风 ·', 'DSH Knowledge Base — Paper Reader ·'],
       resultHint: ['%s 条 · 点击任意卡片进入沉浸阅读', '%s entries · Select any card to read'],
       exportView: ['导出', 'Export'], share: ['分享', 'Share'], fullscreen: ['切换宽屏', 'Toggle wide'],
@@ -206,6 +212,17 @@ window.__ModuleLoader__.load({
   .dsh-kb .dsh-kb-citation { flex: 1 0 100%; order: 1; }
   .dsh-kb-markdown :is(h1, h2, h3, h4, h5, h6), .dsh-kb-lines li { scroll-margin-top: 96px; }
 }
+.dsh-kb-atlas { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; }
+.dsh-kb-atlas button { padding:5px 10px; background:transparent; border:1px solid var(--kb-line); border-radius:10px; color:var(--kb-text); }
+.dsh-kb-atlas button:hover,.dsh-kb-atlas button[aria-pressed=true] { background:var(--kb-hit); border-color:var(--kb-accent); }
+.dsh-kb-atlas small { color:var(--kb-muted); }
+.dsh-kb-map { background:var(--kb-paper); padding:16px; border-radius:18px; margin-bottom:12px; }
+.dsh-kb-map svg { width:100%; min-width:610px; max-height:460px; }
+.dsh-kb-map g[role=button] { cursor:pointer; }
+.dsh-kb-map g[role=button]:is(:focus,:hover) rect { stroke-width:2; stroke:var(--kb-accent); }
+.dsh-kb-workspace.is-desktop-detail .dsh-kb-map { display:none; }
+.dsh-kb-top { max-height:46%; overflow:auto; }
+.dsh-kb-result-title { overflow-wrap:anywhere; }
 `;
     function Icon({ name, size = 16, className }) {
       const paths = {
@@ -217,7 +234,7 @@ window.__ModuleLoader__.load({
       return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round', strokeLinejoin: 'round', className, 'aria-hidden': true }, h('path', { d: paths[name] || paths.book }));
     }
     function loadView() { try { const saved = JSON.parse(window.sessionStorage.getItem(storageKey)); return { state: states.includes(saved?.state) ? saved.state : 'formal', query: typeof saved?.query === 'string' ? saved.query : '', selected: typeof saved?.selected === 'string' ? saved.selected : '', filter: types.includes(saved?.filter) ? saved.filter : 'all', loaded: Number.isSafeInteger(saved?.loaded) && saved.loaded > 0 ? saved.loaded : 20 }; } catch { return { state: 'formal', query: '', selected: '', filter: 'all', loaded: 20 }; } }
-    function resultKey(result) { return JSON.stringify([result.path, result.line]); }
+    function resultKey(result) { return JSON.stringify([result.path, result.line,...(result.name?[result.name]:[])]); }
     function sourceLabel(path, start, end = start) { return `${path}:${start}${end > start ? `-${end}` : ''}`; }
     function highlightMatches(text, query) { if (!query) return text; const terms = [...new Set([query, ...query.split(/\s+/).filter(Boolean)])]; const escaped = terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')); return String(text).split(new RegExp(`(${escaped.join('|')})`, 'gi')).map((part, index) => index % 2 ? h('mark', { key: index }, part) : part); }
     function validResults(value) { if (!Array.isArray(value.results)) throw new Error('Invalid list results'); return value.results.filter(result => typeof result?.path === 'string' && Number.isInteger(result.line) && result.line > 0); }
@@ -380,23 +397,96 @@ window.__ModuleLoader__.load({
       }
       return { nodes, sections };
     }
+    function DomainMap({overview, domain, items, choose, open, t}) {
+      const group = overview.find(g => g.code === domain);
+      const height = Math.max(160,items.length*37+20);
+      const center = height/2;
+      const node = (key,x,y,w,label,title,action) => h('g', {key,role:'button',tabIndex:0,'aria-label':title,onClick:action,
+        onKeyDown:e => { if (['Enter',' '].includes(e.key)) {e.preventDefault();action();} }},
+        h('title',null,title),h('rect',{x,y:y-14,width:w,height:28,rx:9,fill:'var(--kb-hit)',stroke:'var(--kb-line)'}),
+        h('text',{x:x+10,y:y+4,fill:'var(--kb-text)',fontSize:12},label));
+      const shorten = (s,n) => s.length>n ? s.slice(0,n-1)+'…' : s;
+      return h('div',{className:'dsh-kb-map'},
+        h('div',{className:'dsh-kb-atlas'},overview.map(g=>h('button',{key:g.code,type:'button','aria-pressed':domain===g.code,onClick:()=>choose(g.code)},g.label+' · '+g.tables))),
+        h('p',null,t('evidenceHint')),
+        group && h('strong',null,`${group.label} · ${group.tables} ${t('tableRefs')} · ${group.sections} ${t('sectionsCount')}`),
+        items.length>0 && h('div',{style:{overflowX:'auto'}},h('svg',{viewBox:`0 0 730 ${height}`,role:'group','aria-label':t('atlas')},
+          items.map((r,i)=>h('path',{key:i,d:`M100 ${center} C133 ${center},112 ${24+i*37},155 ${24+i*37} H490`,stroke:'var(--kb-muted)',fill:'none',opacity:0.5})),
+          h('text',{x:5,y:center+5,fontSize:15,fill:'var(--kb-accent)'},group?.label),
+          items.map((r,i)=>h('g',{key:resultKey(r)},
+            node('table',155,24+i*37,295,shorten(r.name,34),r.name,()=>open(r)),
+            node('section',490,24+i*37,235,shorten(r.title,13)+' :'+r.line,`${r.path}:${r.line}`,()=>open(r)))))));
+    }
     function KnowledgePanel({ ctx, t }) {
       const locale = React.useSyncExternalStore(fn => ctx.locale.subscribe(fn), () => ctx.locale.getSnapshot());
       const saved = useMemo(loadView, []); const root = useRef(null); const detailRef = useRef(null); const searchRef = useRef(null); const resultRefs = useRef(new Map());
       const generation = useRef(0); const activeMore = useRef(false); const preferred = useRef(saved.selected); const restoreLimit = useRef(saved.loaded); const copyTimer = useRef(); const selectionRef = useRef(saved.selected);
       const [draft, setDraft] = useState(saved.query); const [state, setState] = useState(saved.state); const [desktopDetail, setDesktopDetail] = useState(false); const [query, setQuery] = useState(saved.query); const [filter, setFilter] = useState(saved.filter); const [items, setItems] = useState([]); const [total, setTotal] = useState(0); const [counts, setCounts] = useState({}); const [nextOffset, setNextOffset] = useState(null); const [loading, setLoading] = useState(true); const [error, setError] = useState(false); const [selection, setSelection] = useState(saved.selected); const [readResult, setReadResult] = useState(null); const [readAttempt, setReadAttempt] = useState(0); const [listAttempt, setListAttempt] = useState(0); const [expanded, setExpanded] = useState(false); const [mode, setMode] = useState('read'); const [mobileDetail, setMobileDetail] = useState(false); const [version, setVersion] = useState(null); const [versionSource, setVersionSource] = useState(''); const [toast, setToast] = useState(null); const [wide, setWide] = useState(false);
+      const [view,setView] = useState('list');
+      const [domain,setDomain] = useState('ord');
+      const [overview,setOverview] = useState([]);
+      const [offset,setOffset] = useState(0);
+      const [favorites,setFavorites] = useState([]);
+      const [recent,setRecent] = useState([]);
+      const [storageError,setStorageError] = useState(false);
+      const [totals,setTotals] = useState({});
+      const [missing,setMissing] = useState([]);
+      const memoryEpoch = useRef(0);
+      const [readyState,setReadyState] = useState('');
+      const prefix = readyState===state;
+      function syncMemory(operation,item) {
+        const epoch = memoryEpoch.current;
+        request(ctx,'memory',{state,operation,uid:item?.uid,revision:item?.revision}).then(data=>{
+          if (memoryEpoch.current!==epoch) return;
+          setFavorites(data.favorites); setRecent(data.recent);setStorageError(false);setReadyState(state);
+          if (operation==='unsave' && view==='favorites') {preferred.current='';backToList();setListAttempt(n=>n+1);}
+        }).catch(()=>{if (epoch===memoryEpoch.current) setStorageError(true);});
+      }
+      useEffect(()=>{
+        memoryEpoch.current++;setReadyState('');setFavorites([]);setRecent([]);syncMemory('load');
+        return ()=>{memoryEpoch.current++;};
+      },[ctx,state]);
+      const shelf = view === 'favorites' || view === 'recent';
+      const records = view === 'recent' ? recent : favorites;
+      const graph = view === 'atlas';
+      useEffect(()=>{
+        let live=true;
+        (async()=>{for(const s of states){
+          if (!live) break;
+          try {const value=await request(ctx,'list',{state:s,query:'',offset:0});if(live)setTotals(old=>({...old,[s]:value.total}));}catch{ /* show no count on failure */ }
+        }})();return ()=>{live=false;};
+      },[ctx,listAttempt]);
+      function navigate(next, code=domain, page=0) {
+        preferred.current=''; backToList(); setView(next); setOffset(page);setDomain(code);setFilter('all');
+        if(next!==view || code!==domain){setDraft('');setQuery('');}
+        if(next==='atlas') switchState('formal');
+      }
       useEffect(() => { let active = true; request(ctx, 'status', {}).then(value => { if (active) { setVersion(typeof value.version === 'string' ? value.version : ''); setVersionSource(typeof value.source === 'string' ? value.source : ''); } }).catch(() => { if (active) setVersion(''); }); return () => { active = false; }; }, [ctx]);
-      useEffect(() => { const timer = setTimeout(() => { const clean = draft.trim(); if (clean !== query) { preferred.current = ''; setQuery(clean); } }, 275); return () => clearTimeout(timer); }, [draft, query]);
+      useEffect(() => { const timer = setTimeout(() => { const clean = draft.trim(); if (clean !== query) { preferred.current = ''; setOffset(0); setDesktopDetail(false);setMobileDetail(false); setQuery(clean); } }, 275); return () => clearTimeout(timer); }, [draft, query]);
       useEffect(() => {
         let active = true; const token = ++generation.current; activeMore.current = false;
         setLoading(true); setError(false); setNextOffset(null); setItems([]); setReadResult(null); setTotal(0); setCounts({});
+        const refs = shelf && prefix ? records.map(row=>row.uid) : [];
         const input = { state, query, offset: 0, ...(state === 'formal' ? { type: filter } : {}) };
-        request(ctx, 'list', input).then(async value => {
+        async function load() {
+          if (graph) return request(ctx,'graph',{state,domain,query,offset});
+          if (!shelf) return request(ctx,'list',input);
+          const results=[];
+          for (let i=0; i<refs.length && active; i+=50) {
+            const page=await request(ctx,'resolve',{state,query,refs:refs.slice(i,i+50)});
+            results.push(...validResults(page));
+          }
+          return {results,total:results.length};
+        }
+        load().then(async value => {
           if (!active || token !== generation.current) return;
+          setOverview(value.overview || []);
+          const resolved = new Set(value.results.map(row=>row.uid));
+          setMissing(shelf && !query ? records.filter(row=>!resolved.has(row.uid)) : []);
           const valid = validResults(value);
-          const wanted = preferred.current;
+          const wanted = (graph || shelf) ? '' : preferred.current;
           // Follow the saved selection across pages, without exposing stale results.
-          while (wanted && !valid.some(result => resultKey(result) === wanted) && value.nextOffset != null && value.nextOffset < restoreLimit.current) {
+          while (!graph && wanted && !valid.some(result => resultKey(result) === wanted) && value.nextOffset != null && value.nextOffset < restoreLimit.current) {
             const next = await request(ctx, 'list', { ...input, offset: value.nextOffset });
             if (!active || token !== generation.current) return;
             if (next.nextOffset != null && next.nextOffset <= value.nextOffset) break;
@@ -408,8 +498,10 @@ window.__ModuleLoader__.load({
           selectionRef.current = next ? resultKey(next) : ''; setSelection(selectionRef.current); preferred.current = selectionRef.current; restoreLimit.current = valid.length; if (wanted && !next) { clearTimeout(copyTimer.current); setToast('selectionMissing'); copyTimer.current = setTimeout(() => setToast(null), 2500); }
         }).catch(() => { if (active && token === generation.current) setError(true); }).finally(() => { if (active && token === generation.current) setLoading(false); });
         return () => { active = false; if (token === generation.current) generation.current++; };
-      }, [ctx, state, query, filter, listAttempt]);
-      useEffect(() => { try { window.sessionStorage.setItem(storageKey, JSON.stringify({ state, query, filter, selected: selection, loaded: items.length })); } catch { /* best effort */ } }, [state, query, filter, selection, items.length]);
+      }, [ctx, state, query, filter, listAttempt,view,domain,offset,shelf && prefix]);
+      useEffect(() => {
+        if (view !== 'list' || loading || error || (selection && !items.some(row=>!row.name && resultKey(row)===selection))) return;
+        try { window.sessionStorage.setItem(storageKey, JSON.stringify({ state, query, filter, selected: selection, loaded: items.length })); } catch { /* best effort */ } }, [view, loading, error, state, query, filter, selection, items]);
       const selected = items.find(result => resultKey(result) === selection);
       const selectedPath = selected?.path, selectedLine = selected?.line;
       useEffect(() => {
@@ -425,6 +517,10 @@ window.__ModuleLoader__.load({
       useEffect(() => () => clearTimeout(copyTimer.current), []);
       const currentRead = readResult?.path === selectedPath && readResult?.line === selectedLine && readResult?.attempt === readAttempt ? readResult : null;
       const document = currentRead?.value;
+      const favorite = !!selected && favorites.some(r=>r.uid===selected.uid);
+      useEffect(()=>{
+        if (desktopDetail && document && selected?.uid && prefix && items.includes(selected)) syncMemory('open',selected);
+      },[desktopDetail,document,prefix]);
       const endLine = selected && Math.max(selected.line, Number.isInteger(selected.endLine) ? selected.endLine : selected.line);
       const citation = document ? sourceLabel(document.path, document.startLine, document.endLine) : '';
       const renderedSource = useMemo(() => document ? document.text.split(/\r?\n/).map((text, index) => ({ line: document.startLine + index, text })) : [], [document]);
@@ -455,8 +551,8 @@ window.__ModuleLoader__.load({
       function backToList() { const previous = selectionRef.current; setDesktopDetail(false); setMobileDetail(false); window.requestAnimationFrame(() => resultRefs.current.get(previous)?.focus()); }
       function close() { backToList(); select('', false); }
       useEffect(() => { if (mobileDetail && selected && root.current?.clientWidth <= 820) detailRef.current?.querySelector('.dsh-kb-mobile-back')?.focus(); }, [mobileDetail, selectedPath, selectedLine]);
-      function submit(value) { const clean = value.trim(); setDraft(clean); if (clean !== query) { preferred.current = ''; setQuery(clean); } }
-      function switchState(next) { if (next === state) return; setState(next); setDraft(''); setQuery(''); setFilter('all'); preferred.current = ''; setDesktopDetail(false); setMobileDetail(false); setReadAttempt(n => n + 1); }
+      function submit(value) { const clean = value.trim(); setDraft(clean); if (clean !== query) { preferred.current = ''; setOffset(0);backToList(); setQuery(clean); } }
+      function switchState(next) { if (next === state) return; setReadyState(''); setState(next); setDraft(''); setQuery(''); setFilter('all'); preferred.current = ''; setDesktopDetail(false); setMobileDetail(false); setReadAttempt(n => n + 1); }
       function filterBy(next) { if (next !== filter) { preferred.current = ''; setFilter(next); } }
       function refreshList() { restoreLimit.current = Math.max(items.length, 20); setReadResult(null); setItems([]); setReadAttempt(n => n + 1); setListAttempt(n => n + 1); }
       function loadMore() {
@@ -472,6 +568,7 @@ window.__ModuleLoader__.load({
       useEffect(() => {
         function onKey(event) {
           const key = event.key.toLowerCase(); const editable = event.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false])');
+          if(event.target?.closest?.('button') && key==='enter') return;
           if (!root.current?.getClientRects().length || event.defaultPrevented || event.isComposing || (editable && !root.current.contains(editable))) return;
           if (event.target !== window.document?.body && event.target !== window.document?.documentElement && !root.current.contains(event.target)) return;
           if (((event.ctrlKey || event.metaKey) && key === 'k') || (!editable && !event.ctrlKey && !event.metaKey && key === '/')) { event.preventDefault(); setMobileDetail(false); searchRef.current?.focus(); return; }
@@ -493,44 +590,57 @@ window.__ModuleLoader__.load({
         h('style', null, styles), h('div', { className: 'dsh-kb-shell' },
         h('header', { className: 'dsh-kb-top' },
           h('div', { className: 'dsh-kb-head-row' },
-            h('div', { className: 'dsh-kb-brand', title: t('paperTitle') }, h(Icon, { name: 'book', size: 20 }), h('h1', null, t('paperTitle')),
+            h('div', { className: 'dsh-kb-brand', title: t('memoryTitle') }, h(Icon, { name: 'book', size: 20 }), h('h1', null, t('memoryTitle')),
               h('button', { type: 'button', className: 'dsh-kb-version', onClick: () => ctx.layout.selectPanel('plugins'), title: versionSource ? `${t('localSource')}: ${versionSource}` : t('manage'), 'aria-label': `${t('manage')}${version ? ` · v${version}` : ''}` }, h('span', { className: `dsh-kb-dot${version ? ' is-ready' : ''}`, 'aria-hidden': true }), h('span', { role: 'status' }, version === null ? t('versionLoading') : version ? `v${version}` : t('versionUnknown')))),
             h('div', { className: 'dsh-kb-actions' },
-              h('select', { className: 'dsh-kb-state', 'aria-label': t('status'), title: t('status'), value: state, onChange: event => switchState(event.target.value) }, states.map(value => h('option', { key: value, value }, t(value)))),
+
               button(t('refresh'), 'refresh', refreshList, { className: 'dsh-kb-icon dsh-kb-action-refresh' }),
               h('button', { type: 'button', className: 'dsh-kb-export', title: t('exportView'), 'aria-label': t('exportView'), onClick: exportView }, h(Icon, { name: 'export', size: 14 }), h('span', null, t('exportView')), h(Icon, { name: 'chevron', size: 12, className: 'dsh-kb-chevron' })),
               button(t('share'), 'share', shareView, { className: 'dsh-kb-icon dsh-kb-action-share' }),
               button(t('fullscreen'), 'fullscreen', () => setWide(open => !open), { className: 'dsh-kb-icon dsh-kb-action-fullscreen', 'aria-pressed': wide }),
               button(t('close'), 'close', close, { className: 'dsh-kb-icon dsh-kb-action-close' }),
             )),
+          h('nav',{className:'dsh-kb-atlas','aria-label':t('status')},
+            states.map(s=>h('button',{key:s,type:'button','aria-pressed':state===s,onClick:()=>{navigate('list');switchState(s);}},t(s),totals[s]!=null?'  '+totals[s]:'')),
+            ['favorites','recent','atlas'].map(s=>h('button',{key:s,type:'button',disabled:s!=='atlas'&&!prefix,'aria-pressed':view===s,onClick:()=>navigate(view===s?'list':s)},t(s))),
+            storageError && h('small',{role:'alert'},t('storageFail'),h('button',{type:'button',onClick:()=>syncMemory('load')},t('retry')))),
           h('form', { className: 'dsh-kb-search', role: 'search', onSubmit: event => { event.preventDefault(); submit(draft); } }, h(Icon, { name: 'search' }), h('input', { ref: searchRef, type: 'text', maxLength: 300, placeholder: t('placeholder'), 'aria-label': t('search'), value: draft, onChange: event => setDraft(event.target.value) }), draft ? button(t('clear'), 'close', () => submit('')) : h('kbd', { title: t('shortcuts') }, '/ · Ctrl/Cmd+K')),
         ),
         h('div', { className: `dsh-kb-workspace${desktopDetail && selected ? ' is-desktop-detail' : ''}${mobileDetail && selected ? ' is-mobile-detail' : ''}` },
           h('section', { className: 'dsh-kb-list-pane', 'aria-label': t('results') },
              h('div', { className: 'dsh-kb-list-head' },
                h('div', { className: 'dsh-kb-list-filters' },
-                 state === 'formal' && h('div', { className: 'dsh-kb-pills', role: 'group', 'aria-label': t('filters') }, ['all', ...types].map(type => h('button', { key: type, type: 'button', className: 'dsh-kb-pill', 'aria-pressed': filter === type, onClick: () => filterBy(type) }, t(type)))),
+                 view==='list' && state === 'formal' && h('div', { className: 'dsh-kb-pills', role: 'group', 'aria-label': t('filters') }, ['all', ...types].map(type => h('button', { key: type, type: 'button', className: 'dsh-kb-pill', 'aria-pressed': filter === type, onClick: () => filterBy(type) }, t(type)))),
                  h('span', { className: 'dsh-kb-list-total', title: query || t('results') }, t('resultHint').replace('%s', total)))),
-            h('div', { className: 'dsh-kb-list-scroll' },
+            h('div', { key: view+domain+offset+query, className: 'dsh-kb-list-scroll' },
+              graph && !loading && !error && h(DomainMap,{overview,domain,items,t,choose:code=>navigate('atlas',code),open:r=>select(resultKey(r))}),
+              graph && h('div',{className:'dsh-kb-atlas'},
+                h('button',{type:'button',disabled:!offset||loading,onClick:()=>navigate('atlas',domain,Math.max(0,offset-12))},t('prev')),
+                h('span',null,`${items.length ? offset+1 : 0}–${offset+items.length} / ${total}`),
+                h('button',{type:'button',disabled:nextOffset==null||loading,onClick:()=>navigate('atlas',domain,nextOffset)},t('next'))),
+              shelf && !query && missing.length>0 && !loading && !error && h('div',{className:'dsh-kb-atlas'},
+                h('span',null,missing.length+' '+t('unavailable')),
+                view==='favorites' && missing.map(row=>h('button',{key:row.uid,type:'button',
+                  onClick:()=>syncMemory('unsave',row)},t('unfavorite')+' · '+row.uid.slice(0,10)))),
               items.length > 0 && h('ul', { className: 'dsh-kb-items' }, items.map(result => {
                 const id = resultKey(result); const filename = result.path.split(/[\\/]/).pop();
                 const lineLabel = `:${result.line}${result.endLine > result.line ? `–${result.endLine}` : ''}`;
                 return h('li', { key: id }, h('button', { type: 'button', className: 'dsh-kb-result', ref: node => { if (node) resultRefs.current.set(id, node); else resultRefs.current.delete(id); }, 'aria-current': selection === id ? 'true' : undefined, onClick: () => select(id) },
-                  h('div', { className: 'dsh-kb-result-top' }, state === 'formal' && types.includes(result.type) && h('span', { className: 'dsh-kb-badge' }, t(result.type)), h('span', { className: 'dsh-kb-result-line' }, lineLabel)),
-                  h('div', { className: 'dsh-kb-result-title' }, highlightMatches(result.title || filename, query)),
+                  h('div', { className: 'dsh-kb-result-top' }, favorites.some(r=>r.uid===result.uid) && h('span',{title:t('favorites')},'★'), state === 'formal' && types.includes(result.type) && h('span', { className: 'dsh-kb-badge' }, t(result.type)), h('span', { className: 'dsh-kb-result-line' }, lineLabel)),
+                  h('div', { className: 'dsh-kb-result-title' }, shelf && records.some(row=>row.uid===result.uid && row.revision!==result.revision) && h('small',null,t('changed')+' · '), highlightMatches(result.title || filename, query)),
                   result.snippet && h('div', { className: 'dsh-kb-result-snippet' }, highlightMatches(result.snippet.replace(/\s+/g, ' '), query)),
                   h('div', { className: 'dsh-kb-result-meta' }, h('span', { title: sourceLabel(result.path, result.line, result.endLine), className: 'dsh-kb-file' }, result.path))));
               })),
               loading && h('div', { className: 'dsh-kb-progress', role: 'status' }, t('loading')),
               error && h('div', { className: 'dsh-kb-empty', role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t('searchError')), h('button', { className: 'dsh-kb-button', type: 'button', onClick: refreshList }, t('refreshList'))),
               !loading && !error && !items.length && h('div', { className: 'dsh-kb-empty', role: 'status' }, t(filter === 'all' ? 'empty' : 'filteredEmpty')),
-              !loading && !error && items.length > 0 && h('div', { className: 'dsh-kb-footer' }, nextOffset != null ? h('button', { type: 'button', className: 'dsh-kb-button', onClick: loadMore }, t('loadMore')) : t('noMore')))),
+              !graph && !loading && !error && items.length > 0 && h('div', { className: 'dsh-kb-footer' }, nextOffset != null ? h('button', { type: 'button', className: 'dsh-kb-button', onClick: loadMore }, t('loadMore')) : t('noMore')))),
             h('div', { className: 'dsh-kb-reader-canvas' }, h('article', { ref: detailRef, tabIndex: 0, className: 'dsh-kb-detail', 'aria-label': t('detail') }, selected ? h(React.Fragment, null,
              h('header', { className: 'dsh-kb-toolbar' }, h('button', { type: 'button', className: 'dsh-kb-icon dsh-kb-mobile-back', 'aria-label': t('back'), onClick: backToList }, h(Icon, { name: 'back' }), h('span', null, t('back'))),
               h('button', { type: 'button', disabled: !document, className: 'dsh-kb-citation', title: `${t('copyCitation')}: ${citation}`, 'aria-label': `${t('copyCitation')}: ${citation}`, onClick: () => copyText(citation) }, h(Icon, { name: 'link' }), h('span', null, citation)),
               segmented(t('detail'), [['read', t('reading')], ['source', t('original')]], mode, setMode),
               h('button', { type: 'button', disabled: !document, className: 'dsh-kb-button', title: t('copy'), 'aria-label': t('copy'), onClick: () => copyText(`${document.text}\n\n${citation}`) }, h(Icon, { name: 'copy', size: 14 }), h('span', { className: 'dsh-kb-copy-label' }, t('copy'))), button(t('close'), 'close', close)),
-            h('div', { className: 'dsh-kb-page' }, h('h2', { className: 'dsh-kb-page-title' }, selected.title || selected.path), h('div', { className: 'dsh-kb-page-meta' }, h('span', { className: 'dsh-kb-badge' }, t(state))), h('p', { className: 'dsh-kb-note' }, t('verifyHint')),
+            h('div', { className: 'dsh-kb-page' }, h('h2', { className: 'dsh-kb-page-title' }, selected.title || selected.path), h('div', { className: 'dsh-kb-page-meta' }, h('span', { className: 'dsh-kb-badge' }, t(state)), h('button',{className:'dsh-kb-button',type:'button',disabled:!document||!prefix||!selected.uid,'aria-pressed':favorite,onClick:()=>syncMemory(favorite?'unsave':'save',selected)},favorite?'★ '+t('unfavorite'):'☆ '+t('favorite'))), h('p', { className: 'dsh-kb-note' }, t('verifyHint')),
                !currentRead && h('div', { className: 'dsh-kb-progress', role: 'status' }, t('readLoading')),
               currentRead?.error && h('div', { role: 'alert' }, h('p', { className: 'dsh-kb-error' }, t(currentRead.stale ? 'stale' : 'readError')), h('button', { type: 'button', className: 'dsh-kb-button', onClick: () => setReadAttempt(n => n + 1) }, t('retry')), currentRead.stale && h('button', { type: 'button', className: 'dsh-kb-button', onClick: refreshList }, t('refreshList'))),
                document && (mode === 'read' ? h(React.Fragment, null, markdown.sections.length >= 3 && h('nav', { className: 'dsh-kb-anchors', 'aria-label': t('sections') }, h('span', { className: 'dsh-kb-muted' }, t('sections')), markdown.sections.map(section => h('button', { type: 'button', key: section.id, onClick: () => goAnchor(section.id) }, section.label))), h('div', { className: 'dsh-kb-markdown' }, markdown.nodes)) : h(React.Fragment, null,

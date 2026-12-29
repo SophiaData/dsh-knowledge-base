@@ -101,6 +101,47 @@ function headings(lines) {
   return found
 }
 
+const domains = { ord: '订单域', mkt: '营销域', fin: '账务域', gds: '物品域', svc: '服务域', evt: '事件域', scm: '供应链', pty: '参与人', pub: '公共域' }
+const digest = value => createHash('sha256').update(value).digest('hex')
+// Qualified references and catalog rows are evidence, not a claim of production lineage.
+function collectFacts(index, hit, lines, start, end) {
+  for (let i = start; i < end; i++) {
+    const line = lines[i]
+    const cell = line.match(/^\s*\|\s*`?([a-z][\w]+)`?\s*\|\s*MaxCompute\s*\|\s*([a-z][\w]*)\s*\|/i)
+    const facts = new Map()
+    for (const m of line.matchAll(/\b(?:([a-z][\w]*)\.)?((?:tb_)?(?:ods|dwd|dim|dws|dmr|ads|dwt|dwm|dwsum)_([a-z]{3})_[a-z0-9_]+)\b/gi)) {
+      const code = m[3].toLowerCase()
+      if (!Object.hasOwn(domains, code)) continue
+      const project = m[1] || (cell?.[1] === m[2] ? cell[2] : '')
+      const table = (project ? project + '.' : '') + m[2]
+      facts.set(table.toLowerCase(), code)
+    }
+    for (const [code, word] of Object.entries(domains)) if (line.includes(word)) facts.set(word, code)
+    for (const [name, code] of facts) {
+      const group = index.get(code)
+      if (!group.has(name)) group.set(name, new Map())
+      const evidence = group.get(name)
+      if (!evidence.has(hit.uid)) evidence.set(hit.uid, { ...hit, line: i+1, end_line: i+1, snippet: name })
+    }
+  }
+}
+
+function projectGraph(index, domain, query, offset, expose) {
+  const overview = [...index].map(([code, group]) => ({ code, label: domains[code],
+    tables: group.size - Number(group.has(domains[code])),
+    sections: new Set([...group.values()].flatMap(rows => [...rows.keys()])).size }))
+  const rows = []
+  for (const [name, matches] of index.get(domain)) {
+    for (const hit of matches.values()) {
+      if (!query.every(q => [name,hit.path,hit.title].join(' ').normalize('NFKC').toLowerCase().includes(q))) continue
+      rows.push({ name, hit })
+    }
+  }
+  const results = rows.slice(offset,offset+12).map(({ name, hit }) => ({ ...expose(hit), name, domain,
+    relation: name === domains[domain] ? 'mention' : 'table' }))
+  return { overview, results, total: rows.length, offset, nextOffset: offset+12 < rows.length ? offset+12 : null }
+}
+
 export function createKnowledge(root, version) {
   const base = path.resolve(root)
   const hits = new Map()
@@ -112,16 +153,19 @@ export function createKnowledge(root, version) {
     hits.delete(key)
     hits.set(key, hit)
     if (hits.size > 2000) hits.delete(hits.keys().next().value)
-    return { path: hit.path, line: hit.line, endLine: hit.end_line, title: hit.title, snippet: hit.snippet, type: typeOf(hit), ...(hit.status ? {status:hit.status} : {}) }
+    return { uid: hit.uid, revision: hit.revision, path: hit.path, line: hit.line, endLine: hit.end_line, title: hit.title, snippet: hit.snippet, type: typeOf(hit), ...(hit.status ? {status:hit.status} : {}) }
   }
 
-  async function list(state, query, offset, type = 'all') {
+  async function list(state, query, offset, type = 'all', domain, refs) {
     if (!['all', 'rule', 'table', 'incident', 'guide'].includes(type)) return { error: '无效的知识分类。' }
     if (!['formal','pending','archived'].includes(state) || typeof query !== 'string' || query.length > 300 || /[\p{Cc}\p{Cf}]/u.test(query) || privateLine.test(query) || !Number.isInteger(offset) || offset < 0) return {error:'无效的列表查询。'}
+    if (domain !== undefined && (state !== 'formal' || typeof domain !== 'string' || !Object.hasOwn(domains, domain))) return {error:'无效的主题域。'}
+    if (refs !== undefined && (!Array.isArray(refs) || refs.length > 55 || refs.some(id => typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id)))) return {error:'无效的记忆引用。'}
     if (activeSearches >= 4) return {error:'查询较多，请稍后重试。'}
     activeSearches++
     try {
       const all = []
+      const index = domain ? new Map(Object.keys(domains).map(code => [code,new Map()])) : null
       const rootStat = await lstat(base)
       if (!rootStat.isDirectory() || rootStat.isSymbolicLink() || path.relative(base, await realpath(base))) throw new Error('invalid root')
       const terms = query.trim().normalize('NFKC').toLowerCase().split(/\s+/).filter(Boolean)
@@ -145,19 +189,33 @@ export function createKnowledge(root, version) {
           if (typeof title !== 'string') title = path.basename(relative)
           const body = lines.slice(end+1).join('\n')
           if (!terms.every(x=>`${title}\n${body}`.normalize('NFKC').toLowerCase().includes(x))) continue
-          all.push({path:relative,line:end+2,end_line:end+2,title,snippet:body.trim().slice(0,800),sha256,status,whole:true})
+          all.push({uid:digest(relative),revision:sha256,path:relative,line:end+2,end_line:end+2,title,snippet:body.trim().slice(0,800),sha256,status,whole:true})
           continue
         }
         const sections = headings(lines)
+        const occurrences = new Map()
         for(let i=0;i<sections.length;i++) {
           const section=sections[i], end=sections[i+1]?.start ?? lines.length
           const content=lines.slice(section.start,end).join('\n')
+          const ordinal = occurrences.get(section.title) || 0
+          occurrences.set(section.title, ordinal+1)
+          const uid = digest(JSON.stringify([relative, section.title, ordinal]))
+          if (index) {
+            collectFacts(index, { path:relative, uid, sha256, revision:digest(content), title:section.title, kind:section.kind }, lines, section.start, end)
+            continue
+          }
           if (!terms.every(x=>content.normalize('NFKC').toLowerCase().includes(x))) continue
           const anchor=terms.length ? lines.findIndex((s,j)=>j>=section.start&&j<end&&terms.some(x=>s.normalize('NFKC').toLowerCase().includes(x))) : section.start
           const start=Math.max(section.start,anchor)
           const snippet=lines.slice(start,Math.min(end,start+8)).join('\n').slice(0,800)
-          all.push({path:relative,line:start+1,end_line:start+1,title:section.title,snippet,sha256,kind:section.kind,score:terms.filter(x=>section.title.toLowerCase().includes(x)).length})
+          all.push({uid,revision:digest(content),path:relative,line:start+1,end_line:start+1,title:section.title,snippet,sha256,kind:section.kind,score:terms.filter(x=>section.title.toLowerCase().includes(x)).length})
         }
+      }
+      if (index) return projectGraph(index, domain, terms, offset, expose)
+      if (refs) {
+        const byId = new Map(all.map(hit => [hit.uid,hit]))
+        const results = refs.map(uid => byId.get(uid)).filter(Boolean).map(expose)
+        return {results, total:results.length, nextOffset:null, state}
       }
       if (state==='formal'&&terms.length) all.sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path,'en')||a.line-b.line)
       if (state!=='formal') all.sort((a,b)=>b.path.localeCompare(a.path,'en'))
@@ -210,6 +268,8 @@ export function createKnowledge(root, version) {
 
   return async (action, input) => {
     if (action === 'status') return { version, source: base }
+    if (action === 'graph') return list(input?.state ?? 'formal', input?.query ?? '', input?.offset ?? 0, 'all', input?.domain ?? 'ord')
+    if (action === 'resolve' && Array.isArray(input?.refs)) return list(input.state, input.query ?? '', 0, 'all', undefined, input.refs)
     if (action === 'list') return list(input?.state, input?.query, input?.offset, input?.type)
     if (action === 'search') return search(input?.query)
     if (action === 'read') return read(input?.path, input?.line)
