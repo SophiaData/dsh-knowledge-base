@@ -1,5 +1,3 @@
-import { createHash } from 'node:crypto'
-import path from 'node:path'
 import { readFileSync } from 'node:fs'
 import { createKnowledge } from './knowledge.js'
 
@@ -17,46 +15,52 @@ const descriptor = {
   result: { mode: 'strict', typeSymbol: 'object', create: () => ({ parse: value => value }) },
 }
 
-export const inject = ['typert','storage']
+export const inject = ['typert']
 
 export function apply(ctx, config) {
   // The host can reuse the module when reapplying an updated bundle.
   const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
   const execute = createKnowledge(config?.root || 'E:/agent-memory', manifest.version)
-  const unitKey = 'knowledge_' + createHash('sha256').update(path.resolve(config?.root || 'E:/agent-memory')).digest('hex').slice(0,20)
-  let unit, queue = Promise.resolve(), closing
+  const serverUrl = String(
+    config?.kbServerUrl
+    || process.env.KB_SERVER_URL
+    || `http://127.0.0.1:${process.env.KB_SERVER_PORT || 17890}`,
+  ).replace(/\/+$/, '')
+  let queue = Promise.resolve(), closing
   ctx.effect(() => () => {
     // Cordis runs effect cleanups on plugin unload. Freeze admission, drain, then close once.
-    closing ??= queue.then(() => unit?.close())
+    closing ??= queue.then(() => undefined)
     return closing
   })
-  async function openUnit() {
-    const backend = ctx.storage.backend.get('json')
-    const descriptor = { name:unitKey, version:1, tables:[], hasGlobal:true, layout:'single' }
-    try { return await backend.kv.open(descriptor) }
-    catch (error) {
-      // Older releases used a non-firing dispose listener. While that instance is still in this backend, reuse its sole handle.
-      const legacy = /already open/.test(String(error?.message)) ? backend.open?.get?.(unitKey) : undefined
-      if (!legacy) throw error
-      return legacy
-    }
-  }
   async function memory(input) {
     const { state, operation, uid, revision } = input || {}
-    if (!['formal','pending','archived'].includes(state)) return { error: '无效状态' }
-    unit ??= await openUnit()
-    const data = (await unit.loadAll()).global ?? {}
-    const section = data[state] ?? { favorites:[], recent:[] }
-    if (operation === 'load') return section
-    if (!['open','save','unsave'].includes(operation) || ![uid,revision].every(s => typeof s==='string' && /^[0-9a-f]{64}$/.test(s))) return { error:'无效引用' }
-    const field = operation === 'open' ? 'recent' : 'favorites'
-    const rows = section[field].filter(row => row.uid !== uid)
-    if (operation !== 'unsave') rows.unshift({uid,revision})
-    if (field === 'recent') rows.splice(50)
-    if (rows.length > 500) return {error:'收藏已达上限（500）'}
-    const next = {...section,[field]:rows}
-    await unit.setGlobal({...data,[state]:next})
-    return next
+    const payload = { state, operation }
+    if (uid !== undefined) payload.uid = uid
+    if (revision !== undefined) payload.revision = revision
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 10_000)
+    try {
+      let response
+      try {
+        response = await fetch(`${serverUrl}/memory`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        })
+      } catch {
+        return { error: '无法访问共享个人存储，请检查本机 kb-server 是否运行。' }
+      }
+      let data
+      try { data = await response.json() } catch { return { error: '共享个人存储返回无法解析的响应。' } }
+      if (!response.ok || (data && typeof data.error === 'string')) {
+        return { error: (data && typeof data.error === 'string' && data.error) || '无法访问共享个人存储。' }
+      }
+      if (!data || typeof data !== 'object') return { error: '共享个人存储返回无效响应。' }
+      return data
+    } finally {
+      clearTimeout(timer)
+    }
   }
   const service = {
     async query(action, payload) {
