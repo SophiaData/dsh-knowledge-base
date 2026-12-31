@@ -28,6 +28,9 @@ jobs:
           node --check client.js
           node --check index.js
           node --check knowledge.js
+          node --check core/kb-core.mjs
+          node --check core/kb-retrieval.mjs
+          node --check core/kb-graph.mjs
           npm pack --dry-run
       - name: Publish to npm
         run: npm publish --access public --registry https://registry.npmjs.org/

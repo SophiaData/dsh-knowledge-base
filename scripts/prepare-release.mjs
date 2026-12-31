@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 const oldName = '@local/dsh-knowledge-base'
 const releaseName = '@sophiadata-ai/dsh-knowledge-base'
@@ -6,6 +6,9 @@ const manifest = JSON.parse(readFileSync('package.json', 'utf8'))
 if (manifest.name !== oldName) throw new Error('Unexpected source package name')
 if (process.env.GITHUB_REF_TYPE === 'tag' && process.env.GITHUB_REF_NAME !== `v${manifest.version}`) {
   throw new Error('Release tag does not match package version')
+}
+for (const file of ['core/kb-core.mjs', 'core/kb-retrieval.mjs', 'core/kb-graph.mjs']) {
+  if (!existsSync(file)) throw new Error(`Missing bundled shared core file: ${file}`)
 }
 manifest.name = releaseName
 delete manifest.private
