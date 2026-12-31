@@ -3,7 +3,6 @@ import path from 'node:path'
 import { readFileSync } from 'node:fs'
 import { createKnowledge } from './knowledge.js'
 
-const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const stringCodec = {
   mode: 'strict', typeSymbol: 'string',
   create: () => ({ parse(value) {
@@ -21,6 +20,8 @@ const descriptor = {
 export const inject = ['typert','storage']
 
 export function apply(ctx, config) {
+  // The host can reuse the module when reapplying an updated bundle.
+  const manifest = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
   const execute = createKnowledge(config?.root || 'E:/agent-memory', manifest.version)
   const unitKey = 'knowledge_' + createHash('sha256').update(path.resolve(config?.root || 'E:/agent-memory')).digest('hex').slice(0,20)
   let unit, queue = Promise.resolve(), closing
