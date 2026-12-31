@@ -16,6 +16,7 @@
   "files": [
     "index.js",
     "knowledge.js",
+    "core/*.mjs",
     "metadata-graph.json",
     "client.js",
     "cordis.patch.yml",

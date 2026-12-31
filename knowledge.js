@@ -7,6 +7,7 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const candidates = [
   process.env.DSH_KB_CORE,
   path.resolve(here, '../agent-memory/scripts/kb-core.mjs'),
+  path.resolve(here, 'core/kb-core.mjs'),
   'E:/agent-memory/scripts/kb-core.mjs',
 ].filter(Boolean)
 const coreFile = candidates.find((file) => existsSync(file))

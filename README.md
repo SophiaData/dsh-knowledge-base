@@ -12,7 +12,7 @@
 
 顶栏搜索随输入更新，按 `Enter` 立即检索；`/` 或 `Ctrl/Cmd+K` 聚焦搜索框。离开输入框后用 `↑` / `↓` 切换条目、`M` 切换阅读与源码，`Esc` 退出搜索或关闭详情。阅读视图展示完整章节，可单独复制代码，也可从工具条复制原文及出处。窄面板一次显示列表或详情；点「返回列表」继续浏览。
 
-在 DSH 的插件管理页添加本地插件目录可安装此开发版本。发布版本的升级由 DSH 插件管理执行。
+在 DSH 的插件管理页添加本地插件目录可安装此开发版本。发布版本的升级由 DSH 插件管理执行。发布包内置共享核心 `core/kb-core.mjs` 等文件（用 `node scripts/sync-core.mjs` 从 agent-memory 同步，`--check` 可校验一致性）；本地开发优先加载同级 `agent-memory/scripts/kb-core.mjs`，发布/安装环境回退到包内 `core/` 副本。
 
 「表结构血缘」读取 `metadata-graph.json` 扫描快照：表与字段来自 DataWorks 目录、`get_table_ddl` 和 Hologres 系统目录；表依赖与字段来源由生产节点 SQL 解析推导（含临时表、UNION、别名展开、LATERAL VIEW 和半连接），不等同于平台原生血缘。
 
