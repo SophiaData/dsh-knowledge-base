@@ -21,7 +21,11 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "scripts/lineage-collect.mjs",
+    "scripts/lineage_build.py",
+    "scripts/test_lineage.py",
+    "scripts/test_lineage_collect.mjs"
   ],
   "dsh": {
     "bundle": {

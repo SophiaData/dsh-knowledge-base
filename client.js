@@ -19,6 +19,23 @@ window.__ModuleLoader__.load({
       if (typeof reply.value.error === 'string' && reply.value.error) { const error = new Error(reply.value.error); error.publicMessage = reply.value.error; throw error; }
       return reply.value;
     }
+    async function loadAtlas(ctx, live) {
+      if (typeof DecompressionStream !== 'function') return request(ctx,'metagraph',{});
+      const parts=[]; let revision; let offset=0;
+      while(live()) {
+        const part=await request(ctx,'metagraph',{encoding:'gzip',offset,revision});
+        if (!offset && Array.isArray(part.tables)) return part;
+        if (!part.revision || (revision && revision!==part.revision) || part.offset!==offset || !part.payload) throw new Error('Snapshot mismatch');
+        revision=part.revision;
+        const bytes=Uint8Array.from(atob(part.payload),c=>c.charCodeAt(0));
+        parts.push(bytes); offset+=bytes.length;
+        if (offset===part.size) {
+          const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+          return new Response(stream).json();
+        }
+        if (offset>part.size) throw new Error('Snapshot size mismatch');
+      }
+    }
     const messages = {
       nav: ['知识库', 'Knowledge base'], title: ['数仓知识库', 'Data warehouse knowledge base'],
       localSource: ['本机数仓知识库', 'Local warehouse knowledge base'], selectionMissing: ['原条目已不可用，请重新选择。', 'The previous entry is unavailable. Select another.'], version: ['版本', 'Version'], versionLoading: ['读取中…', 'Loading…'], versionUnknown: ['暂不可用', 'Unavailable'], source: ['来源', 'Source'], manage: ['前往插件管理', 'Manage plugins'], manageHint: ['通过 DSH 插件管理更新', 'Update through DSH plugin management'],
@@ -26,7 +43,7 @@ window.__ModuleLoader__.load({
       formal: ['正式知识', 'Formal'], pending: ['待审核', 'Pending'], archived: ['已归档', 'Archived'], status: ['知识状态', 'Knowledge status'],
       results: ['知识条目', 'Knowledge entries'], browse: ['目录浏览', 'Browse directory'], loading: ['正在加载…', 'Loading…'], searchError: ['加载失败，请重试。', 'Could not load entries. Try again.'], empty: ['暂无匹配条目。', 'No matching entries.'], filteredEmpty: ['此分类下没有匹配条目。', 'No entries in this category.'], loadMore: ['加载更多', 'Load more'], noMore: ['已显示全部条目', 'All entries shown'], close: ['关闭详情', 'Close details'], back: ['返回列表', 'Back to list'], detail: ['原文详情', 'Document detail'], choose: ['选择左侧条目阅读原文', 'Select an entry to read its source'], readLoading: ['正在读取原文…', 'Loading document…'], readError: ['读取原文失败。', 'Could not load document.'], retry: ['重试', 'Retry'], refreshList: ['刷新列表', 'Refresh list'], stale: ['出处已失效，刷新列表后重新读取。', 'This citation is stale. Refresh the list to read again.'], original: ['原文源码', 'Source'], reading: ['阅读视图', 'Reading view'], code: ['代码', 'Code'], plain: ['纯文本', 'Plain text'], line: ['第 %s 行', 'Line %s'], lineRange: ['第 %s 行', 'Lines %s'], expand: ['展开上下文', 'Expand context'], collapse: ['收起上下文', 'Collapse context'], copy: ['复制原文与出处', 'Copy text and citation'], copyCitation: ['复制出处', 'Copy citation'], copyCode: ['复制代码', 'Copy code'], copied: ['已复制', 'Copied'], copyError: ['复制失败，请手动复制。', 'Copy failed. Copy manually.'], verifyHint: ['线上字段与分区仍需另行核验。', 'Verify live columns and partitions separately.'], sections: ['本节目录', 'In this section'], shortcuts: ['搜索 / 或 Ctrl/Cmd+K · 切换阅读 M · 上下选择 ↑ ↓ · 关闭 Esc', 'Search / or Ctrl/Cmd+K · Toggle view M · Navigate ↑ ↓ · Close Esc'],
       favorites:['我的收藏','Favorites'], recent:['最近阅读','History'], atlas:['表结构血缘','Table lineage'],
-      metaScope:['扫描快照：真实生产 DDL 与节点 SQL 解析；表依赖来自 SQL 引用，字段血缘由 SQL 表达式推导，需以生产任务复核。','Snapshot of production DDL and parsed node SQL; table dependencies come from SQL references and field lineage is derived from expressions.'], metaSearch:['筛选表名或字段…','Filter tables or columns…'], metaDiagram:['表依赖','Table dependencies'], metaColumns:['表结构','Columns'], metaMappings:['字段来源（SQL 解析）','Field lineage (parsed SQL)'], metaLoading:['正在读取表血缘快照…','Loading metadata snapshot…'], metaError:['无法读取表血缘快照。','Could not read metadata snapshot.'],
+      metaScope:['按可见生产目录及节点采集。字段来自 SQL 投影或外表目录同名列推定，旧仓范围及未解析来源不完整。','Visible production metadata, SQL projections and matching foreign columns. Coverage is partial.'],
       favorite:['收藏','Save'], unfavorite:['取消收藏','Unsave'], changed:['原文有更新','Updated'],
       prev:['上一页','Previous'], next:['下一页','Next'], tableRefs:['表名引用','table names'], sectionsCount:['章节','sections'],
       storageFail:['个人记录不可用，请检查 DSH 配置存储或收藏上限。','Local storage unavailable.'],
@@ -224,88 +241,164 @@ window.__ModuleLoader__.load({
 .dsh-kb-workspace.is-desktop-detail .dsh-kb-map { display:none; }
 .dsh-kb-top { max-height:46%; overflow:auto; }
 .dsh-kb-result-title { overflow-wrap:anywhere; }
-.dsh-kb{--kb-muted-strong:#6b6053;--kb-accent-soft:#f6e9d7;--kb-accent-line:rgba(166,92,38,.36)}
+.dsh-kb{--kb-muted-strong:#6b6053;--kb-trace:#8f491e;--kb-accent-soft:#f6e9d7;--kb-accent-line:rgba(166,92,38,.36)}
+.dsh-kb.is-atlas:not(.is-wide) .dsh-kb-shell{width:min(100%,1480px)}
+.dsh-kb.is-atlas .dsh-kb-top{padding-block:12px 10px;gap:8px;border-bottom:1px solid var(--kb-line)}
+.dsh-kb.is-atlas .dsh-kb-workspace{padding-bottom:16px}
 .dsh-kb-list-scroll.is-meta{overflow:hidden;padding:0}
-.dsh-kb-meta{display:flex;flex-direction:column;gap:10px;height:100%;min-height:0;box-sizing:border-box;padding:14px 2px 14px 0;overflow:hidden}
-.dsh-kb-meta-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(92,68,38,.05);flex:none}
-.dsh-kb-meta-stat{padding:9px 12px;border-inline-end:1px solid var(--kb-line);font-size:11px;color:var(--kb-muted-strong);display:flex;align-items:baseline;gap:5px;white-space:nowrap}
-.dsh-kb-meta-stat:last-child{border-inline-end:0}
-.dsh-kb-meta-stat b{font-size:19px;line-height:1.2;font-weight:650;color:var(--kb-text);font-variant-numeric:tabular-nums}
-.dsh-kb-meta-note{margin:0;padding:6px 10px;background:var(--kb-layer);border-inline-start:2px solid var(--kb-accent);border-radius:0 8px 8px 0;font-size:11.5px;line-height:1.55;color:var(--kb-muted-strong);flex:none}
-.dsh-kb-meta-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(210px,238px) minmax(0,1fr);gap:12px;align-items:stretch}
-.dsh-kb-meta-list{min-height:0;overflow:auto;background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:16px;padding:9px;box-shadow:0 3px 12px rgba(92,68,38,.05);scrollbar-width:thin}
-.dsh-kb-meta-search{position:relative;margin-bottom:8px}
-.dsh-kb-meta-search input{width:100%;height:34px;padding:0 28px 0 10px;border:1px solid var(--kb-line);border-radius:9px;background:var(--kb-layer);color:var(--kb-text);font:inherit;font-size:12px;box-sizing:border-box}
-.dsh-kb-meta-search input:focus-visible{outline:none;border-color:var(--kb-accent);box-shadow:0 0 0 3px rgba(166,92,38,.1)}
+.dsh-kb-meta{display:flex;flex-direction:column;height:100%;min-height:0;font-size:13px;color:var(--kb-text)}
+.dsh-kb-meta-stats,.dsh-kb-meta-stat,.dsh-kb-meta-caption,.dsh-kb-meta-title,.dsh-kb-meta-tools,.dsh-kb-meta-tabs,.dsh-kb-meta-toggle,.dsh-kb-meta-row{display:flex;align-items:center;gap:8px;min-width:0}
+.dsh-kb-meta-stats{flex:none;flex-wrap:wrap;gap:4px 0;padding:9px 0;line-height:1.3;color:var(--kb-muted-strong);font-size:12px}
+.dsh-kb-meta-stat{gap:4px;padding:0 14px;border-left:1px solid var(--kb-line);white-space:nowrap}
+.dsh-kb-meta-stat:nth-child(2){padding-left:0;border:0}
+.dsh-kb-meta-stat b{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.dsh-kb-meta-stats-toggle{display:none}
+.dsh-kb-meta-origin{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:11.5px}
+@container (width>900px){
+  .dsh-kb-meta-stat:nth-child(2){display:none}
+  .dsh-kb-meta-stat:nth-child(3){padding-left:0;border:0}
+}
+.dsh-kb-meta-grid{display:grid;flex:1;min-height:0;grid-template-columns:clamp(245px,22cqi,304px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px}
+.dsh-kb-meta-list,.dsh-kb-meta-card{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:16px;box-shadow:var(--kb-shadow);overflow:hidden}
+.dsh-kb-meta-list{padding:12px 8px 6px}
+.dsh-kb-meta-caption{justify-content:space-between;margin:0 5px 10px;font-weight:650}
+.dsh-kb-meta-caption span,.dsh-kb-meta-count,.dsh-kb-meta-node{font-size:11.5px;color:var(--kb-muted-strong);font-weight:400}
+.dsh-kb-meta-search{display:flex;align-items:center;gap:6px;margin:0 3px 8px;padding:0 9px;height:35px;flex:none;min-width:0;color:var(--kb-muted-strong);border:1px solid var(--kb-line);background:var(--kb-layer);border-radius:9px}
+.dsh-kb-meta-search:focus-within{border-color:var(--kb-accent)}
+.dsh-kb-meta-search input{min-width:0;width:100%;font:inherit;font-size:12px;border:0;outline:none;background:transparent;color:var(--kb-text)}
 .dsh-kb-meta-search input::placeholder{color:var(--kb-muted-strong)}
-.dsh-kb-meta-clear{position:absolute;right:4px;top:4px;width:26px;height:26px;border:0;border-radius:7px;background:transparent;color:var(--kb-muted-strong);cursor:pointer}
-.dsh-kb-meta-clear:hover{background:var(--kb-hit)}
-.dsh-kb-meta-emptyline{padding:14px 8px;color:var(--kb-muted-strong);font-size:12px;text-align:center}
-.dsh-kb-meta-table{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 9px;border:0;border-radius:10px;background:transparent;color:var(--kb-text);cursor:pointer;margin-bottom:2px;transition:background .15s,box-shadow .15s}
-.dsh-kb-meta-table:hover{background:var(--kb-hover)}
-.dsh-kb-meta-table.on,.dsh-kb-meta-table.on:hover{background:var(--kb-accent-soft);box-shadow:inset 3px 0 0 var(--kb-accent)}
-.dsh-kb-meta-tinfo{min-width:0}
-.dsh-kb-meta-tinfo b{display:block;font-size:12.5px;font-weight:600;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dsh-kb-meta-tinfo small{display:flex;align-items:center;gap:5px;color:var(--kb-muted-strong);font-size:10.5px;margin-top:1px}
-.dsh-kb-meta-tcount{font-size:10.5px;color:var(--kb-muted-strong);background:var(--kb-layer);border:1px solid var(--kb-line);padding:1px 6px;border-radius:999px;white-space:nowrap}
-.dsh-kb-meta-layer{display:inline-flex;align-items:center;gap:4px}
-.dsh-kb-meta-layer i{width:7px;height:7px;border-radius:2px;display:inline-block;background:var(--layer)}
-.dsh-kb-meta-card{min-width:0;min-height:0;overflow:auto;background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:16px;padding:14px 16px;box-shadow:0 3px 12px rgba(92,68,38,.05);scrollbar-width:thin;position:relative}
-.dsh-kb-meta-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--kb-line);padding-bottom:10px;margin-bottom:10px}
-.dsh-kb-meta-title .proj{display:block;font-size:10.5px;letter-spacing:.04em;color:var(--kb-muted-strong);margin-bottom:1px}
-.dsh-kb-meta-title .name{font-size:17px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
-.dsh-kb-meta-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.dsh-kb-meta-badge{font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--kb-line);color:var(--kb-muted-strong);background:var(--kb-layer)}
-.dsh-kb-meta-diagram{background:var(--kb-layer);border:1px solid var(--kb-line);border-radius:12px;padding:6px 8px 4px;overflow-x:auto}
-.dsh-kb-meta-diagram svg{display:block;width:100%;min-width:660px;height:auto}
-.dsh-kb-meta-diagram g{cursor:pointer}
-.dsh-kb-meta-diagram g:focus-visible{outline:none}
-.dsh-kb-meta-diagram g:focus-visible rect{stroke:var(--kb-accent);stroke-width:2}
-.dsh-kb-meta-more{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
-.dsh-kb-meta-more span{font-size:10.5px;color:var(--kb-muted-strong)}
-.dsh-kb-meta-more button{font-size:10.5px;padding:2px 7px;border:1px solid var(--kb-line);border-radius:999px;background:var(--kb-paper);color:var(--kb-accent);cursor:pointer}
-.dsh-kb-meta-more button:hover{background:var(--kb-hit)}
-.dsh-kb-meta-tabs{display:flex;gap:4px;margin:12px 0 10px;border-bottom:1px solid var(--kb-line)}
-.dsh-kb-meta-tabs button{border:0;background:transparent;color:var(--kb-muted-strong);font:inherit;font-size:12.5px;padding:6px 10px;cursor:pointer;border-bottom:2px solid transparent;border-radius:6px 6px 0 0;margin-bottom:-1px}
-.dsh-kb-meta-tabs button:hover{color:var(--kb-accent)}
-.dsh-kb-meta-tabs button.on{color:var(--kb-accent);font-weight:650;border-bottom-color:var(--kb-accent);background:var(--kb-accent-soft)}
-.dsh-kb-meta-tabs span{font-size:10.5px;margin-left:4px;color:var(--kb-muted-strong)}
-.dsh-kb-meta-tablewrap{border:1px solid var(--kb-line);border-radius:11px;overflow:auto;max-height:380px}
-.dsh-kb-meta-cols{display:grid;grid-template-columns:minmax(150px,1.15fr) minmax(110px,max-content) minmax(0,2fr);gap:0 10px;font-size:12px;min-width:420px}
-.dsh-kb-meta-cols>div{padding:7px 8px;border-bottom:1px solid var(--kb-line);min-width:0;overflow-wrap:anywhere;line-height:1.5}
-.dsh-kb-meta-cols .head{position:sticky;top:0;z-index:1;background:var(--kb-layer);color:var(--kb-muted-strong);font-size:10.5px;font-weight:600;letter-spacing:.02em}
-.dsh-kb-meta-cols .cn-name{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--kb-text)}
-.dsh-kb-meta-cols .cn-type{font-family:ui-monospace,monospace;font-size:11px;color:var(--kb-muted-strong)}
-.dsh-kb-meta-cols .cn-comment{color:var(--kb-text)}
-.dsh-kb-meta-cols>div:not(.head):hover{background:var(--kb-hover)}
-.dsh-kb-meta-part{display:inline-flex;margin-inline-start:5px;padding:0 5px;border:1px solid var(--kb-accent-line);border-radius:999px;background:var(--kb-accent-soft);color:#9c5218;font-size:9.5px;line-height:1.5}
-.dsh-kb-meta-hint{display:inline-flex;margin-inline-start:5px;padding:0 5px;border:1px solid var(--kb-line);border-radius:999px;background:var(--kb-layer);color:var(--kb-accent);font-size:9.5px;line-height:1.5;cursor:pointer}
-.dsh-kb-meta-fieldhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:11.5px;color:var(--kb-muted-strong)}
-.dsh-kb-meta-fieldhead b{color:var(--kb-text);font-weight:600}
-.dsh-kb-meta-chip{border:1px solid var(--kb-line);background:var(--kb-paper);color:var(--kb-muted-strong);border-radius:999px;padding:2px 8px;font-size:10.5px;cursor:pointer}
-.dsh-kb-meta-chip:hover{border-color:var(--kb-accent-line);color:var(--kb-accent)}
-.dsh-kb-meta-chip.on{background:var(--kb-accent-soft);border-color:var(--kb-accent-line);color:var(--kb-accent);font-weight:600}
-.dsh-kb-meta-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;align-items:start}
-.dsh-kb-meta-field{border:1px solid var(--kb-line);border-radius:11px;background:var(--kb-paper);overflow:hidden}
-.dsh-kb-meta-field summary{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;list-style:none;font-size:12px;color:var(--kb-text);background:var(--kb-layer)}
-.dsh-kb-meta-field summary::-webkit-details-marker{display:none}
-.dsh-kb-meta-field summary:after{content:'+';margin-left:auto;color:var(--kb-muted-strong);font-size:14px;line-height:1}
-.dsh-kb-meta-field[open] summary:after{content:'−'}
-.dsh-kb-meta-field summary code{font:600 12px ui-monospace,monospace;color:var(--kb-text)}
-.dsh-kb-meta-count{font-size:10.5px;color:var(--kb-muted-strong)}
-.dsh-kb-meta-fieldbody{padding:7px 10px 9px;border-top:1px solid var(--kb-line)}
-.dsh-kb-meta-src{padding:6px 0;border-bottom:1px dashed var(--kb-line)}
-.dsh-kb-meta-src:last-child{border-bottom:0;padding-bottom:0}
-.dsh-kb-meta-src-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.dsh-kb-meta-jump{font:11.5px ui-monospace,monospace;color:var(--kb-accent);background:transparent;border:0;padding:0;cursor:pointer;text-align:left;overflow-wrap:anywhere}
-.dsh-kb-meta-jump:hover{text-decoration:underline}
-.dsh-kb-meta-node{font-size:10px;color:var(--kb-muted-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
-.dsh-kb-meta-expr{display:block;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 ui-monospace,monospace;color:#4a423a;background:var(--kb-layer);border-radius:7px;padding:5px 7px;max-height:96px;overflow:auto}
-.dsh-kb-meta-empty{padding:22px 10px;text-align:center;font-size:12px;color:var(--kb-muted-strong);background:var(--kb-layer);border:1px dashed var(--kb-line);border-radius:11px}
-.dsh-kb-meta-state{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:var(--kb-muted-strong);background:var(--kb-paper);border:1px dashed var(--kb-line);border-radius:16px;margin:4px 0}
-.dsh-kb-meta-state p{margin:0}
-@container (max-width:820px){.dsh-kb-list-scroll.is-meta{overflow:auto}.dsh-kb-meta{height:auto;overflow:visible;padding:10px 2px}.dsh-kb-meta-grid{grid-template-columns:1fr;align-items:start}.dsh-kb-meta-list{max-height:190px;min-height:0}.dsh-kb-meta-card{overflow:visible}.dsh-kb-meta-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dsh-kb-meta-stat:nth-child(2){border-inline-end:0}.dsh-kb-meta-stat:nth-child(-n+2){border-bottom:1px solid var(--kb-line)}}
-@media(prefers-reduced-motion:reduce){.dsh-kb-meta-table{transition:none}}
+.dsh-kb-meta-search kbd,.dsh-kb-meta-clear{background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:5px;line-height:18px;font-size:12px;padding:0 5px}
+.dsh-kb-meta-directory,.dsh-kb-meta-targets,.dsh-kb-meta-sources,.dsh-kb-meta-tablewrap,.dsh-kb-meta-card{overflow:auto;scrollbar-width:thin;min-height:0;min-width:0;overscroll-behavior:contain}
+.dsh-kb-meta :is(button,select,[tabindex]):focus-visible{outline:2px solid var(--kb-trace);outline-offset:-2px}
+.dsh-kb-meta-back{display:flex;flex:none;align-items:center;gap:6px;position:sticky;top:0;z-index:2;width:100%;height:34px;padding:0 16px;background:var(--kb-paper);border:0;border-bottom:1px solid var(--kb-line);font-size:12px;color:var(--kb-trace);white-space:nowrap}
+.dsh-kb-meta-back span{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.dsh-kb-meta-back:hover{background:var(--kb-accent-soft)}
+.dsh-kb-meta-table,.dsh-kb-meta-target{display:block;width:100%;padding:9px 10px;border:0;border-radius:9px;background:transparent;text-align:left;overflow-wrap:anywhere}
+.dsh-kb-meta-table b,.dsh-kb-meta-target code{display:block;font-size:12.5px;font-weight:600;line-height:1.4}
+.dsh-kb-meta-table small,.dsh-kb-meta-target small,.dsh-kb-meta-nodeinfo{display:flex;align-items:center;gap:6px;color:var(--kb-muted-strong);font-size:11px;line-height:1.5;margin-top:3px}
+.dsh-kb-meta-tcount{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsh-kb-meta-table:hover,.dsh-kb-meta-target:hover,.dsh-kb-meta-toggle:hover{background:var(--kb-hover)}
+.dsh-kb-meta-table.on,.dsh-kb-meta-target.on{background:var(--kb-accent-soft);box-shadow:inset 3px 0 var(--kb-accent)}
+.dsh-kb-meta-layer{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--kb-muted-strong)}
+.dsh-kb-meta-layer i{width:7px;height:7px;border-radius:2px}
+.dsh-kb-meta-card{container:kb-detail / inline-size}
+.dsh-kb-meta-title{padding:12px 16px;justify-content:space-between;flex-wrap:wrap;flex:none}
+.dsh-kb-meta-identity{min-width:0}
+.dsh-kb-meta-title .name{display:block;font-size:19px;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+.dsh-kb-meta-title .proj{display:flex;align-items:center;gap:8px;color:var(--kb-muted-strong);font-size:12px}
+.dsh-kb-meta-toggle,.dsh-kb-meta-expand,.dsh-kb-meta select{font:inherit;font-size:12px;color:var(--kb-muted-strong);border:1px solid var(--kb-line);border-radius:8px;padding:5px 9px;background:var(--kb-paper);min-height:32px}
+.dsh-kb-meta-toggle[aria-expanded=true] svg,.dsh-kb-meta-stats-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.dsh-kb-meta-toggle span:first-child{color:var(--kb-trace);font-weight:600}
+.dsh-kb-meta-diagram{flex:none;margin:0 16px 12px;border:1px solid var(--kb-line);border-radius:12px;padding:12px;background-color:color-mix(in srgb,var(--kb-layer) 54%,var(--kb-paper));background-image:radial-gradient(var(--kb-line) .8px,transparent .9px);background-size:12px 12px}
+.dsh-kb-meta-flow{display:flex;align-items:center;justify-content:center}
+.dsh-kb-meta-lane{display:grid;gap:6px;min-width:0;flex:1}
+.dsh-kb-meta-route{flex:0 0 8%;display:grid;min-width:0;color:var(--kb-muted-strong)}
+.dsh-kb-meta-route svg{width:100%;overflow:visible}
+.dsh-kb-meta-box{display:flex;flex-direction:column;justify-content:center;align-items:stretch;width:100%;height:50px;min-width:0;background:var(--kb-paper);border:1px solid var(--kb-line);border-radius:9px;text-align:left;padding:4px 10px;line-height:1.4;box-shadow:0 1px 2px var(--kb-hover)}
+.dsh-kb-meta-box b{display:block;overflow-wrap:anywhere;font-size:12.5px;font-weight:600}
+button.dsh-kb-meta-box{padding-block:0;line-height:1.2}
+button.dsh-kb-meta-box:hover{border-color:var(--kb-accent);color:var(--kb-accent)}
+.dsh-kb-meta-nodeinfo{margin-top:1px;white-space:nowrap}
+.dsh-kb-meta-box.current{flex:1;min-height:64px;height:auto;border-color:var(--kb-accent-line);background:var(--kb-accent-soft);padding:9px 12px}
+.dsh-kb-meta-box.current b{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.dsh-kb-meta-expand{display:block;margin:9px auto 0;min-height:26px;padding:2px 12px;color:var(--kb-accent)}
+.dsh-kb-meta-expand:hover,.dsh-kb-meta-hint:hover{background:var(--kb-hit)}
+.dsh-kb-meta-tools{flex:none;justify-content:space-between;flex-wrap:wrap;padding:0 16px;border-bottom:1px solid var(--kb-line)}
+.dsh-kb-meta-tabs{gap:15px}
+.dsh-kb-meta-tabs button{padding:10px 1px;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--kb-muted-strong);font-size:13px;white-space:nowrap}
+.dsh-kb-meta-tabs button.on{color:var(--kb-accent);font-weight:650;border-color:var(--kb-accent)}
+.dsh-kb-meta-tabs button span,.dsh-kb-meta-num{border-radius:6px;background:var(--kb-layer);padding:2px 6px;font-size:11px;white-space:nowrap;margin-left:5px}
+.dsh-kb-meta-tabs button.on span,.dsh-kb-meta-target.on .dsh-kb-meta-num{background:var(--kb-hit);color:var(--kb-trace)}
+.dsh-kb-meta select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.dsh-kb-meta-filter{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0;justify-content:flex-end;margin-block:4px}
+.dsh-kb-meta-filter span{font-size:11.5px;color:var(--kb-muted-strong);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dsh-kb-meta-filter select{flex:0 1 310px;min-width:0}
+.dsh-kb-meta-filter span+select{color:var(--kb-trace);border-color:var(--kb-accent-line);background:var(--kb-accent-soft)}
+.dsh-kb-meta-miss{margin:12px 0 0;padding:12px;background:var(--kb-layer);border-radius:9px;color:var(--kb-muted-strong);font-size:12px}
+.dsh-kb-meta-reset{color:var(--kb-trace);text-decoration:underline;text-underline-offset:3px;background:none;padding:4px;border:0}
+.dsh-kb-meta-fields{display:grid;flex:1;min-height:218px;grid-template-columns:minmax(190px,32%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.dsh-kb-meta-targets{padding:6px;border-right:1px solid var(--kb-line)}
+.dsh-kb-meta-target .dsh-kb-meta-row{justify-content:space-between}
+.dsh-kb-meta-target small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dsh-kb-meta-sources{padding:12px 16px;overflow-wrap:anywhere}
+.dsh-kb-meta-sources .dsh-kb-meta-row{flex-wrap:wrap;gap:4px 9px}
+.dsh-kb-meta-sources strong{font:600 14px ui-monospace,monospace}
+.dsh-kb-meta-src{border-top:1px solid var(--kb-line);padding:12px 0}
+.dsh-kb-meta-src:first-of-type{margin-top:10px}
+.dsh-kb-meta-jump{display:flex;align-items:flex-start;gap:5px;max-width:100%;background:transparent;color:var(--kb-trace);font:600 12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;text-align:left;padding:0;border:0}
+.dsh-kb-meta-jump svg{flex:none;margin-top:2px}
+.dsh-kb-meta-jump:hover span{text-decoration:underline}
+.dsh-kb-meta-expr{display:block;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;color:var(--kb-text);background:var(--kb-layer);border-radius:7px;padding:8px 10px}
+.dsh-kb-meta-note{font-size:11.5px;color:var(--kb-muted-strong);margin:0}
+.dsh-kb-meta-tablewrap{flex:1;min-height:215px}
+.dsh-kb-meta-cols{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12.5px;text-align:left}
+.dsh-kb-meta-cols :is(th,td){padding:8px 14px;border-bottom:1px solid var(--kb-line);overflow-wrap:anywhere}
+.dsh-kb-meta-cols th{position:sticky;top:0;background:var(--kb-layer);font-weight:600;font-size:12px;color:var(--kb-muted-strong)}
+.dsh-kb-meta-cols th:first-child{width:38%}.dsh-kb-meta-cols th:nth-child(2){width:25%}
+.dsh-kb-meta-cols tr:hover{background:var(--kb-hover)}
+.dsh-kb-meta-cols tr.is-traced{background:var(--kb-accent-soft);scroll-margin-top:42px}
+.dsh-kb-meta-cols tr.is-traced td:first-child{box-shadow:inset 3px 0 var(--kb-accent);font-weight:650}
+.dsh-kb-meta-cols code{font-size:12px}
+.dsh-kb-meta-part,.dsh-kb-meta-hint{display:inline-flex;align-items:center;margin-left:6px;font-size:11px;white-space:nowrap;color:var(--kb-trace)}
+.dsh-kb-meta-part{padding:1px 5px;border:1px solid var(--kb-line);border-radius:5px;background:var(--kb-layer)}
+.dsh-kb-meta-hint{padding:2px 4px;min-height:24px;background:transparent;border:0;border-radius:5px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.dsh-kb-meta-hint:hover{background:var(--kb-hit)}
+.dsh-kb-meta-empty,.dsh-kb-meta-state{padding:22px 12px;color:var(--kb-muted-strong);text-align:center;font-size:13px;overflow-wrap:anywhere}
+.dsh-kb-meta-picker{display:none}
+@container (max-width:900px){
+  .dsh-kb-meta-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px}
+  .dsh-kb-meta-list{display:flex;flex-direction:row;align-items:center;padding:0;border-radius:10px;box-shadow:none}
+  .dsh-kb-meta-list:focus-within{border-color:var(--kb-accent)}
+  .dsh-kb-meta-search{background:transparent;flex:1;min-width:0;margin:0;border:0}
+  .dsh-kb-meta-list .dsh-kb-meta-picker{display:block;flex:none;width:106px;min-height:0;height:26px;border:0;border-radius:0;border-left:1px solid var(--kb-line);padding:1px 7px;color:var(--kb-trace)}
+  .dsh-kb-meta-directory,.dsh-kb-meta-caption{display:none}
+}
+@container (max-width:680px){
+  .dsh-kb-meta-stats{padding:5px 0;font-size:11.5px}
+  .dsh-kb-meta-stats-toggle{display:inline-flex;align-items:center;gap:3px;padding:3px 0;font:inherit;border:0;background:transparent}
+  .dsh-kb-meta-stat.is-total,.dsh-kb-meta-stats-toggle[aria-expanded=false]~.dsh-kb-meta-stat{display:none}
+  .dsh-kb-meta-stat{order:1;flex:0 0 50%;padding:0;border:0}
+  .dsh-kb-meta-stat b{font-size:12px}
+  .dsh-kb-meta-origin{font-size:11px;gap:3px}
+  .dsh-kb-meta-search kbd{display:none}
+  .dsh-kb.is-atlas .dsh-kb-brand{flex-basis:auto}.dsh-kb.is-atlas .dsh-kb-head-row{flex-wrap:nowrap}
+  .dsh-kb.is-atlas .dsh-kb-atlas{gap:4px}.dsh-kb.is-atlas .dsh-kb-atlas button{padding:4px 7px;font-size:12px}
+  .dsh-kb.is-atlas .dsh-kb-workspace{padding:0 10px 10px}
+}
+@container (max-width:355px){.dsh-kb-meta-origin svg{display:none}}
+@container kb-detail (max-width:660px){
+  .dsh-kb-meta-title{padding:8px 12px;gap:5px;display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .dsh-kb-meta-identity{display:contents}
+  .dsh-kb-meta-title .name{font-size:15px;grid-area:2/1/3/-1}
+  .dsh-kb-meta-title .proj{flex-wrap:wrap;font-size:11px;gap:2px 5px;overflow-wrap:anywhere}
+  .dsh-kb-meta-toggle{min-height:28px;font-size:11px;gap:4px;padding:3px 6px}
+  .dsh-kb-meta-tools{padding:0 12px;gap:3px}.dsh-kb-meta-tabs{gap:10px}
+  .dsh-kb-meta-tabs button{padding-block:7px}
+  .dsh-kb-meta-tabs button span{margin-left:3px;padding:2px 4px}
+  .dsh-kb-meta-filter{flex:1 1 225px;margin-bottom:5px}
+  .dsh-kb-meta-filter select{flex:1}
+  .dsh-kb-meta-diagram{padding:8px;margin:0 10px 6px}
+  .dsh-kb-meta-flow{flex-direction:column;align-items:stretch}
+  .dsh-kb-meta-box,.dsh-kb-meta-box.current{height:auto;min-height:36px;flex:auto;padding:5px 8px}
+  .dsh-kb-meta-box b{white-space:normal;overflow-wrap:anywhere}
+  .dsh-kb-meta-nodeinfo{white-space:normal;flex-wrap:wrap}
+  .dsh-kb-meta-lane{gap:4px}
+  .dsh-kb-meta-route{display:flex;justify-content:center;flex:auto;font-size:14px;line-height:1.2}.dsh-kb-meta-route:after{content:"↓"}.dsh-kb-meta-route svg{display:none}
+  .dsh-kb-meta-fields{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;flex:none;min-height:0;padding:4px 12px 0}
+  .dsh-kb-meta-picker{display:block;width:100%;height:32px}
+  .dsh-kb-meta-targets{display:none}
+  .dsh-kb-meta-sources{padding:8px 0;overflow:visible}
+  .dsh-kb-meta-tablewrap{flex:none;min-height:0;overflow:visible}
+  .has-trail .dsh-kb-meta-cols th{top:34px}
+  .has-trail .dsh-kb-meta-fields select{scroll-margin-top:40px}
+  .dsh-kb-meta-cols :is(th,td){padding:7px 8px;font-size:12px}
+  .dsh-kb-meta-hint{margin:2px 0 0;display:flex;white-space:normal;line-height:1.4;padding-inline:2px}
+}
+@container kb-detail (max-width:470px){
+  .dsh-kb-meta-filter{flex-basis:100%}
+  .dsh-kb-meta-cols code{font-size:11px}.dsh-kb-meta-cols th:first-child{width:42%}
+}
+@media(max-width:720px){.dsh-kb.is-atlas{padding:0}.dsh-kb.is-atlas .dsh-kb-shell{border:0;border-radius:0}}
 
 `;
     function Icon({ name, size = 16, className }) {
@@ -501,115 +594,261 @@ window.__ModuleLoader__.load({
             node('table',155,24+i*37,295,shorten(r.name,34),r.name,()=>open(r)),
             node('section',490,24+i*37,235,shorten(r.title,13)+' :'+r.line,`${r.path}:${r.line}`,()=>open(r)))))));
     }
-    function MetaGraph({data,error,t,query,onRetry}) {
+    function MetaGraph({data,error,t,searchRef,onRetry}) {
       const [selected,setSelected] = useState('');
       const [local,setLocal] = useState('');
       const [tab,setTab] = useState(null);
       const [sourceFilter,setSourceFilter] = useState('');
+      const [field,setField] = useState('');
+      const [graphChoice,setGraphChoice] = useState(null);
+      const [room,setRoom] = useState(0);
+      const [expanded,setExpanded] = useState(false);
+      const [statsOpen,setStatsOpen] = useState(false);
+      const [trail,setTrail] = useState([]);
+      const index=useMemo(()=>{
+        const rows=new Map(),out=new Map(); let nonSelf=0;
+        for(const e of data?.fieldEdges||[]){
+          if(!rows.has(e.targetTable)) rows.set(e.targetTable,[]);
+          rows.get(e.targetTable).push(e);
+          if(e.sourceTable===e.targetTable) continue;
+          nonSelf++;
+          if(!out.has(e.sourceTable))out.set(e.sourceTable,new Map());
+          const counts=out.get(e.sourceTable);counts.set(e.targetTable,(counts.get(e.targetTable)||0)+1);
+        }
+        return {rows,out,nonSelf};
+      },[data]);
+      const tables=data?.tables||[];
+      const term=local.trim().toLowerCase();
+      const list=useMemo(()=>term?tables.filter(tb=>tb.id.toLowerCase().includes(term)||(tb.columns||[]).some(c=>c.name.toLowerCase().includes(term)||(c.comment||'').toLowerCase().includes(term))):tables,[tables,term]);
+      const previous=trail[trail.length-1];
+      const cardRef=useRef(null), tableRef=useRef(null), fieldRef=useRef(null);
+      const directoryRef=useRef(null), sourcesRef=useRef(null), pending=useRef(null);
+      function fieldSpace(card) {
+        // Scrollbars must not toggle the layout when extra dependencies are opened.
+        if (card.offsetWidth<=676) return 0;
+        const fixed=card.querySelectorAll('.dsh-kb-meta-back,.dsh-kb-meta-title,.dsh-kb-meta-tools');
+        return card.offsetHeight-2-Array.from(fixed).reduce((n,el)=>n+el.offsetHeight,0);
+      }
+      React.useLayoutEffect(()=>{
+        const card=cardRef.current;
+        if (!card) return;
+        const measure=()=>setRoom(fieldSpace(card));
+        const observer=new ResizeObserver(measure);
+        observer.observe(card);
+        card.querySelectorAll('.dsh-kb-meta-title,.dsh-kb-meta-tools').forEach(el=>observer.observe(el));
+        measure();
+        return ()=>observer.disconnect();
+      },[selected,data,error]);
+      function scrollAreas(card) {
+        return [directoryRef.current,card,...card.querySelectorAll('.dsh-kb-meta-targets,.dsh-kb-meta-sources,.dsh-kb-meta-tablewrap')];
+      }
+      React.useLayoutEffect(()=>{ tableRef.current?.scrollIntoView({block:'nearest',container:'nearest'}); },[selected,data]);
+      React.useLayoutEffect(()=>{
+        fieldRef.current?.scrollIntoView({block:'nearest',container:'nearest'});
+        if (sourcesRef.current) sourcesRef.current.scrollTop=0;
+      },[field,sourceFilter,tab,selected]);
+      React.useLayoutEffect(()=>{
+        const card=cardRef.current, action=pending.current;
+        if (!card || !action) return;
+        const available=fieldSpace(card);
+        if (room!==available) { setRoom(available); return; }
+        pending.current=null;
+        const title=card.querySelector('.dsh-kb-meta-title .name');
+        if (action.kind==='back') {
+          scrollAreas(card).forEach((el,i)=>{el.scrollTop=action.offsets[i]||0;});
+          const anchor=card.querySelectorAll(action.selector)[action.index];
+          (anchor||title).focus({preventScroll:true});
+          return;
+        }
+        let node=title;
+        if (action.kind==='column') node=card.querySelector('tr.is-traced')||title;
+        if (action.kind==='field') node=fieldRef.current?.offsetWidth?fieldRef.current:card.querySelector('.dsh-kb-meta-fields select');
+        if (action.kind==='filter') node=card.querySelector('.dsh-kb-meta-tools select');
+        if (!node) return;
+        node.focus({preventScroll:true});
+        node.scrollIntoView({block:action.kind==='column'?'center':'nearest',inline:'nearest'});
+      });
       if (error) return h('div',{className:'dsh-kb-meta'},h('div',{className:'dsh-kb-meta-state',role:'alert'},h('p',null,t('metaError')),onRetry&&h('button',{type:'button',className:'dsh-kb-button',onClick:onRetry},t('retry'))));
       if (!data || !Array.isArray(data.tables) || !data.tables.length) return h('div',{className:'dsh-kb-meta'},h('div',{className:'dsh-kb-meta-state',role:'status'},t('metaLoading')));
       const layerOf = id => {
         const n=String(id||'').split('.').pop().toLowerCase();
         if(/(^|_)(ods)_/.test(n)) return ['ODS','#5b7c99'];
         if(/(^|_)(dwd)_/.test(n)) return ['DWD','#3f8768'];
-        if(/(^|_)(dws|dmr)_/.test(n)) return ['DMR','#a65c26'];
+        if(/(^|_)dws_/.test(n)) return ['DWS','#a65c26'];
+        if(/(^|_)(dmr|rp)_/.test(n)) return [n.includes('rp_')?'RP':'DMR','#a65c26'];
         if(/(^|_)(dim)_/.test(n)) return ['DIM','#8a6bb3'];
         return ['DATA','#8a7e70'];
       };
-      const short=(s,n)=>{ const x=String(s||''); return x.length>n?x.slice(0,n-1)+'…':x; };
-      const tables=data.tables; const allFields=data.fieldEdges||[]; const colCount=tables.reduce((a,b)=>a+((b.columns||[]).length),0);
-      const score={}; for(const m of allFields) if(m.sourceTable!==m.targetTable) score[m.targetTable]=(score[m.targetTable]||0)+1;
-      const best=[...tables].sort((a,b)=>(score[b.id]||0)-(score[a.id]||0))[0];
-      const sel=tables.find(x=>x.id===selected)||best||tables[0];
-      const term=((query||'')+' '+(local||'')).trim().toLowerCase();
-      const list=term?tables.filter(tb=>tb.id.toLowerCase().includes(term)||(tb.columns||[]).some(c=>c.name.toLowerCase().includes(term)||(c.comment||'').toLowerCase().includes(term))):tables;
+      const colCount=data.stats?.columns??tables.reduce((a,b)=>a+b.columns.length,0);
+      const sel=tables.find(x=>x.id===selected)||tables.find(x=>x.id==='giikin.dmr_mkt_ad_effect_day')||tables[0];
+      const allFields=index.rows.get(sel.id)||[];
       const edges=(data.tableEdges||[]).filter(e=>e.source!==e.target);
       const ups=[...new Set(edges.filter(e=>e.target===sel.id).map(e=>e.source))];
       const downs=[...new Set(edges.filter(e=>e.source===sel.id).map(e=>e.target))];
       const selectedMappings=allFields.filter(e=>e.targetTable===sel.id&&e.sourceTable!==sel.id);
-      const allByCol={}; for(const m of selectedMappings){(allByCol[m.targetColumn]=allByCol[m.targetColumn]||[]).push(m)}
+      const allByCol=Object.create(null); for(const m of selectedMappings){(allByCol[m.targetColumn]??=[]).push(m)}
       const visibleMappings=sourceFilter?selectedMappings.filter(m=>m.sourceTable===sourceFilter):selectedMappings;
-      const byCol={}; for(const m of visibleMappings){(byCol[m.targetColumn]=byCol[m.targetColumn]||[]).push(m)}
+      const byCol=Object.create(null); for(const m of visibleMappings){(byCol[m.targetColumn]??=[]).push(m)}
       const sourceCounts={}; for(const m of selectedMappings){sourceCounts[m.sourceTable]=(sourceCounts[m.sourceTable]||0)+1}
       const sourceList=Object.keys(sourceCounts).sort((a,b)=>sourceCounts[b]-sourceCounts[a]);
       const fieldCols=[...new Set([...sel.columns.map(c=>c.name),...Object.keys(byCol)])].filter(n=>byCol[n]);
-      const nonSelfFields=allFields.filter(e=>e.sourceTable!==e.targetTable).length;
+      const nonSelfFields=index.nonSelf;
       const selfCount=allFields.filter(e=>e.targetTable===sel.id&&e.sourceTable===sel.id).length;
       const activeTab=tab||(selectedMappings.length?'fields':'columns');
       const stats=data.stats||{};
-      const chooseTable=id=>{ setSelected(id); setTab(null); setSourceFilter(''); };
-      const upsFor=id=>selectedMappings.filter(m=>m.sourceTable===id).length;
-      const downsFor=id=>allFields.filter(m=>m.sourceTable===sel.id&&m.targetTable===id).length;
-      const showU=ups.slice(0,8), showD=downs.slice(0,8);
-      const rows=Math.max(showU.length,showD.length,1); const H=64+rows*48; const cy=62+((rows-1)*48)/2;
-      const node=(id,x,y,w,active,clickable,note)=>{
-        const l=layerOf(id); const shortName=id.split('.').pop(); const proj=id.split('.')[0]||'';
-        const props={key:id+x};
-        if(clickable){ props.role='button'; props.tabIndex=0; props['aria-label']=id; props.onClick=()=>chooseTable(id); props.onKeyDown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseTable(id)}} }
-        return h('g',props,h('title',null,id+' · '+l[0]),
-          h('rect',{x:x,y:y-20,width:w,height:40,rx:10,fill:active?'var(--kb-accent-soft)':'var(--kb-paper)',stroke:active?'var(--kb-accent)':'#d9cbb6',strokeWidth:active?1.5:1}),
-          h('rect',{x:x,y:y-20,width:4,height:40,rx:2,fill:l[1]}),
-          h('text',{x:x+13,y:y-3,fontSize:11.5,fontWeight:600,fill:'var(--kb-text)'},short(shortName,27)),
-          h('text',{x:x+13,y:y+12,fontSize:9.5,fill:'var(--kb-muted-strong)'},proj+' · '+l[0]+(note?' · '+note:'')));
+      const target=field && allByCol[field] ? field : fieldCols[0];
+      const sources=byCol[target]||[];
+      const columns=new Map(sel.columns.map(c=>[c.name,c]));
+      function chooseTable(id,via=null,column='') {
+        if (id===sel.id) return;
+        if (via) {
+          const card=cardRef.current;
+          const selector=column?'.dsh-kb-meta-jump':'button.dsh-kb-meta-box';
+          const snapshot={id:sel.id,local,tab:activeTab,sourceFilter,field,graphChoice,expanded,statsOpen,
+            label:sel.name+(column?'.'+target:''),offsets:scrollAreas(card).map(el=>el.scrollTop),
+            selector,index:Array.from(card.querySelectorAll(selector)).indexOf(via)};
+          setTrail(stack=>[...stack,snapshot]);
+          pending.current={kind:column?'column':'title'};
+        } else setTrail([]);
+        setSelected(id); setTab(column?'columns':null); setSourceFilter(''); setField(column); setExpanded(false);
+        setGraphChoice(column?false:null);
+        if (!list.some(tb=>tb.id===id)) setLocal('');
+      }
+      function goBack() {
+        pending.current={...previous,kind:'back'};
+        setTrail(stack=>stack.slice(0,-1));
+        setSelected(previous.id); setLocal(previous.local); setTab(previous.tab); setField(previous.field);
+        setSourceFilter(previous.sourceFilter); setGraphChoice(previous.graphChoice); setExpanded(previous.expanded); setStatsOpen(previous.statsOpen);
+      }
+      function openField(name) {
+        pending.current={kind:'field'}; setField(name); setTab('fields'); setSourceFilter('');
+      }
+      const listFocus=list.some(tb=>tb.id===sel.id)?sel.id:list[0]?.id;
+      function onTraceKey(event) {
+        if (event.defaultPrevented || event.nativeEvent.isComposing || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+        const el=event.target;
+        if (el.closest('input,select')) return;
+        if (event.key==='Escape' && previous) {
+          event.preventDefault(); if (!event.repeat) goBack(); return;
+        }
+        if (event.key==='Enter') {
+          const action=el.matches('tr.is-traced') ? el.querySelector('button') : el.closest('button');
+          if (!action) return;
+          event.preventDefault();
+          if (event.repeat) return;
+          if (action.matches('.dsh-kb-meta-target.on')) cardRef.current.querySelector('.dsh-kb-meta-jump')?.focus();
+          else action.click();
+          return;
+        }
+        if (!el.matches('.dsh-kb-meta-table,.dsh-kb-meta-target')) return;
+        const next=event.key==='ArrowDown'?el.nextElementSibling:event.key==='ArrowUp'?el.previousElementSibling:null;
+        if (next) { event.preventDefault(); next.focus(); next.click(); }
+      }
+      const layer = id => {
+        const [label,color]=layerOf(id);
+        return h('span',{className:'dsh-kb-meta-layer'},h('i',{style:{background:color}}),label);
       };
-      const lines=[];
-      lines.push(h('defs',{key:'defs'},h('marker',{id:'dsh-kb-arrow',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},h('path',{d:'M0 0L10 5L0 10z',fill:'var(--kb-muted-strong)'}))));
-      lines.push(h('text',{key:'hu',x:8,y:16,fontSize:10.5,fill:'var(--kb-muted-strong)'},'上游 '+ups.length));
-      lines.push(h('text',{key:'hc',x:461,y:16,fontSize:10.5,fill:'var(--kb-muted-strong)',textAnchor:'middle'},'当前表'));
-      lines.push(h('text',{key:'hd',x:912,y:16,fontSize:10.5,fill:'var(--kb-muted-strong)',textAnchor:'end'},'下游 '+downs.length));
-      showU.forEach((id,i)=>{
-        const y=62+i*48; const n=upsFor(id); const has=n>0;
-        lines.push(h('path',{key:'ue'+i,d:'M280 '+y+' C308 '+y+' 318 '+cy+' 345 '+cy,fill:'none',stroke:'var(--kb-muted-strong)',strokeWidth:1.25,markerEnd:'url(#dsh-kb-arrow)',strokeDasharray:has?undefined:'4 4',opacity:has?.8:.45}));
-        lines.push(node(id,8,y,272,false,true,n?n+' 字段':''));
-      });
-      showD.forEach((id,i)=>{
-        const y=62+i*48; const n=downsFor(id); const has=n>0;
-        lines.push(h('path',{key:'de'+i,d:'M577 '+cy+' C602 '+cy+' 612 '+y+' 638 '+y,fill:'none',stroke:'var(--kb-muted-strong)',strokeWidth:1.25,markerEnd:'url(#dsh-kb-arrow)',strokeDasharray:has?undefined:'4 4',opacity:has?.8:.45}));
-        lines.push(node(id,638,y,282,false,true,n?n+' 字段':''));
-      });
-      lines.push(node(sel.id,345,cy,232,true,false,(sel.columns||[]).length+' 列'));
-      const extraU=ups.slice(8), extraD=downs.slice(8);
-      const more=[];
-      if(extraU.length) more.push(h('span',{key:'mu'},'更多上游：'),extraU.map(id=>h('button',{key:id,type:'button',onClick:()=>chooseTable(id)},id.split('.').pop())));
-      if(extraD.length) more.push(h('span',{key:'md'},'更多下游：'),extraD.map(id=>h('button',{key:id,type:'button',onClick:()=>chooseTable(id)},id.split('.').pop())));
-      const fieldView=visibleMappings.length?h('div',{className:'dsh-kb-meta-fields'},fieldCols.map((col,idx)=>h('details',{key:col,className:'dsh-kb-meta-field',open:idx===0},
-        h('summary',null,h('code',null,col),h('span',{className:'dsh-kb-meta-count'},'← '+byCol[col].length+' 个来源')),
-        h('div',{className:'dsh-kb-meta-fieldbody'},byCol[col].map((m,i)=>h('div',{key:i,className:'dsh-kb-meta-src'},
-          h('div',{className:'dsh-kb-meta-src-head'},h('button',{type:'button',className:'dsh-kb-meta-jump',title:m.sourceTable+'.'+m.sourceColumn,onClick:()=>chooseTable(m.sourceTable)},m.sourceTable.split('.').pop()+'.'+m.sourceColumn),h('span',{className:'dsh-kb-meta-node',title:m.nodeName},m.nodeName)),
-          h('code',{className:'dsh-kb-meta-expr'},m.expression))))))):h('div',{className:'dsh-kb-meta-empty'},sourceFilter?'该来源没有字段映射。':'该表暂未解析到跨表字段来源，可能是同表内表达式或 SQL 未命中解析规则。');
-      const fieldsPanel=h('div',null,
-        h('div',{className:'dsh-kb-meta-fieldhead'},h('b',null,Object.keys(allByCol).length),' 个目标字段来自 ',h('b',null,sourceList.length),' 张上游表 · ',selectedMappings.length,' 条字段来源映射'),
-        sourceList.length?h('div',{className:'dsh-kb-meta-more'},h('span',null,'来源筛选：'),h('button',{type:'button',className:'dsh-kb-meta-chip'+(sourceFilter===''?' on':''),onClick:()=>setSourceFilter('')},'全部 '+selectedMappings.length),sourceList.map(s=>h('button',{key:s,type:'button',className:'dsh-kb-meta-chip'+(sourceFilter===s?' on':''),onClick:()=>setSourceFilter(sourceFilter===s?'':s)},s.split('.').pop()+' '+sourceCounts[s]))):null,
-        fieldView,
-        selfCount>0?h('div',{className:'dsh-kb-meta-note',style:{marginTop:'8px'}},'另有 '+selfCount+' 条同表内推导（自引用）已折叠。'):null);
-      const columnsPanel=h('div',{className:'dsh-kb-meta-tablewrap'},h('div',{className:'dsh-kb-meta-cols',role:'table'},
-        h('div',{key:'h1',className:'head',role:'columnheader'},'字段'),h('div',{key:'h2',className:'head',role:'columnheader'},'类型'),h('div',{key:'h3',className:'head',role:'columnheader'},'注释'),
-        (sel.columns||[]).flatMap(c=>{ const n=(allByCol[c.name]||[]).length; return [
-          h('div',{key:c.name+'n',className:'cn-name',role:'cell',title:c.name},c.name,c.partition?h('span',{className:'dsh-kb-meta-part'},'分区'):null,n?h('button',{type:'button',className:'dsh-kb-meta-hint',title:'查看字段血缘',onClick:()=>{setTab('fields');setSourceFilter('')}},'← '+n):null),
-          h('div',{key:c.name+'t',className:'cn-type',role:'cell'},c.type||'—'),
-          h('div',{key:c.name+'c',className:'cn-comment',role:'cell'},c.comment||'—')];
-        })));
-      const diagram=(ups.length||downs.length)?h('div',null,h('div',{className:'dsh-kb-meta-diagram'},h('svg',{viewBox:'0 0 920 '+H,role:'group','aria-label':t('metaDiagram')},lines)),more.length?h('div',{className:'dsh-kb-meta-more'},more):null):h('div',{className:'dsh-kb-meta-empty'},'未发现表上下游依赖');
-      return h('div',{className:'dsh-kb-meta'},
+      function related(ids,upstream) {
+        const rows = ids.map(id=>({id, count:upstream ? (sourceCounts[id]||0) : (index.out.get(sel.id)?.get(id)||0)}));
+        return rows.sort((a,b)=>b.count-a.count).slice(0,expanded?rows.length:3);
+      }
+      const left=related(ups,true), right=related(downs,false);
+      const hidden=ups.length+downs.length-left.length-right.length;
+      // Keep text in HTML. Only the connectors scale with the space between lanes.
+      function lane(rows,upstream) {
+        if (!rows.length) return null;
+        const direction=upstream?'上游':'下游';
+        const boxes=h('div',{key:'rows',className:'dsh-kb-meta-lane'},rows.map(({id,count})=>
+          h('button',{type:'button',key:id,className:'dsh-kb-meta-box',title:id,onClick:e=>chooseTable(id,e.currentTarget)},
+            h('b',null,id.split('.').pop()),
+            h('span',{className:'dsh-kb-meta-nodeinfo'},layer(id),direction,' · ',count?count+' 条映射':'仅表依赖'))));
+        const height=rows.length*56-6, mid=height/2;
+        const links=h('div',{key:'links',className:'dsh-kb-meta-route','aria-hidden':true},
+          h('svg',{viewBox:'0 0 64 '+height,height,preserveAspectRatio:'none',fill:'none',stroke:'currentColor'},rows.map(({id,count},i)=>{
+            const y=i*56+25, start=upstream?y:mid, end=upstream?mid:y;
+            return h('path',{key:id,d:`M0 ${start} C32 ${start} 32 ${end} 62 ${end}`,strokeDasharray:count?undefined:'4 4',vectorEffect:'non-scaling-stroke'});
+          }), (upstream?[mid]:rows.map((_,i)=>i*56+25)).map(y=>h('path',{key:y,d:`M56 ${y-4} L63 ${y} 56 ${y+4}`,strokeWidth:1.5}))));
+        return upstream?[boxes,links]:[links,boxes];
+      }
+      const hasGraph=ups.length+downs.length>0;
+      // Preview rows are 50px high with 6px gaps. Reserve 320px for the fields below.
+      const rows=Math.min(3,Math.max(ups.length,downs.length));
+      const previewHeight=Math.max(64,rows*56-6)+38+(Math.max(ups.length,downs.length)>3?35:0);
+      const showGraph=graphChoice ?? (room>=previewHeight+320);
+      const diagram=showGraph && hasGraph && h('section',{className:'dsh-kb-meta-diagram','aria-label':t('metaDiagram')},
+        h('div',{className:'dsh-kb-meta-flow'},lane(left,true),
+          h('div',{className:'dsh-kb-meta-box current'},h('b',null,sel.name),
+            h('span',{className:'dsh-kb-meta-nodeinfo'},layer(sel.id),'当前表 · '+sel.columns.length+' 列')),lane(right,false)),
+        (hidden>0 || expanded) && h('button',{type:'button',className:'dsh-kb-meta-expand','aria-expanded':expanded,onClick:()=>setExpanded(!expanded)},expanded?'收起更多依赖':'展开其余 '+hidden+' 张表'));
+      const fieldsPanel=target ? h('div',{className:'dsh-kb-meta-fields'},
+        h('select',{'aria-label':'目标字段',className:'dsh-kb-meta-picker',value:target,onChange:e=>setField(e.target.value)},
+          !sources.length && h('option',{value:target,disabled:true},target+' · 无匹配来源'),
+          fieldCols.map(col=>h('option',{key:col,value:col},col+' · '+byCol[col].length+' 个来源'))),
+        h('div',{className:'dsh-kb-meta-targets',role:'group','aria-label':'目标字段'},fieldCols.map(col=>
+          h('button',{type:'button',key:col,className:'dsh-kb-meta-target'+(target===col?' on':''),'aria-pressed':target===col,
+            tabIndex:(sources.length?target===col:col===fieldCols[0])?0:-1,ref:target===col?fieldRef:null,onClick:()=>setField(col)},
+            h('span',{className:'dsh-kb-meta-row'},h('code',null,col),h('span',{className:'dsh-kb-meta-num'},'← '+byCol[col].length)),
+            columns.get(col)?.comment && h('small',null,columns.get(col).comment)))),
+        h('section',{ref:sourcesRef,className:'dsh-kb-meta-sources','aria-label':'字段来源'},
+          h('header',{className:'dsh-kb-meta-row','aria-live':'polite','aria-atomic':true},h('strong',null,target),h('span',{className:'dsh-kb-meta-count'},columns.get(target)?.type,' · ',sources.length,' 个来源')),
+          !sources.length && h('div',{className:'dsh-kb-meta-miss',role:'status'},'该来源未映射此字段。',
+            h('button',{type:'button',className:'dsh-kb-meta-reset',onClick:()=>{pending.current={kind:'filter'};setSourceFilter('');}},'恢复全部来源')),
+          sources.map((m,i)=>h('article',{key:i,className:'dsh-kb-meta-src'},
+            h('button',{type:'button',className:'dsh-kb-meta-jump',title:m.sourceTable+'.'+m.sourceColumn,onClick:e=>chooseTable(m.sourceTable,e.currentTarget,m.sourceColumn)},
+              h(Icon,{name:'link',size:14}),h('span',null,m.sourceTable.split('.').pop()+'.'+m.sourceColumn)),
+            h('code',{className:'dsh-kb-meta-expr'},m.expression),
+            h('span',{className:'dsh-kb-meta-node'},m.confidence==='catalog'?'目录 · ':'节点 · ',m.nodeName,' · ',m.sourceTable.split('.')[0]))),
+          selfCount>0 && h('p',{className:'dsh-kb-meta-note'},'全表另有 '+selfCount+' 条自引用映射，已折叠。')))
+        : h('div',{className:'dsh-kb-meta-empty'},'当前快照未解析到该表的跨表字段来源。');
+      const columnsPanel=h('div',{className:'dsh-kb-meta-tablewrap'},h('table',{className:'dsh-kb-meta-cols'},
+        h('thead',null,h('tr',null,['字段','类型','注释'].map(x=>h('th',{key:x,scope:'col'},x)))),
+        h('tbody',null,sel.columns.map(c=>{
+          const n=allByCol[c.name]?.length||0;
+          const traced=c.name===field;
+          return h('tr',{key:c.name,className:traced?'is-traced':undefined,tabIndex:traced?-1:undefined,
+            'aria-label':traced?sel.name+'.'+c.name:undefined},h('td',null,h('code',null,c.name),
+            c.partition && h('span',{className:'dsh-kb-meta-part'},'分区'),
+            n>0 && h('button',{type:'button',className:'dsh-kb-meta-hint','aria-label':c.name+'，查看 '+n+' 个来源',onClick:()=>openField(c.name)},'查看 '+n+' 个来源')),
+            h('td',null,h('code',null,c.type||'类型未提供')),h('td',null,c.comment||'—'));
+        }))));
+      const tabButton=(id,label,count)=>h('button',{type:'button',className:activeTab===id?'on':'','aria-pressed':activeTab===id,onClick:()=>setTab(id)},label,h('span',null,count));
+      return h('div',{className:'dsh-kb-meta',onKeyDown:onTraceKey},
         h('div',{className:'dsh-kb-meta-stats'},
-          h('div',{className:'dsh-kb-meta-stat',title:'真实表'},h('b',null,tables.length),' 表'),
-          h('div',{className:'dsh-kb-meta-stat',title:'真实字段'},h('b',null,colCount),' 字段'),
-          h('div',{className:'dsh-kb-meta-stat',title:'非自引用表依赖'},h('b',null,stats.nonSelfTableEdges!=null?stats.nonSelfTableEdges:edges.length),' 表依赖'),
-          h('div',{className:'dsh-kb-meta-stat',title:'非自引用字段来源，SQL 解析推导'},h('b',null,stats.nonSelfFieldEdges!=null?stats.nonSelfFieldEdges:nonSelfFields),' 字段血缘')),
-        h('p',{className:'dsh-kb-meta-note'},t('metaScope')),
+          h('button',{className:'dsh-kb-meta-stats-toggle',type:'button','aria-expanded':statsOpen,onClick:()=>setStatsOpen(!statsOpen)},
+            tables.length+' 张表 · '+colCount+' 个字段',h(Icon,{name:'chevron',size:13})),
+          h('div',{className:'dsh-kb-meta-stat is-total'},h('b',null,tables.length),' 张表'),
+          h('div',{className:'dsh-kb-meta-stat is-total'},h('b',null,colCount),' 个字段'),
+          h('div',{className:'dsh-kb-meta-stat',title:'跨表依赖'},h('b',null,stats.nonSelfTableEdges??edges.length),' 条表依赖'),
+          h('div',{className:'dsh-kb-meta-stat',title:'跨表映射，含外表同名列推定'},h('b',null,stats.nonSelfFieldEdges??nonSelfFields),' 条字段血缘'),
+          h('span',{className:'dsh-kb-meta-origin',title:[t('metaScope'),data.bizDate&&`${data.bizDate} · ${stats.nodesWithIssues} 个节点待核，${stats.unverified} 个引用或候选未核实`].filter(Boolean).join(' ')},h(Icon,{name:'link',size:13}),data.bizDate?`${data.bizDate} · 部分覆盖`:'生产快照 · SQL 解析推导')),
         h('div',{className:'dsh-kb-meta-grid'},
-          h('div',{className:'dsh-kb-meta-list'},
-            h('div',{className:'dsh-kb-meta-search'},h('input',{value:local,onChange:e=>setLocal(e.target.value),placeholder:t('metaSearch'),'aria-label':t('metaSearch')}),local?h('button',{type:'button',className:'dsh-kb-meta-clear','aria-label':'清空筛选',onClick:()=>setLocal('')},'×'):null),
-            list.length?list.map(tb=>{ const l=layerOf(tb.id); return h('button',{key:tb.id,type:'button',className:'dsh-kb-meta-table'+(tb.id===sel.id?' on':''),'aria-current':tb.id===sel.id?'true':undefined,onClick:()=>chooseTable(tb.id),title:tb.id},
-              h('span',{className:'dsh-kb-meta-tinfo'},h('b',null,tb.name),h('small',null,h('span',{className:'dsh-kb-meta-layer'},h('i',{style:{background:l[1]}}),l[0]),' · '+tb.project)),
-              h('span',{className:'dsh-kb-meta-tcount'},(tb.columns||[]).length+' 列'));
-            }):h('div',{className:'dsh-kb-meta-emptyline'},'没有匹配「'+local+'」的表或字段')),
-          h('div',{className:'dsh-kb-meta-card'},
-            h('div',{className:'dsh-kb-meta-title'},h('div',null,h('span',{className:'proj'},sel.project),h('span',{className:'name'},sel.name)),h('div',{className:'dsh-kb-meta-badges'},h('span',{className:'dsh-kb-meta-badge'},layerOf(sel.id)[0]),h('span',{className:'dsh-kb-meta-badge'},(sel.columns||[]).length+' 列'),h('span',{className:'dsh-kb-meta-badge'},'上游 '+ups.length+' · 下游 '+downs.length))),
+          h('aside',{className:'dsh-kb-meta-list','aria-label':'数据表'},
+            h('div',{className:'dsh-kb-meta-caption'},'数据表',h('span',null,term?list.length+' / '+tables.length:tables.length+' 张')),
+            h('div',{className:'dsh-kb-meta-search'},h(Icon,{name:'search',size:15}),
+              h('input',{ref:searchRef,value:local,onChange:e=>setLocal(e.target.value),onKeyDown:e=>{if(e.key==='Escape' && local){e.preventDefault();setLocal('');}},placeholder:t('metaSearch'),'aria-label':t('metaSearch')}),
+              local?h('button',{type:'button',className:'dsh-kb-meta-clear','aria-label':'清空筛选',onClick:()=>{setLocal(''); searchRef.current?.focus();}},'×'):h('kbd',{title:t('shortcuts')},'/')),
+            h('select',{className:'dsh-kb-meta-picker','aria-label':'切换数据表',value:'',onChange:e=>chooseTable(e.target.value),disabled:!list.length},
+              h('option',{value:'',disabled:true},list.length?(term?'匹配 ':'切换表 ')+list.length:'无匹配表'),
+              list.map(tb=>h('option',{key:tb.id,value:tb.id},(tb.id===sel.id?'✓ ':'')+tb.id))),
+            h('div',{ref:directoryRef,className:'dsh-kb-meta-directory'},list.length?list.map(tb=>
+              h('button',{key:tb.id,type:'button',className:'dsh-kb-meta-table'+(tb.id===sel.id?' on':''),'aria-current':tb.id===sel.id?'true':undefined,tabIndex:tb.id===listFocus?0:-1,ref:tb.id===sel.id?tableRef:null,onClick:()=>chooseTable(tb.id),title:tb.id},
+                h('b',null,tb.name),h('small',null,layer(tb.id),tb.project,h('span',{className:'dsh-kb-meta-tcount'},tb.columns.length+' 列')))):
+              h('div',{className:'dsh-kb-meta-empty'},'没有匹配「'+local+'」的表或字段'))),
+          h('div',{className:'dsh-kb-meta-card'+(previous?' has-trail':''),key:sel.id,ref:cardRef},
+            previous && h('button',{type:'button',className:'dsh-kb-meta-back',onClick:goBack,'aria-keyshortcuts':'Escape',title:'返回 '+previous.label},
+              h(Icon,{name:'back',size:14}),'返回',h('span',null,previous.label)),
+            h('div',{className:'dsh-kb-meta-title'},
+              h('div',{className:'dsh-kb-meta-identity'},h('span',{className:'proj'},layer(sel.id),sel.project),h('span',{className:'name',tabIndex:-1},sel.name)),
+              hasGraph?h('button',{type:'button',className:'dsh-kb-meta-toggle','aria-expanded':showGraph,onClick:()=>{setGraphChoice(!showGraph);setExpanded(false);}},
+                h('span',null,showGraph?'收起依赖图':'展开依赖图'),h('span',null,'上游 '+ups.length+' / 下游 '+downs.length),h(Icon,{name:'chevron',size:14})):h('span',{className:'dsh-kb-meta-count'},'快照内无跨表依赖')),
             diagram,
-            h('div',{className:'dsh-kb-meta-tabs',role:'tablist'},
-              h('button',{type:'button',role:'tab','aria-selected':activeTab==='columns',className:activeTab==='columns'?'on':'',onClick:()=>setTab('columns')},'表结构',h('span',null,(sel.columns||[]).length)),
-              h('button',{type:'button',role:'tab','aria-selected':activeTab==='fields',className:activeTab==='fields'?'on':'',onClick:()=>setTab('fields')},'字段血缘',h('span',null,selectedMappings.length))),
+            h('div',{className:'dsh-kb-meta-tools'},
+              h('div',{className:'dsh-kb-meta-tabs',role:'group','aria-label':'表详情'},tabButton('columns','表结构',sel.columns.length+' 列'),tabButton('fields','字段血缘',selectedMappings.length+' 条')),
+              activeTab==='fields' && sourceList.length>0 && h('div',{className:'dsh-kb-meta-filter'},
+                sourceFilter && h('span',{role:'status'},'目标字段 '+fieldCols.length+'/'+Object.keys(allByCol).length),
+                h('select',{'aria-label':'来源表筛选',value:sourceFilter,onChange:e=>{setField(target);setSourceFilter(e.target.value);}},
+                  h('option',{value:''},'全部来源 · '+sourceList.length+' 张表 / '+Object.keys(allByCol).length+' 个目标字段'),
+                  sourceList.map(s=>h('option',{key:s,value:s},s+' · '+sourceCounts[s]+' 条映射'))))),
             activeTab==='columns'?columnsPanel:fieldsPanel)));
     }
     function KnowledgePanel({ ctx, t }) {
@@ -648,7 +887,7 @@ window.__ModuleLoader__.load({
       const records = view === 'recent' ? recent : favorites;
       const graph = view === 'atlas';
       const graphItems = graph ? items.filter(row => row && typeof row.name === 'string') : [];
-      useEffect(()=>{ if(!graph) return; let live=true; setMeta(null); setMetaError(false); request(ctx,'metagraph',{}).then(value=>{if(live)setMeta(value)}).catch(()=>{if(live)setMetaError(true)}); return ()=>{live=false}; },[ctx,graph,metaAttempt]);
+      useEffect(()=>{ if(!graph) return; let live=true; setMeta(null); setMetaError(false); loadAtlas(ctx,()=>live).then(value=>{if(live)setMeta(value)}).catch(()=>{if(live)setMetaError(true)}); return ()=>{live=false}; },[ctx,graph,metaAttempt]);
       useEffect(()=>{
         let live=true;
         (async()=>{for(const s of states){
@@ -786,7 +1025,7 @@ window.__ModuleLoader__.load({
       const button = (label, icon, onClick, props = {}) => h('button', { type: 'button', title: label, 'aria-label': label, className: 'dsh-kb-icon', onClick, ...props }, h(Icon, { name: icon }));
       const segmented = (label, values, active, action) => h('div', { className: 'dsh-kb-segment', role: 'group', 'aria-label': label }, values.map(([value, caption]) => h('button', { type: 'button', key: value, 'aria-pressed': active === value, onClick: () => action(value) }, caption)));
       const goAnchor = id => { const target = [...(detailRef.current?.querySelectorAll('[id]') || [])].find(node => node.id === id); target?.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
-      return h('section', { className: `dsh-kb${wide ? ' is-wide' : ''}`, ref: root, 'aria-label': t('title') },
+      return h('section', { className: `dsh-kb${graph ? ' is-atlas' : ''}${wide ? ' is-wide' : ''}`, ref: root, 'aria-label': t('title') },
         h('style', null, styles), h('div', { className: 'dsh-kb-shell' },
         h('header', { className: 'dsh-kb-top' },
           h('div', { className: 'dsh-kb-head-row' },
@@ -801,19 +1040,19 @@ window.__ModuleLoader__.load({
               button(t('close'), 'close', close, { className: 'dsh-kb-icon dsh-kb-action-close' }),
             )),
           h('nav',{className:'dsh-kb-atlas','aria-label':t('status')},
-            states.map(s=>h('button',{key:s,type:'button','aria-pressed':state===s,onClick:()=>{navigate('list');switchState(s);}},t(s),totals[s]!=null?'  '+totals[s]:'')),
+            states.map(s=>h('button',{key:s,type:'button','aria-pressed':!graph && state===s,onClick:()=>{navigate('list');switchState(s);}},t(s),totals[s]!=null?'  '+totals[s]:'')),
             ['favorites','recent','atlas'].map(s=>h('button',{key:s,type:'button',disabled:s!=='atlas'&&!prefix,'aria-pressed':view===s,onClick:()=>navigate(view===s?'list':s)},t(s))),
             storageError && h('small',{role:'alert'},t('storageFail'),h('button',{type:'button',onClick:()=>syncMemory('load')},t('retry')))),
-          h('form', { className: 'dsh-kb-search', role: 'search', onSubmit: event => { event.preventDefault(); submit(draft); } }, h(Icon, { name: 'search' }), h('input', { ref: searchRef, type: 'text', maxLength: 300, placeholder: t('placeholder'), 'aria-label': t('search'), value: draft, onChange: event => setDraft(event.target.value) }), draft ? button(t('clear'), 'close', () => submit('')) : h('kbd', { title: t('shortcuts') }, '/ · Ctrl/Cmd+K')),
+          !graph && h('form', { className: 'dsh-kb-search', role: 'search', onSubmit: event => { event.preventDefault(); submit(draft); } }, h(Icon, { name: 'search' }), h('input', { ref: searchRef, type: 'text', maxLength: 300, placeholder: t('placeholder'), 'aria-label': t('search'), value: draft, onChange: event => setDraft(event.target.value) }), draft ? button(t('clear'), 'close', () => submit('')) : h('kbd', { title: t('shortcuts') }, '/ · Ctrl/Cmd+K')),
         ),
         h('div', { className: `dsh-kb-workspace${desktopDetail && selected ? ' is-desktop-detail' : ''}${mobileDetail && selected ? ' is-mobile-detail' : ''}` },
           h('section', { className: 'dsh-kb-list-pane', 'aria-label': t('results') },
-             h('div', { className: 'dsh-kb-list-head' },
+             !graph && h('div', { className: 'dsh-kb-list-head' },
                h('div', { className: 'dsh-kb-list-filters' },
                  view==='list' && state === 'formal' && h('div', { className: 'dsh-kb-pills', role: 'group', 'aria-label': t('filters') }, ['all', ...types].map(type => h('button', { key: type, type: 'button', className: 'dsh-kb-pill', 'aria-pressed': filter === type, onClick: () => filterBy(type) }, t(type)))),
-                 h('span', { className: 'dsh-kb-list-total', title: query || t('results') }, graph ? (meta ? meta.stats.tables+' 表 · '+(meta.stats.nonSelfFieldEdges!=null?meta.stats.nonSelfFieldEdges:meta.stats.fieldEdges)+' 字段血缘' : t('metaLoading')) : t('resultHint').replace('%s', total)))),
+                 h('span', { className: 'dsh-kb-list-total', title: query || t('results') }, t('resultHint').replace('%s', total)))),
             h('div', { key: view+domain+offset+query, className: 'dsh-kb-list-scroll'+(graph?' is-meta':'') },
-              graph && h(MetaGraph,{data:meta,error:metaError,t,query,onRetry:()=>setMetaAttempt(n=>n+1)}),
+              graph && h(MetaGraph,{data:meta,error:metaError,t,searchRef,onRetry:()=>setMetaAttempt(n=>n+1)}),
               shelf && !query && missing.length>0 && !loading && !error && h('div',{className:'dsh-kb-atlas'},
                 h('span',null,missing.length+' '+t('unavailable')),
                 view==='favorites' && missing.map(row=>h('button',{key:row.uid,type:'button',
